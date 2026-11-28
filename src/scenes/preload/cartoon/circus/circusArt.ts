@@ -291,17 +291,29 @@ function wall(p: Paint, frame: number): void {
     for (let y = 0; y < s; y += 16) for (let x = (y / 16) % 2 ? 8 : 0; x < s; x += 16) p.fill(p.poly([x + 8, y, x + 16, y + 8, x + 8, y + 16, x, y + 8]), 0x48245e, 0.9);
   }
   if (frame === 2) {
-    p.shape(p.rrect(14, 10, 36, 44, 2), { fill: 0xe8d8b8, ink: LINE });
-    p.fill(p.circle(32, 26, 9), 0xf4f0f8);
-    p.line([26, 28, 32, 32, 38, 28], LINE, INK, true);
-    p.fill(p.rrect(18, 42, 28, 6, 1), STRIPE.red);
+    // A torn circus poster: a sunburst, the ringmaster's crooked hat and grin, a red banner.
+    const sheet = p.poly([14, 10, 50, 9, 51, 52, 44, 50, 40, 54, 14, 54]);
+    p.shape(sheet, { fill: 0xf0dcb0, ink: LINE });
+    p.within(sheet, () => {
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        p.fill(p.poly([32, 30, 32 + Math.cos(a) * 30, 30 + Math.sin(a) * 30, 32 + Math.cos(a + 0.26) * 30, 30 + Math.sin(a + 0.26) * 30]), i % 2 ? 0xf2c24a : 0xe8a03a, 0.55);
+      }
+    });
+    p.shape(p.circle(32, 31, 8), { fill: 0xf8f4fa, ink: LINE * 0.8 });
+    p.line([27, 32, 30, 35, 34, 35, 37, 32], LINE * 0.8, 0xd8324a);
+    p.fill(p.poly([28, 28, 30, 26, 32, 28, 30, 30]), 0x6a2aa8);
+    p.fill(p.poly([32, 28, 34, 26, 36, 28, 34, 30]), 0x6a2aa8);
+    p.shape(p.poly([25, 23, 26, 13, 37, 12, 38, 23]), { fill: 0x2a1a3a, ink: LINE * 0.7 });
+    p.fill(p.rrect(25.5, 20, 12, 2, 0), 0x9aff3a);
+    p.shape(p.rrect(16, 42, 32, 7, 1), { fill: STRIPE.red, ink: LINE * 0.7 });
+    for (const x of [20, 26, 32, 38, 44]) p.fill(p.star(x, 45.5, 1.6, 0.7, 5), 0xfff0a0);
   }
   if (frame === 3) {
     const glass = p.ellipse(32, 32, 16, 24);
     p.shape(glass, { fill: { linear: [16, 8, 48, 56], stops: [[0, 0xc8d8ff], [0.5, 0x7a8ab8], [1, 0xb8c8f0]] }, ink: LINE * 1.2 });
     p.stroke(glass, STRIPE.gold, 1.2);
   }
-  p.fill(p.rrect(0, s - 6, s, 6, 0), 0x1a0c28, 0.6);
 }
 
 /** The spinning barrel's drum seen end-on across the room: a wide band of stripes (frames scroll the stripes). */
@@ -454,8 +466,13 @@ function shutter(p: Paint): void {
 function canvas(p: Paint, frame: number): void {
   const s = 4 * TILE;
   p.fill(p.rrect(0, 0, s, s, 0), frame ? 0xb82a42 : 0xe8dcc4);
-  p.fill(p.rrect(0, 0, s, s, 0), { linear: [0, 0, 0, s], stops: [[0, 0x000000, 0.25], [1, 0x000000, 0]] });
+  // Folds in the canvas: shading across the panel only (the same at every height), so panels stacked up the tent join
+  // without a seam (a top-to-bottom gradient here striped the whole big top every four tiles).
+  p.fill(p.rrect(0, 0, s, s, 0), { linear: [0, 0, s, 0], stops: [[0, 0x000000, 0.24], [0.3, 0x000000, 0.02], [0.62, 0xffffff, 0.07], [1, 0x000000, 0.16]] });
+  p.line([s * 0.62, 0, s * 0.62, s], 0.5, 0xffffff, false, 0.08);
   p.line([0, 0, 0, s], 0.8, 0x4a1a2a, false, 0.5);
+  // Gold stitching down the seam.
+  for (let y = 2; y < s; y += 6) p.fill(p.circle(1.4, y, 0.45), 0xf2c24a, 0.5);
 }
 
 /** The ring's curb (a long low wall, 40 tiles), drawn as one image. Origin at its foot, left edge. */
