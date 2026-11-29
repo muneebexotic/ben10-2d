@@ -175,6 +175,8 @@ export const PALETTE = {
   cacklejack: 0x9aff3a,
   /** UMBRA's corona violet (Chapter 9: his tells' edge; red stays the danger core). */
   umbra: 0xb8a0ff,
+  /** The Iron Vigil's star-metal teal (Chapter 10: their blades' glow, IRONCROWN's tells' edge). */
+  vigil: 0x4ae8d8,
   deepmaw: 0xd8ff4a,
   ripjaws: 0x5ae0d0,
   ripjawsGlow: 0xd8fff8,

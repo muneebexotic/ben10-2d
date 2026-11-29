@@ -31,6 +31,8 @@ export const TELL = {
   cacklejack: { core: PALETTE.enemy, edge: PALETTE.cacklejack },
   /** Chapter 9: UMBRA's corona violet (his shades, crows and the things he possesses fight for him). */
   umbra: { core: PALETTE.enemy, edge: PALETTE.umbra },
+  /** Chapter 10: the Iron Vigil's star-metal teal (the knights and IRONCROWN). */
+  vigil: { core: PALETTE.enemy, edge: PALETTE.vigil },
 } as const satisfies Record<string, Tell>;
 
 /** A villain's tell for an effect colour (Kevin's purple, Animo's violet...), or plain danger red. */
