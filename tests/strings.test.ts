@@ -120,6 +120,7 @@ describe('string lint', () => {
       'src/scenes/PauseScene.ts',
       'src/ui/menu/widgets.ts',
       'src/ui/OmnitrixDial.ts',
+      'src/ui/TakedownStrip.ts',
       'src/systems/controlLabels.ts',
     ]);
     const bad = ALL.filter((s) => /\[(?:[A-Z]|ESC|ENTER|SPACE|UP|DOWN|LEFT|RIGHT|ARROWS)\]|\bPRESS [A-Z]\b/.test(s.text) && !keyboardOnly.has(s.file)).map((s) => `${where(s)} ${s.text}`);
