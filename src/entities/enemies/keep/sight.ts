@@ -83,3 +83,12 @@ export function isTakedown(guard: { x: number; facing: 1 | -1; suspicion: number
 export function fromFront(guardX: number, facing: 1 | -1, hitX: number): boolean {
   return (hitX - guardX) * facing >= 0;
 }
+
+/**
+ * A guard at (gx, gy) hears a noise: it's fresh (made within `hearMs` of now), newer than the last one he went to
+ * check (`heardAt`), and close enough (within its range across and its vertical reach up or down).
+ */
+export function hearsNoise(n: { x: number; y: number; at: number; range: number; vertical: number }, gx: number, gy: number, now: number, heardAt: number, hearMs: number): boolean {
+  if (n.at <= heardAt || now - n.at > hearMs || now < n.at) return false;
+  return Math.abs(n.x - gx) < n.range && Math.abs(n.y - gy) < n.vertical;
+}

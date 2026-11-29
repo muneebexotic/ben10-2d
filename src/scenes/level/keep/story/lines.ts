@@ -51,11 +51,16 @@ export const CH10_SPINE: readonly Line[] = [
   { who: 'max', text: 'THE SEA GATE\'S OPEN. THE STARFORGE IS BETWEEN YOU AND US. BEN... BE CAREFUL.', ms: 3000, mood: 'neutral' },
 ];
 
-/** Gwen's chatter on the radio as Ben sneaks (now and then, not during fights). */
-export const CH10_RADIO: readonly string[] = [
-  'GWEN: STAY IN THE SHADOWS, NINJA.',
-  'GWEN: HIT THEM FROM BEHIND. THEY NEVER LOOK BEHIND.',
-  'MAX: TORCHLIGHT MAKES YOU EASY TO SPOT. PUT ONE OUT IF YOU HAVE TO.',
-  'GWEN: HEATBLAST IS NOT A STEALTH ALIEN. JUST SAYING.',
-  'MAX: THEY RING A BELL WHEN THEY SEE YOU. YOU DON\'T WANT THE BELL.',
+/**
+ * Max and Gwen's chatter on the radio as Ben sneaks (now and then, in a calm stretch, never during an alarm). The
+ * first is the distraction tip: the trick a player is least likely to find alone.
+ */
+export const CH10_RADIO: readonly Line[] = [
+  { who: 'gwen', text: 'TIP: THROW SOMETHING PAST A GUARD. HE\'LL GO AND LOOK, AND THEN HIS BACK\'S TO YOU.', ms: 3200, mood: 'neutral' },
+  { who: 'gwen', text: 'STAY IN THE SHADOWS, NINJA.', ms: 2200, mood: 'neutral' },
+  { who: 'max', text: 'TORCHLIGHT MAKES YOU EASY TO SPOT. PUT ONE OUT IF YOU HAVE TO.', ms: 3000, mood: 'neutral' },
+  { who: 'gwen', text: 'HIT THEM FROM BEHIND. THEY NEVER LOOK BEHIND.', ms: 2600, mood: 'neutral' },
+  { who: 'max', text: 'THEY RING A BELL WHEN THEY SEE YOU. YOU DON\'T WANT THE BELL.', ms: 2800, mood: 'neutral' },
+  { who: 'gwen', text: 'HEATBLAST IS NOT A STEALTH ALIEN. JUST SAYING.', ms: 2400, mood: 'neutral' },
+  { who: 'max', text: 'A SEED BOMB MAKES A LOVELY RACKET. SO DOES A FIREBALL. USE IT.', ms: 3000, mood: 'neutral' },
 ];

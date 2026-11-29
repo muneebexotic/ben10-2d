@@ -73,6 +73,35 @@ export const KEEP_ALARM = {
   noise: 0.35,
 } as const;
 
+/**
+ * Distractions: a shot, a seed bomb or a thrown thing landing makes a noise. A calm guard who hears it walks over to
+ * look (WHAT WAS THAT?), his lantern turned away from wherever Ben really is.
+ */
+export const KEEP_DISTRACT = {
+  /** A guard this close to where it landed (px across, and up or down) hears it. */
+  range: 160,
+  vertical: 72,
+  /** It makes him this suspicious (a "?", never the "!"). */
+  suspicion: 0.3,
+  /** One noise per this long (a stream of shots doesn't yank him about). */
+  cooldownMs: 900,
+  /** The ring that shows how far it carried. */
+  ringColor: 0xe8e0c0,
+  ringMs: 420,
+} as const;
+
+/** A noise is heard this long after it's made (ms). */
+export const KEEP_NOISE_MS = 600;
+
+/** Max and Gwen's chatter on the radio as Ben sneaks: the first line this long into a calm stretch, then every so often. */
+export const KEEP_RADIO = {
+  firstMs: 9000,
+  everyMs: [24000, 38000] as const,
+  /** Not while a knight is this close (px). */
+  quietRange: 200,
+  lineMs: 3000,
+} as const;
+
 /** Silent takedowns. */
 export const TAKEDOWN = {
   /** A hit counts as "from behind" when Ben is on the guard's back side by at least this much (px). */

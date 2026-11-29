@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
 import { DEPTH, FX, TILE } from '../../../config/constants';
-import { KEEP_ALARM, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, TAKEDOWN } from '../../../config/keep';
+import { KEEP_ALARM, KEEP_DISTRACT, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, TAKEDOWN } from '../../../config/keep';
 import { PALETTE } from '../../../config/palette';
 import { activeDifficultyId } from '../../../systems/Difficulty';
 import { cameraZoom } from '../../../systems/CameraZoom';
-import { keepEnv, resetKeepEnv } from '../../../entities/enemies/keep/kit';
+import { keepEnv, makeNoise, resetKeepEnv } from '../../../entities/enemies/keep/kit';
 import { KEEP_SFX } from '../../../entities/enemies/keep/sfx';
 import { visibilityOf } from '../../../entities/enemies/keep/sight';
 import type { GuardView } from '../../../entities/enemies/keep/brains';
@@ -140,6 +140,9 @@ export class KeepSystems implements SetPiece {
   private now = 0;
   private stillMs = 0;
   private relighting = new Set<string>();
+  private noiseReadyAt = 0;
+  /** Distractions made this run. */
+  distractions = 0;
   /** Takedowns this run, alarms raised this run (the results and achievements). */
   takedowns = 0;
   alarms = 0;
@@ -193,10 +196,18 @@ export class KeepSystems implements SetPiece {
     keepEnv.raiseAlarm = (d) => this.raise(d.x);
     keepEnv.deadTorch = (x, y, range) => this.deadTorch(x, y, range);
     keepEnv.relight = (id) => this.torches.find((t) => t.spawn.id === id)?.set(true, null);
+    keepEnv.releaseTorch = (id) => this.relighting.delete(id);
+    // Anything Ben fires or throws that lands makes a noise a calm guard comes to check (a distraction).
+    kit.projectiles.onLanded = (x, y) => this.distract(x, y);
+    kit.combat.onThrowLand = (x, y) => this.distract(x, y);
     keepEnv.onDown = (d, takedown) => this.down(d, takedown);
     keepEnv.pop = (x, y, text, color) => kit.fx.popText(x, y, text, color);
     keepEnv.dropShield = (x, y, f) => this.dropShield(x, y, f);
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => resetKeepEnv());
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      resetKeepEnv();
+      kit.projectiles.onLanded = null;
+      kit.combat.onThrowLand = null;
+    });
   }
 
   // ------------------------------------------------------------ Building
@@ -271,6 +282,24 @@ export class KeepSystems implements SetPiece {
       kit.fx.burst('smoke', t.x, t.flameY, 6);
       if (by) kit.fx.popText(t.x, t.flameY - 12, 'SNUFFED!', 0xc8d0e8);
     }
+  }
+
+  /**
+   * Something Ben fired or threw landed at (x, y): a noise (once per `cooldownMs`), shown as a faint ring as far as
+   * it carries. Guards who hear it and haven't seen Ben walk over to look.
+   */
+  private distract(x: number, y: number): void {
+    if (keepEnv.awake || this.now < this.noiseReadyAt) return;
+    this.noiseReadyAt = this.now + KEEP_DISTRACT.cooldownMs;
+    makeNoise(x, y, this.kit.droneWorld.now, KEEP_DISTRACT.range, KEEP_DISTRACT.vertical, true);
+    this.distractions++;
+    this.kit.fx.ring(x, y, KEEP_DISTRACT.ringColor, KEEP_DISTRACT.range * 0.5, KEEP_DISTRACT.ringMs);
+  }
+
+  /** Any ward's alarm ringing right now. */
+  get anyAlarm(): boolean {
+    for (let i = 0; i < this.wards.length; i++) if (this.wards[i].alarm) return true;
+    return false;
   }
 
   /** The story springs a trap in a ward: its gates slam and its alarm rings (not counted against Ben). */

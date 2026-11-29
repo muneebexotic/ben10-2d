@@ -436,6 +436,9 @@ export class Combat implements CombatApi {
     return count;
   }
 
+  /** Something thrown landed at (x, y) (Chapter 10's guards hear it). */
+  onThrowLand: ((x: number, y: number) => void) | null = null;
+
   /** True while something thrown is still in the air. */
   get airborneThrows(): number {
     return this.thrown.length;
@@ -567,6 +570,7 @@ export class Combat implements CombatApi {
       const spared = th.obj.self ? [...th.pins, th.obj.self] : th.pins;
       const splashHits = this.blastExcept(th.x, th.y, th.splash, { ...th.hit, x: th.x - th.vx * 0.05, y: th.y }, spared);
       this.hooks.onThrowLanded?.(th.pins.filter((p) => p.countsAsEnemy).length + splashHits, th.x, th.y);
+      this.onThrowLand?.(th.x, th.y);
     }
   }
 }

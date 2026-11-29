@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getAlien } from '../src/aliens/registry';
 import { IRONCROWN } from '../src/config/ironcrown';
-import { FORM_VISIBILITY, KEEP_SIGHT, TAKEDOWN } from '../src/config/keep';
+import { FORM_VISIBILITY, KEEP_DISTRACT, KEEP_NOISE_MS, KEEP_SIGHT, TAKEDOWN } from '../src/config/keep';
 import { buildCells, cellAt } from '../src/levels/buildLevel';
 import { CHAPTER_10, KEEP_OUTDOORS, keepOutdoorsAt } from '../src/levels/chapter10';
 import { HUMAN_CAPS, reachableFrom, type Capabilities, type Pos } from '../src/levels/reachability';
@@ -10,9 +10,9 @@ import { metaOf, LEVEL_META } from '../src/levels/manifest';
 import { CARDS } from '../src/levels/cards';
 import { ACHIEVEMENTS } from '../src/config/achievements';
 import { storyAliens } from '../src/systems/Unlocks';
-import { fillRate, fromFront, inSight, isTakedown, stepSuspicion, visibilityOf, type Eye } from '../src/entities/enemies/keep/sight';
+import { fillRate, fromFront, hearsNoise, inSight, isTakedown, stepSuspicion, visibilityOf, type Eye } from '../src/entities/enemies/keep/sight';
 import { channelOrder, moveAt, resolveHit, stageFor, stageStartHp, ENDING_CUES } from '../src/entities/bosses/ironcrown/rules';
-import { CH10_GLASS, CH10_JOB, CH10_SEARCH, CH10_TRAP } from '../src/scenes/level/keep/story/lines';
+import { CH10_GLASS, CH10_JOB, CH10_RADIO, CH10_SEARCH, CH10_TRAP } from '../src/scenes/level/keep/story/lines';
 import { IRONCROWN_INTRO } from '../src/entities/bosses/ironcrown/lines';
 import { CHAPTERS } from '../src/levels/chapters';
 
@@ -165,6 +165,25 @@ describe('stealth', () => {
     expect(isTakedown({ ...g, alerted: true }, 80, true)).toBe(false);
     expect(fromFront(100, 1, 120)).toBe(true);
     expect(fromFront(100, -1, 120)).toBe(false);
+  });
+
+  it('a guard hears a distraction that lands near him, once, while it\'s fresh', () => {
+    const n = { x: 200, y: 100, at: 1000, range: KEEP_DISTRACT.range, vertical: KEEP_DISTRACT.vertical };
+    expect(hearsNoise(n, 200 - KEEP_DISTRACT.range + 10, 100, 1100, -Infinity, KEEP_NOISE_MS)).toBe(true);
+    // Too far across, too far up (a wall walk above the yard), too old, or already checked.
+    expect(hearsNoise(n, 200 - KEEP_DISTRACT.range - 10, 100, 1100, -Infinity, KEEP_NOISE_MS)).toBe(false);
+    expect(hearsNoise(n, 200, 100 - KEEP_DISTRACT.vertical - 4, 1100, -Infinity, KEEP_NOISE_MS)).toBe(false);
+    expect(hearsNoise(n, 200, 100, 1000 + KEEP_NOISE_MS + 1, -Infinity, KEEP_NOISE_MS)).toBe(false);
+    expect(hearsNoise(n, 200, 100, 1100, 1000, KEEP_NOISE_MS)).toBe(false);
+    // A newer noise is heard again.
+    expect(hearsNoise({ ...n, at: 1500 }, 200, 100, 1600, 1000, KEEP_NOISE_MS)).toBe(true);
+    // A fight carries up and down.
+    expect(hearsNoise({ ...n, vertical: Infinity }, 200, -400, 1100, -Infinity, KEEP_NOISE_MS)).toBe(true);
+  });
+
+  it('the radio\'s first chatter is the distraction tip', () => {
+    expect(CH10_RADIO[0].text).toContain('THROW SOMETHING');
+    for (const l of CH10_RADIO) expect(['max', 'gwen']).toContain(l.who);
   });
 });
 

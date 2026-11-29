@@ -1,5 +1,5 @@
 import { TILE } from '../../../config/constants';
-import { ARBALIST, KEEP_ALARM, KEEP_SIGHT, KEEP_TORCH, SENTINEL, SHIELDBEARER, SQUIRE } from '../../../config/keep';
+import { ARBALIST, KEEP_ALARM, KEEP_DISTRACT, KEEP_NOISE_MS, KEEP_SIGHT, KEEP_TORCH, SENTINEL, SHIELDBEARER, SQUIRE } from '../../../config/keep';
 import { TELL } from '../../../config/tells';
 import { KEEP_TEX } from '../../../scenes/preload/cartoon/keep/keepSheets';
 import { pace } from '../../../systems/Difficulty';
@@ -11,9 +11,9 @@ import type { BrainOpts } from '../brains';
 import type { Drone, DroneBrain, DroneWorld } from '../Drone';
 import { show } from '../magic/kit';
 import { faceOf, setFace, walkPhysics } from '../mutants/kit';
-import { keepEnv } from './kit';
+import { keepEnv, makeNoise } from './kit';
 import { KEEP_SFX } from './sfx';
-import { fillRate, fromFront, inSight, isTakedown, lightFactor, stepSuspicion, type Eye, type Seen } from './sight';
+import { fillRate, fromFront, hearsNoise, inSight, isTakedown, lightFactor, stepSuspicion, type Eye, type Seen } from './sight';
 
 /** The dead torch each guard is on his way to relight. */
 const torchFor = new WeakMap<Drone, string>();
@@ -129,6 +129,23 @@ abstract class GuardBrain implements DroneBrain {
       this.hunt(d, w, dtMs);
       return;
     }
+    // A noise he hasn't checked yet (a fight nearby, or something thrown past him) gets him walking over to see,
+    // whatever he was doing short of staring at Ben. A new one while he's on his way sends him to the new spot.
+    const n = keepEnv.noise;
+    if (d.state !== 'look' && hearsNoise(n, d.x, d.y, w.now, d.memo.heardAt ?? -Infinity, KEEP_NOISE_MS)) {
+      d.memo.heardAt = n.at;
+      d.memo.invX = n.x;
+      d.memo.sus = Math.max(d.memo.sus ?? 0, n.distraction ? KEEP_DISTRACT.suspicion : KEEP_ALARM.noise);
+      if (n.distraction) w.fx.popText(d.x, d.y - d.brain.body.height / 2 - 12, 'WHAT WAS THAT?', 0xffe08a);
+      // A torch he was on his way to relight waits for someone else (or him, later).
+      const id = torchFor.get(d);
+      if (id) {
+        torchFor.delete(d);
+        keepEnv.releaseTorch?.(id);
+      }
+      d.setState('investigate');
+      return;
+    }
     switch (d.state) {
       case 'look': {
         // Stopped, peering at where he thinks he saw something; turning to face it.
@@ -169,14 +186,7 @@ abstract class GuardBrain implements DroneBrain {
         return;
       }
     }
-    // Calm: a noise nearby or a dark torch gets him walking over to see.
-    const n = keepEnv.noise;
-    if (w.now - n.at < 600 && Math.abs(n.x - d.x) < KEEP_ALARM.noiseRange) {
-      d.memo.invX = n.x;
-      d.memo.sus = Math.max(d.memo.sus ?? 0, KEEP_ALARM.noise);
-      d.setState('investigate');
-      return;
-    }
+    // Calm: a dark torch gets him walking over to relight it.
     const dead = keepEnv.deadTorch?.(d.x, d.y, KEEP_TORCH.noticeRange) ?? null;
     if (dead) {
       torchFor.set(d, dead.id);
@@ -214,9 +224,8 @@ abstract class GuardBrain implements DroneBrain {
   }
 
   onHurt(d: Drone, w: DroneWorld): void {
-    keepEnv.noise.x = d.x;
-    keepEnv.noise.y = d.y;
-    keepEnv.noise.at = w.now;
+    // A fight carries across the ward's floor (up and down too: the walls hear it).
+    makeNoise(d.x, d.y, w.now, KEEP_ALARM.noiseRange, Infinity, false);
     if (!this.alerted(d)) this.alert(d, w, true);
   }
 

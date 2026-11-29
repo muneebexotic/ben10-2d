@@ -241,10 +241,14 @@ export class Projectiles {
       playSfx('splat', 0.5, p.kind === 'spit' ? 0.7 : 1.1);
     }
     this.onImpact?.(p);
+    if (p.team === 'player') this.onLanded?.(p.x, p.y);
   }
 
   /** Called whenever a shot ends on something (the level makes puddles from mutagen spit). */
   onImpact: ((p: Projectile) => void) | null = null;
+
+  /** One of Ben's shots ended on something, or a seed bomb burst (Chapter 10's guards hear it). */
+  onLanded: ((x: number, y: number) => void) | null = null;
 
   /** A fused shot bursts (Combat deals its blast). */
   onBurst: ((p: Projectile) => void) | null = null;
@@ -270,6 +274,7 @@ export class Projectiles {
     if (!p.active || !p.fuse) return;
     const f = p.fuse;
     this.onBurst?.(p);
+    if (p.team === 'player') this.onLanded?.(p.x, p.y);
     this.fx.ring(p.x, p.y, f.color, f.radius, 260);
     this.fx.burst('leaf', p.x, p.y, 10);
     const ground = groundBelow ? groundBelow(p.x, p.y - 4) : p.y;

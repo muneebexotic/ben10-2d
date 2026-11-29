@@ -1,4 +1,5 @@
 import { TILE } from '../../../../config/constants';
+import { KEEP_RADIO } from '../../../../config/keep';
 import type { ChapterStory } from '../../../../chapters/types';
 import type { TrackName } from '../../../../systems/audio/Music';
 import type { Controls } from '../../../../systems/InputMap';
@@ -8,7 +9,7 @@ import type { UnlockBeat } from '../../story/UnlockBeat';
 import type { Line } from '../../story/Dialogue';
 import { KeepSystems } from '../KeepSystems';
 import { Job } from './Job';
-import { CH10_SPINE, CH10_WALL } from './lines';
+import { CH10_RADIO, CH10_SPINE, CH10_WALL } from './lines';
 import { Reliquary } from './Reliquary';
 import { Vault } from './Vault';
 
@@ -44,14 +45,20 @@ class MusicZones implements SetPiece {
   destroy(): void {}
 }
 
-/** Max and Gwen on the radio from the boat: a line as Ben passes each spot (once a run). */
+/**
+ * Max and Gwen on the radio from the boat: a line as Ben passes each spot (once a run), and their chatter now and
+ * then in a calm stretch (no alarm, no knight close, nothing else being said, the castle still asleep).
+ */
 class Radio implements SetPiece {
   readonly cinematic = false;
   readonly storyLock = false;
   private readonly calls: Array<{ x: number; lines: readonly Line[]; done: boolean }>;
+  private chatterIn: number = KEEP_RADIO.firstMs;
+  private chatterIndex = 0;
 
   constructor(
     private readonly kit: StoryKit,
+    private readonly systems: KeepSystems,
     resumeX: number,
   ) {
     this.calls = [
@@ -60,13 +67,30 @@ class Radio implements SetPiece {
     ];
   }
 
-  update(_dtMs: number, _realDtMs: number, _controls: Controls): void {
-    const px = this.kit.player.x / TILE;
+  update(dtMs: number, _realDtMs: number, _controls: Controls): void {
+    const kit = this.kit;
+    const px = kit.player.x / TILE;
     for (const c of this.calls) {
       if (c.done || px < c.x) continue;
       c.done = true;
-      this.kit.dialogue.play(c.lines, { skippable: true });
+      kit.dialogue.play(c.lines, { skippable: true });
     }
+    if (keepEnv.awake || this.chatterIndex >= CH10_RADIO.length) return;
+    if (this.systems.anyAlarm || kit.dialogue.playing || kit.player.dead) {
+      this.chatterIn = Math.max(this.chatterIn, KEEP_RADIO.firstMs / 2);
+      return;
+    }
+    this.chatterIn -= dtMs;
+    if (this.chatterIn > 0) return;
+    const E = KEEP_RADIO.everyMs;
+    this.chatterIn = E[0] + Math.random() * (E[1] - E[0]);
+    if (kit.nearestEnemy(kit.player.x, kit.player.y, KEEP_RADIO.quietRange)) {
+      // A knight close by: try again soon.
+      this.chatterIn = KEEP_RADIO.firstMs / 2;
+      return;
+    }
+    const line = CH10_RADIO[this.chatterIndex++];
+    kit.dialogue.say(line.who, line.text, line.ms);
   }
 
   destroy(): void {}
@@ -93,7 +117,7 @@ export function buildKeepStory(kit: StoryKit, resumePx: number, unlockBeats: Rea
       ...(intro ? [intro] : []),
       new Reliquary(kit, plan, unlockBeats.get('bramble') ?? null, systems, resumeX),
       new Vault(kit, plan, systems, resumeX),
-      new Radio(kit, resumeX),
+      new Radio(kit, systems, resumeX),
     ],
   };
 }
