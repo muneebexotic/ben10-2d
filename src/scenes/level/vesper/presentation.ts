@@ -27,7 +27,7 @@ export function vesperArtRes(game: Phaser.Game): number {
  */
 export function enterVesper(scene: Phaser.Scene): HdMirror {
   const res = vesperArtRes(scene.game);
-  makeCastArt(scene, res);
+  makeCastArt(scene, res, 9);
   makeRigPortrait(scene, HD_PORTRAITS.umbra, castRig('umbra'), { clip: 'talk', t: 0.25, cx: 2, cy: -62, scale: 0.95, bg: 0x0e0a22, glow: 0xb8a0ff }, res);
   const twins = [...makeHudIcons(scene, res), ...makeHudProps(scene, res), ...makeFamilyPortraits(scene, res)];
   registerHdSkin({ textures: twins, font: makeHdFont(scene, res) });
