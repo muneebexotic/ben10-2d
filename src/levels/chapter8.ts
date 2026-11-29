@@ -129,6 +129,8 @@ floor(367, 38, 57, 8);
 platforms.push({ x: 367, y: 17, w: 6 });
 // The trapeze platforms.
 platforms.push({ x: 380, y: 28, w: 4 }, { x: 412, y: 28, w: 4 }, { x: 394, y: 22, w: 5 });
+// The crow's nest high in the rigging (the vine card's perch: a ring under it, once Bramble is on the dial).
+platforms.push({ x: 395, y: 10, w: 3 });
 
 const entities: EntitySpawn[] = [
   // ---- The midway
@@ -205,7 +207,8 @@ const entities: EntitySpawn[] = [
   { type: 'checkpoint', id: 'cp-bigtop', x: 369, y: 17, density: 'sparse', label: 'THE BIG TOP' },
   { type: 'bouncePad', id: 'pad-ring-l', x: 377, y: 38, power: 640 },
   { type: 'bouncePad', id: 'pad-ring-r', x: 414, y: 38, power: 640 },
-  { type: 'card', id: 'ch8-card-tent', x: 396, y: 8, requires: 'bramble' },
+  { type: 'card', id: 'ch8-card-tent', x: 396, y: 10, requires: 'bramble' },
+  { type: 'grapple', id: 'ch8-ring-rigging', x: 396, y: 14, look: 'chain', requires: 'bramble' },
   { type: 'alienHint', id: 'ch8-tent-hint', alien: 'bramble', x: 391, y: 30, w: 10, h: 8, line: 'THE TOP OF THE TENT... IF I HAD A VINE.' },
   { type: 'boss', kind: 'cacklejack', x: 396, y: 36, arenaFrom: 376, arenaTo: 416, triggerX: 377, floor: 38, stages: ['cp-highwire', 'cp-bighead'] },
   { type: 'checkpoint', id: 'cp-highwire', x: 377, y: 38, density: 'sparse', label: 'THE HIGH WIRE', hidden: true },

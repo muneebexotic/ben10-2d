@@ -34,7 +34,7 @@ export interface Capabilities {
 /** A vine reaches a ring this many tiles away (BRAMBLE.swing.reach in tiles, rounded down). */
 export const SWING_REACH_TILES = 7;
 /** From a ring, a fling lands this far either side, and this high above to this far below the ring's row. */
-const SWING_LAND = { across: 7, above: 3, below: 8 } as const;
+const SWING_LAND = { across: 7, above: 4, below: 8 } as const;
 
 /** Each alien declares its own envelope in its definition (`reach`). */
 export const HUMAN_CAPS: Capabilities = { jumpUp: 3, jumpAcross: 4, canBurn: false, canSmash: false, canRunWater: false };
@@ -212,7 +212,8 @@ function headroom(grid: TileGrid, blocked: Set<string>, x: number, y: number, ri
 }
 
 /** Breadth-first search over standable cells. Returns every reachable position key. */
-export function reachableFrom(level: LevelData, baseGrid: TileGrid, start: Pos, caps: Capabilities): Set<string> {
+/** `swung`, when given, collects the ids of the grapple rings the vine can catch on the way. */
+export function reachableFrom(level: LevelData, baseGrid: TileGrid, start: Pos, caps: Capabilities, swungOut?: Set<string>): Set<string> {
   const grid = withOpened(baseGrid, openedCells(level, caps));
   const blocked = blockedCells(level, caps);
   const machineRides = rides(level, caps);
@@ -239,6 +240,7 @@ export function reachableFrom(level: LevelData, baseGrid: TileGrid, start: Pos, 
     if (swung.has(i)) return;
     swung.add(i);
     const r = rings[i];
+    swungOut?.add(r.id);
     for (let dy = -SWING_LAND.above; dy <= SWING_LAND.below; dy++) {
       for (let dx = -SWING_LAND.across; dx <= SWING_LAND.across; dx++) {
         if (isStandable(level, grid, blocked, r.x + dx, r.y + dy, caps)) visit({ x: r.x + dx, y: r.y + dy });

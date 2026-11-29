@@ -221,6 +221,7 @@ const entities: EntitySpawn[] = [
   { type: 'checkpoint', id: 'cp-pump', x: 297, y: 36, density: 'sparse', label: 'PUMP HALL' },
   { type: 'pump', id: 'p-2', x: 299, y: 36, label: 'PUMP 2', sets: [[{ tank: 't-p2', level: 23 }, { tank: 't-p1', level: 46 }]] },
   { type: 'card', id: 'ch7-card-vine', x: 287, y: 21, requires: 'bramble' },
+  { type: 'grapple', id: 'ch7-ring-shaft', x: 287, y: 18, look: 'chain', requires: 'bramble' },
   { type: 'alienHint', id: 'ch7-vine-hint', alien: 'bramble', x: 285, y: 22, w: 5, h: 4, line: 'WAY UP THERE... I WOULD NEED A VINE.' },
   { type: 'deep', kind: 'eel', x: 290, y: 45 },
   { type: 'tank', id: 't-p3', x: 302, w: 18, top: 22, bottom: 46, level: 23 },
