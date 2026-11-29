@@ -41,6 +41,13 @@ export const GAME_OVER_TIPS: readonly GameOverTip[] = [
   { text: 'DYNAMITE GOES OFF WITH FIRE, AN EXPLOSION OR A HARD HIT. CRACKED ROCK DOES NOT LIKE IT.', chapters: [5] },
   { text: "KRAAB'S FRONT IS SHELLED. HIT HIM FROM BEHIND, OR LURE HIM UNDER THE CRACKED PILLAR.", chapters: [5] },
   { text: 'TETRAX GLINTS BEFORE EVERY STRIKE. SMASHES CRACK HIM; FIRE HEATS HIM UP FOR A COMBO.', chapters: [5] },
+  // Chapter 9 (Mount Vesper).
+  { text: 'SHADES ARE ONLY SOLID IN THE LIGHT. WAIT FOR THE LIGHTNING, OR LIGHT A LAMP.', chapters: [9] },
+  { text: 'HIT A LAMP TO LIGHT IT. A SHADE THAT DRIFTS INTO ITS GLOW BURNS.', chapters: [9] },
+  { text: 'HEATBLAST IS A WALKING LAMP: SHADES NEAR HIM ARE SOLID.', chapters: [9], needs: 'heatblast' },
+  { text: "UMBRA IS SPENT AFTER HIS SCREAM. HIT HIM THEN, LIGHT OR NO LIGHT.", chapters: [9] },
+  { text: 'IN THE DOME AT DAWN: TURN THE CRANK, THEN HIT THE MIRROR TO THROW THE SUN AT HIM.', chapters: [9] },
+  { text: "ROCKERS STOP DAZED AT A WALL. HIT THEM FROM BEHIND FOR DOUBLE.", chapters: [9] },
 ];
 
 export function tipsFor(chapter: number, aliens: readonly string[]): readonly GameOverTip[] {
