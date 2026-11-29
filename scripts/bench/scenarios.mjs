@@ -237,6 +237,26 @@ export const SCENARIOS = [
     play: (page, ms) => brawl(page, ms),
   },
   {
+    id: 'ch9-hill',
+    title: 'Ch9 THE HILL PATH (the storm: rain sheets, lightning that lights the world, lamps, shades in the dark, gloom crows, the lightning pine)',
+    query: 'level=ch9&start=cp-hill',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 2);
+    },
+    play: (page, ms) => brawl(page, ms),
+  },
+  {
+    id: 'ch9-firstlight',
+    title: 'Ch9 UMBRA, FIRST LIGHT (UMBRA\'s rig, the dawn, the sunbeam and the mirror\'s ray, shades, the dome\'s machinery)',
+    query: 'level=ch9&start=cp-firstlight',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+    },
+    play: (page, ms) => brawl(page, ms),
+  },
+  {
     id: 'ch6-hex',
     title: 'Ch6 HEX AND CHARMCASTER, phase 3 (illusions, ward threads, cataclysm, Max, rocklings)',
     query: 'level=ch6&start=cp-towertop',

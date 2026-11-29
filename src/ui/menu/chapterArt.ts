@@ -40,6 +40,8 @@ export function chapterArt(scene: Phaser.Scene, chapter: ChapterInfo, open: bool
     out.push(...silverSpur(scene, bg, w, h));
   } else if (open && chapter.number === 7) {
     out.push(...plumbersDeep(scene, bg, w, h));
+  } else if (open && chapter.number === 9) {
+    out.push(...mountVesper(scene, bg, w, h));
   } else {
     const rim = ACT_COLORS[chapter.act] ?? PALETTE.omnitrix;
     bg.fillGradientStyle(0x05070f, 0x05070f, 0x141a33, 0x141a33, 1).fillRect(-w / 2, -h / 2, w, h);
@@ -322,6 +324,10 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
       out.push(...selfDestruct(scene, h));
       return;
     }
+    if (id === 'umbra') {
+      out.push(...eclipse(scene, x, -4, Math.min(28, h * 0.22), rim));
+      return;
+    }
     const tex = textureFor(id);
     if (!tex) return;
     const fit = id === 'greymatter' ? 1 : Math.min(2, (h - 10) / tex.h);
@@ -340,7 +346,8 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
     out.push(silhouette(scene, tex, x, base, scale, SHADOW, 1, crop));
     if (id === 'greymatter') out.push(pixelText(scene, x + 10, floor - 18, '?', { originX: 0.5, originY: 0.5, color: rim }));
   });
-  if (!ids.includes('omnitrix')) out.push(pixelText(scene, 0, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
+  // The question mark sits in the window's top-left corner, clear of the tallest silhouette (the lock is top right).
+  if (!ids.includes('omnitrix')) out.push(pixelText(scene, -w / 2 + 12, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
   return out;
 }
 
@@ -382,6 +389,77 @@ function textureFor(id: string): { key: string; frame: number; h: number } | nul
     return { key, frame: 0, h: heights[id as SilhouetteId] };
   }
   return null;
+}
+
+/** UMBRA (Chapter 9) as Chapter Select shows him: an eclipse, a black disc in a burning corona, one green crescent of an eye. */
+function eclipse(scene: Phaser.Scene, x: number, y: number, r: number, rim: number): Phaser.GameObjects.GameObject[] {
+  const glow = scene.add.image(x, y, TEX.light).setScale(r / 18).setTint(0xb8a0ff).setAlpha(0.45).setBlendMode(Phaser.BlendModes.ADD);
+  const g = scene.add.graphics();
+  g.fillStyle(0xe8e0ff, 0.9);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const r1 = r + 3 + (i % 3) * 2;
+    g.fillTriangle(x + Math.cos(a - 0.16) * r, y + Math.sin(a - 0.16) * r, x + Math.cos(a) * r1, y + Math.sin(a) * r1, x + Math.cos(a + 0.16) * r, y + Math.sin(a + 0.16) * r);
+  }
+  g.fillStyle(0x05040c, 1).fillCircle(x, y, r);
+  g.lineStyle(1, rim, 0.8).strokeCircle(x, y, r);
+  g.fillStyle(0x7dff5a, 1).fillEllipse(x + r * 0.15, y - r * 0.1, r * 0.7, r * 0.18);
+  scene.tweens.add({ targets: glow, alpha: 0.2, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.InOut' });
+  return [glow, g];
+}
+
+/**
+ * Chapter 9's window: Mount Vesper in the storm, the observatory on its summit with its slit lit, rain, a bolt
+ * cracking down, and an eclipse hanging in the clouds over the dome.
+ */
+function mountVesper(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  const floor = h / 2 - 6;
+  g.fillGradientStyle(0x080a18, 0x080a18, 0x2a3052, 0x2a3052, 1).fillRect(left, top, w, h);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(9);
+  // Storm clouds.
+  const clouds = scene.add.graphics();
+  for (let i = 0; i < 9; i++) clouds.fillStyle(i % 2 ? 0x1c2038 : 0x262a48, 0.95).fillEllipse(left + rng() * w, top + 8 + rng() * h * 0.25, 60 + rng() * 50, 14 + rng() * 8);
+  out.push(clouds);
+  // The eclipse over the dome.
+  const ex = w * 0.16;
+  out.push(...eclipse(scene, ex, top + 26, 11, 0xb8a0ff));
+  // The hill and the observatory on it.
+  const hill = scene.add.graphics();
+  hill.fillStyle(0x1a1e34, 1).fillTriangle(left - 10, floor, ex - 20, top + h * 0.52, w / 2 + 20, floor);
+  hill.fillStyle(0x10132a, 1).fillRect(left, floor, w, h / 2 - floor);
+  hill.fillStyle(0x262a44, 1).fillRect(ex - 12, top + h * 0.52 - 18, 18, 14);
+  hill.fillStyle(0x2e3250, 1).fillCircle(ex - 3, top + h * 0.52 - 18, 11);
+  hill.fillStyle(0xffd890, 1).fillRect(ex - 4, top + h * 0.52 - 29, 2, 10);
+  // Pines along the bottom.
+  hill.fillStyle(0x0a0e18, 1);
+  for (let i = 0; i < 12; i++) {
+    const px = left + 6 + i * (w / 11);
+    hill.fillTriangle(px, floor - 18 - (i % 3) * 6, px - 7, floor + 2, px + 7, floor + 2);
+  }
+  out.push(hill);
+  // Rain, and a bolt that cracks down now and then.
+  const rain = scene.add.graphics();
+  rain.lineStyle(1, 0xa8b8e8, 0.35);
+  for (let i = 0; i < 40; i++) {
+    const rx = left + rng() * w;
+    const ry = top + rng() * h;
+    rain.lineBetween(rx, ry, rx - 2, ry + 6);
+  }
+  out.push(rain);
+  const bolt = scene.add.graphics();
+  const bx = left + w * 0.3;
+  bolt.lineStyle(2, 0xffffff, 1);
+  bolt.beginPath();
+  bolt.moveTo(bx, top);
+  for (let i = 1; i <= 6; i++) bolt.lineTo(bx + (i % 2 ? 6 : -4), top + i * ((floor - top) / 6) * 0.8);
+  bolt.strokePath();
+  bolt.setAlpha(0);
+  scene.tweens.add({ targets: bolt, alpha: { from: 1, to: 0 }, duration: 260, repeat: -1, repeatDelay: 2600 });
+  out.push(bolt);
+  return out;
 }
 
 /** Chapter 11: no silhouette, just the Omnitrix glowing red with a countdown. */

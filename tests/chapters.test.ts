@@ -18,7 +18,8 @@ describe('chapter catalogue', () => {
 
   it('every silhouette on a locked card can be drawn', () => {
     for (const c of CHAPTERS) {
-      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'vilgax' || id === 'omnitrix', `${c.number}: ${id}`).toBe(true);
+      // 'umbra' (Chapter 9's eclipse) and 'omnitrix' (Chapter 11's countdown) are drawn shapes, not sprites.
+      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'vilgax' || id === 'omnitrix' || id === 'umbra', `${c.number}: ${id}`).toBe(true);
     }
   });
 

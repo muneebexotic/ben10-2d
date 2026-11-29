@@ -178,7 +178,7 @@ class Session {
 
 // ------------------------------------------------------------------ the sweep
 
-const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'];
+const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'];
 /** The story's one named forced misfire (FORCED_MISFIRES in src/systems/MisfireRules.ts). */
 const FORCED_MISFIRES = ['ch5-lift'];
 
@@ -298,6 +298,25 @@ async function sweepLevels(s) {
   await s.check('act2end-complete-0');
   await sleep(4200);
   await s.check('act2end-complete-1');
+  // The Act 3 ending: sunrise over Mount Vesper, the watch counting down, the title, ACT 3 COMPLETE.
+  await s.scenesOnly([['ActEnd', { act: 3, levelId: 'ch9', then: { cleared: 'ch9', firstClear: true } }]]);
+  for (const [i, ms] of [[0, 3200], [1, 6000]]) {
+    await sleep(ms);
+    await s.check(`act3end-dawn-${i}`);
+  }
+  await s.page.keyboard.press('Enter');
+  await sleep(1400);
+  await s.page.keyboard.press('Enter');
+  await sleep(4200);
+  await s.check('act3end-watch');
+  await s.page.keyboard.press('Enter');
+  await sleep(1200);
+  await s.check('act3end-title');
+  await s.page.keyboard.press('Enter');
+  await sleep(2600);
+  await s.check('act3end-complete-0');
+  await sleep(4200);
+  await s.check('act3end-complete-1');
   await s.goto('level=ch4&start=cp-highscore&god=1&mute=1', 'arcade');
   await s.waitScene('Level');
   await sleep(1500);
@@ -531,6 +550,8 @@ const BOSS_FIGHTS = [
   { level: 'ch7', cp: 'cp-moonpool', teleport: [414 * 16, 40 * 16] },
   // Down into the big top's ring: the fight starts as Ben lands past its edge.
   { level: 'ch8', cp: 'cp-bigtop', teleport: [380 * 16, 38 * 16] },
+  // Through the dome's door: the fight starts as Ben walks in.
+  { level: 'ch9', cp: 'cp-dome', teleport: [350 * 16, 31 * 16] },
 ];
 const HIT_KINDS = ['melee', 'fire', 'burst', 'rocket', 'smash', 'slime', 'tech'];
 
