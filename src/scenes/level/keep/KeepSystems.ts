@@ -95,6 +95,8 @@ interface Ward {
   bellAt: number;
   rang: boolean;
   passed: boolean;
+  /** No ALL CLEAR before this (game ms): a trap's knights are still on their way in. */
+  holdUntil: number;
   gates: Array<{ rect: { x: number; y: number; w: number; h: number }; img: Phaser.GameObjects.Image; shut: boolean }>;
 }
 
@@ -181,7 +183,7 @@ export class KeepSystems implements SetPiece {
       this.tanks = new Tanks(scene, kit.level, kit.fx, (tx, ty) => !kit.world.isSolid(tx * TILE + 1, ty * TILE + 1));
       kit.setWater(this.tanks);
     }
-    for (let i = 0; i < 10; i++) this.cones.push(scene.add.image(0, 0, KEEP_ART.cone).setOrigin(0, 0.5).setDepth(DEPTH.props + 1).setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
+    for (let i = 0; i < 10; i++) this.cones.push(scene.add.image(0, 0, KEEP_ART.cone).setOrigin(0, 0.5).setDepth(DEPTH.lightmap + 1).setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
     this.meters = scene.add.graphics().setDepth(DEPTH.fxTop);
     this.hiddenIcon = scene.add.text(0, 0, 'HIDDEN', { fontFamily: 'monospace', fontSize: '7px', color: '#9aff9a' }).setOrigin(0.5, 1).setDepth(DEPTH.fxTop).setVisible(false).setResolution(3);
 
@@ -215,7 +217,7 @@ export class KeepSystems implements SetPiece {
       return { rect: { x: g.x, y: g.y, w: 1, h: g.h }, img, shut: false };
     });
     // A ward behind a resumed run was crossed already (no UNSEEN for it, no alarm in it).
-    return { spawn: e, from: e.from * TILE, to: e.to * TILE, alarm: false, clearAt: 0, bellAt: 0, rang: false, passed: resumeX >= e.to, gates };
+    return { spawn: e, from: e.from * TILE, to: e.to * TILE, alarm: false, clearAt: 0, bellAt: 0, rang: false, passed: resumeX >= e.to, holdUntil: 0, gates };
   }
 
   // ------------------------------------------------------------ Queries
@@ -271,6 +273,18 @@ export class KeepSystems implements SetPiece {
     }
   }
 
+  /** The story springs a trap in a ward: its gates slam and its alarm rings (not counted against Ben). */
+  trap(wardId: string): void {
+    const w = this.wards.find((x) => x.spawn.id === wardId);
+    if (!w || w.alarm) return;
+    w.alarm = true;
+    w.bellAt = 0;
+    w.clearAt = 0;
+    w.holdUntil = this.now + 4000;
+    this.shutGates(w, true);
+    this.kit.fx.shake(FX.shakeLight, 220);
+  }
+
   /** The alarm in the ward at world x (a guard saw Ben, or a seeker did). */
   raise(x: number): void {
     const w = this.wardAt(x);
@@ -278,6 +292,7 @@ export class KeepSystems implements SetPiece {
     w.alarm = true;
     w.rang = true;
     w.bellAt = 0;
+    w.holdUntil = this.now + KEEP_ALARM.reinforceMs + 600;
     this.alarms++;
     if (x < (this.kit.level.story?.keep?.vault.glassX ?? Infinity) * TILE) this.quiet = false;
     EventBus.emit('hud:banner', { title: 'ALARM!', color: PALETTE.enemy, durationMs: 1100, style: 'slam' });
@@ -403,7 +418,7 @@ export class KeepSystems implements SetPiece {
       // ALL CLEAR once no alerted knight in the ward is still up.
       let up = 0;
       for (const d of keepEnv.guards) if (d.alive && d.x >= w.from - 40 && d.x < w.to + 40 && (d.brain.kind === 'sentinel' ? d.memo.awake === 1 : d.memo.alert === 1)) up++;
-      if (up > 0) {
+      if (up > 0 || this.now < w.holdUntil) {
         w.clearAt = 0;
         continue;
       }
@@ -463,7 +478,9 @@ export class KeepSystems implements SetPiece {
         const c = this.cones[i++];
         const e = v.eye;
         c.setVisible(true).setPosition(e.x, e.y).setScale((e.facing < 0 ? -1 : 1) * (e.range / 150), (Math.tan(e.halfAngle) * e.range * 2) / 70).setRotation(e.facing * (e.tilt ?? 0));
-        c.setTint(v.mood === 1 ? 0xffe04a : 0xffd88a).setAlpha(v.mood === 1 ? 0.5 : 0.32);
+        c.setTint(v.mood === 1 ? 0xffe04a : 0xffd88a).setAlpha(v.mood === 1 ? 0.75 : 0.5);
+        // His lantern lights the ground round him too (it's a real light: it shows him, and what's near him).
+        this.kit.lighting.add(e.x, e.y, 34, 0xffc86a, 0.75);
       }
       const sus = d.memo.sus ?? 0;
       if (d.memo.alert === 1 || sus <= 0.02 || keepEnv.awake) continue;

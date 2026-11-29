@@ -3,6 +3,7 @@ import type { DamageOutcome, Player } from '../../../entities/Player';
 import type { Damageable, Hazard } from '../../../entities/types';
 import type { Projectiles } from '../../../entities/Projectiles';
 import type { Drone, DroneWorld } from '../../../entities/enemies/Drone';
+import type { BrainOpts } from '../../../entities/enemies/brains';
 import type { Machine } from '../../../entities/tech/Machine';
 import type { Telegraphs } from '../../../entities/enemies/Telegraphs';
 import type { EnemyKind, LevelData } from '../../../levels/types';
@@ -68,7 +69,7 @@ export interface StoryKit {
   /** The level's intro drones fly in (Chapter 2's opening hands control over with them). */
   spawnIntroDrones(): void;
   /** A drone that joins the fight now. `roam`: free of its spawn leash (it follows the action). */
-  spawnDrone(kind: EnemyKind, x: number, y: number, opts?: { roam?: boolean; delayMs?: number }): Drone;
+  spawnDrone(kind: EnemyKind, x: number, y: number, opts?: { roam?: boolean; delayMs?: number; brain?: BrainOpts }): Drone;
   /** Lights a (hidden) checkpoint: split, save point, banner. */
   reachCheckpoint(id: string): void;
   playMusic(track: TrackName): void;

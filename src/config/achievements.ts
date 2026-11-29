@@ -25,7 +25,7 @@ export type LifetimeCounter =
   | 'weakHits'
   | 'dryKOs';
 
-export type AchievementIcon = 'heatblast' | 'fourarms' | 'xlr8' | 'wildmutt' | 'stinkfly' | 'upgrade' | 'diamondhead' | 'ghostfreak' | 'greymatter' | 'ripjaws' | 'ricochet' | 'ben' | 'gwen' | 'smoothy' | 'card' | 'boss' | 'clock' | 'skull' | 'omnitrix' | 'star' | 'laugh' | 'heart';
+export type AchievementIcon = 'heatblast' | 'fourarms' | 'xlr8' | 'wildmutt' | 'stinkfly' | 'upgrade' | 'diamondhead' | 'ghostfreak' | 'greymatter' | 'ripjaws' | 'ricochet' | 'bramble' | 'ben' | 'gwen' | 'smoothy' | 'card' | 'boss' | 'clock' | 'skull' | 'omnitrix' | 'star' | 'laugh' | 'heart';
 
 export interface AchievementDef {
   id: string;
@@ -85,6 +85,11 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'grandpas-back', title: "GRANDPA'S BACK", text: 'DRIVE UMBRA OUT OF GRANDPA MAX WITHOUT TAKING A HIT', icon: 'heart' },
   { id: 'first-light', title: 'FIRST LIGHT', text: "BURN UMBRA WITH SUNLIGHT OFF DIAMONDHEAD'S SHIELD", icon: 'diamondhead' },
   { id: 'act-3', title: 'SECRETS', text: 'FINISH ACT 3', icon: 'omnitrix', secret: true },
+  // Chapter 10 (Ravenspire Keep).
+  { id: 'whisper', title: 'NOT EVEN A WHISPER', text: 'REACH THE STARGLASS WITHOUT A SINGLE ALARM', icon: 'star' },
+  { id: 'nighty-night', title: 'NIGHTY NIGHT', text: 'TEN SILENT TAKEDOWNS IN ONE RUN OF RAVENSPIRE', icon: 'skull' },
+  { id: 'bush', title: 'WAS THAT BUSH ALWAYS THERE?', text: 'LET A GUARD WALK RIGHT PAST BRAMBLE ROOTED AS A SHRUB', icon: 'bramble' },
+  { id: 'disarmed', title: 'DISARMED', text: "TEAR IRONCROWN'S SHIELD AWAY WITH A SNAG", icon: 'boss' },
 ];
 
 /** Thrown enemies that bowl over this many in one throw: STEE-RIKE! */

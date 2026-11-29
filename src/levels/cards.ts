@@ -79,6 +79,14 @@ export const CARDS: readonly CardInfo[] = [
   { id: 'ch9-card-ghost', number: 64, name: 'PHANTOM PHIL', flavour: 'NOBODY HAS EVER PINNED HIM. NOBODY HAS EVER SEEN HIM, EITHER.', color: 0xb8a0ff, holo: true },
   { id: 'ch9-card-case', number: 65, name: 'STARGAZER STELLA', flavour: 'READS HER OPPONENTS LIKE A STAR CHART. CLOUDY NIGHTS ARE BAD.', color: 0xf2c24a },
   { id: 'ch9-card-gallery', number: 66, name: 'HIGH GALLERY HUGO', flavour: 'WATCHES EVERY MATCH FROM THE RAFTERS. REFUSES TO COME DOWN.', color: 0x4ab84a, holo: true },
+  // Chapter 10 (Ravenspire Keep).
+  { id: 'ch10-card-pool', number: 67, name: 'LOW TIDE LORNA', flavour: 'ONLY WRESTLES WHEN THE SEA IS OUT. VERY PUNCTUAL.', color: 0x3a8ab8 },
+  { id: 'ch10-card-tower', number: 68, name: 'WATCHTOWER WALT', flavour: 'SAW HIS OPPONENT COMING FROM THREE MILES OFF. STILL LOST.', color: 0x8a8aa8 },
+  { id: 'ch10-card-arch', number: 69, name: 'IVY ISOLDE', flavour: 'SWINGS INTO THE RING ON A VINE. NOBODY KNOWS WHERE SHE FINDS ONE.', color: 0x6ad84a, holo: true },
+  { id: 'ch10-card-chandelier', number: 70, name: 'CHANDELIER CHAD', flavour: 'HIS FINISHER IS CALLED THE LIGHTS OUT. IT IS EXACTLY WHAT IT SOUNDS LIKE.', color: 0xffc86a, holo: true },
+  { id: 'ch10-card-banner', number: 71, name: 'SIR BANNERMAN', flavour: 'HIDES BEHIND HIS OWN FLAG. SOMEHOW THIS WORKS.', color: 0xd04a58 },
+  { id: 'ch10-card-mousehole', number: 72, name: 'SQUEAKY SAOIRSE', flavour: 'GETS IN THROUGH THE KITCHEN. EVERY ARENA HAS A KITCHEN.', color: 0xc8b89a },
+  { id: 'ch10-card-relic', number: 73, name: 'STARGLASS SELENE', flavour: 'HER CARD GLOWS IN THE DARK. THE PRINTERS SWEAR THEY DID NOTHING.', color: 0x4ae8d8, holo: true },
 ];
 
 export function cardInfo(id: string): CardInfo | undefined {

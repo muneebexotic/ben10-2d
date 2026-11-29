@@ -29,7 +29,7 @@ describe('chapter catalogue', () => {
 });
 
 describe('chapter unlocks', () => {
-  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers, Cacklejack and Umbra open in turn; unbuilt chapters are coming soon', () => {
+  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers, Cacklejack, Umbra and The Iron Vigil open in turn; unbuilt chapters are coming soon', () => {
     expect(chapterState(CHAPTERS[0], [])).toBe('open');
     expect(chapterState(CHAPTERS[1], [])).toBe('locked');
     expect(chapterState(CHAPTERS[1], ['ch1'])).toBe('open');
@@ -47,7 +47,9 @@ describe('chapter unlocks', () => {
     expect(chapterState(CHAPTERS[7], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe('open');
     expect(chapterState(CHAPTERS[8], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe('locked');
     expect(chapterState(CHAPTERS[8], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe('open');
-    expect(chapterState(CHAPTERS[9], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe('soon');
+    expect(chapterState(CHAPTERS[9], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe('locked');
+    expect(chapterState(CHAPTERS[9], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe('open');
+    expect(chapterState(CHAPTERS[10], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'])).toBe('soon');
   });
 
   it('a built chapter opens once the one before it is done', () => {
@@ -73,6 +75,7 @@ describe('chapter unlocks', () => {
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'])).toBe(6);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe(7);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe(8);
-    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe(8);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe(9);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'])).toBe(9);
   });
 });

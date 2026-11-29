@@ -271,6 +271,34 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'cp-firstlight', label: 'FIRST LIGHT' },
     ],
   },
+  {
+    id: 'ch10',
+    chapter: 10,
+    name: 'THE IRON VIGIL',
+    theme: 'keep',
+    parTimeMs: 760_000,
+    look: 'hd',
+    cards: [
+      { id: 'ch10-card-pool' },
+      { id: 'ch10-card-tower' },
+      { id: 'ch10-card-arch' },
+      { id: 'ch10-card-mousehole' },
+      { id: 'ch10-card-chandelier' },
+      { id: 'ch10-card-banner' },
+      { id: 'ch10-card-relic' },
+    ],
+    checkpoints: [
+      { id: 'cp-causeway', label: 'THE CAUSEWAY' },
+      { id: 'cp-bailey', label: 'THE BAILEY' },
+      { id: 'cp-cloister', label: 'THE CLOISTER' },
+      { id: 'cp-hall', label: 'THE GREAT HALL' },
+      { id: 'cp-vault', label: 'THE VAULT' },
+      { id: 'cp-escape', label: 'THE ESCAPE' },
+      { id: 'cp-starforge', label: 'THE STARFORGE' },
+      { id: 'cp-forge', label: 'THE FORGE' },
+      { id: 'cp-starfall', label: 'STARFALL' },
+    ],
+  },
 ];
 
 /** The manifest entry a level's data should produce (the test compares them). */

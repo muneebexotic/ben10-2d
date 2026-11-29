@@ -175,7 +175,7 @@ const entities: EntitySpawn[] = [
   { type: 'smoothy', x: 29, y: 38 },
   { type: 'hideSpot', id: 'rocks-1', x: 33, y: 38, w: 3, look: 'rocks' },
   { type: 'torch', id: 't-c1', x: 39, y: 38, look: 'post' },
-  { type: 'keep', kind: 'squire', x: 38, y: 38, facing: -1, patrol: 4 },
+  { type: 'keep', kind: 'squire', x: 42, y: 38, facing: 1, patrol: 3 },
   { type: 'tank', id: 'pool', x: 42, w: 9, top: 39, bottom: 43, level: 39, sea: true },
   { type: 'card', id: 'ch10-card-pool', x: 46, y: 43 },
   { type: 'hideSpot', id: 'rocks-2', x: 53, y: 38, w: 3, look: 'rocks' },
@@ -317,11 +317,11 @@ export const CHAPTER_10: LevelData = {
   story: {
     keep: {
       job: { rvX: 5, benX: 9, floor: 32, boatX: 30, seaRow: 41 },
-      reliquary: { triggerX: 170, x: 179, floor: 38, gates: [{ x: 151, y: 32, h: 6 }, { x: 206, y: 32, h: 6 }], knights: [158, 200, 196], searchFrom: 184, searchTo: 202 },
+      reliquary: { triggerX: 168, x: 179, floor: 38, gates: [{ x: 151, y: 32, h: 6 }, { x: 206, y: 32, h: 6 }], knights: [158, 200, 196], searchFrom: 184, searchTo: 202 },
       vault: { glassX: 318, floor: 42, seal: { x: 285, y: 32, h: 6 }, breach: { x: 330, y: 36, w: 2, h: 6 } },
       forge: { floor: 38, forgeX: 395, channels: [381, 389, 400, 408] },
     },
-    unlocks: [{ alien: 'bramble', x: 170, line: 'ROOTS IN. THORNS OUT.', scripted: true }],
+    unlocks: [{ alien: 'bramble', x: 168, line: 'ROOTS IN. THORNS OUT.', scripted: true }],
     // The ending (GAME_DESIGN.md, Chapter 10, beat 9): dawn at the sea gate, the Starglass shows the way.
     outro: [
       { who: 'ben', text: 'GOT IT. ONE STARGLASS. SLIGHTLY USED.', ms: 2200, mood: 'happy', pose: 'cheer' },

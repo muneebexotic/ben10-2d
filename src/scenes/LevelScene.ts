@@ -11,7 +11,7 @@ import type { AmbientKind, EnemyKind, EntitySpawn, LevelData } from '../levels/t
 import { Player, type DamageOutcome } from '../entities/Player';
 import { Projectiles } from '../entities/Projectiles';
 import { Drone, type DroneWorld } from '../entities/enemies/Drone';
-import { createBrain } from '../entities/enemies/brains';
+import { createBrain, type BrainOpts } from '../entities/enemies/brains';
 import { Telegraphs } from '../entities/enemies/Telegraphs';
 import type { Barricade } from '../entities/props/Barricade';
 import type { Boulder } from '../entities/props/Boulder';
@@ -690,8 +690,8 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** A drone a set piece brings in (ambush waves, the convoy's escorts). */
-  private spawnStoryDrone(kind: EnemyKind, x: number, y: number, opts: { roam?: boolean; delayMs?: number } = {}): Drone {
-    const d = new Drone(this, this.droneWorld, x, y, createBrain(kind));
+  private spawnStoryDrone(kind: EnemyKind, x: number, y: number, opts: { roam?: boolean; delayMs?: number; brain?: BrainOpts } = {}): Drone {
+    const d = new Drone(this, this.droneWorld, x, y, createBrain(kind, opts.brain));
     d.awake = true;
     d.nextActionAt = this.gameNow + (opts.delayMs ?? 1200);
     if (opts.roam) d.homeX = -1;

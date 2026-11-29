@@ -11,6 +11,9 @@ import { CH10_JOB } from './lines';
 
 type Phase = 'board' | 'boat' | 'done';
 
+/** The board's size on screen (it sits under the dialogue box). */
+const BOARD_SCALE = 1.05;
+
 /** Where the plan's five stops sit on the board image (board px), in order. */
 const STOPS: ReadonlyArray<readonly [number, number]> = [[60, 92], [96, 78], [124, 64], [166, 82], [194, 104]];
 
@@ -43,13 +46,13 @@ export class Job implements StoryIntro {
     // The board, fixed to the screen over a dimmed night.
     const scene = kit.scene;
     const dim = scene.add.rectangle(0, 0, GAME_WIDTH * 2, GAME_HEIGHT * 2, 0x05060c, 0.55);
-    const img = scene.add.image(0, 0, KEEP_ART.board).setScale(1.25);
-    const title = scene.add.text(0, -96, 'THE JOB', { fontFamily: 'monospace', fontSize: '16px', color: '#f2e8c8', stroke: '#2a1a10', strokeThickness: 4 }).setOrigin(0.5).setResolution(3);
-    this.board = scene.add.container(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 8, [dim, img, title]).setScrollFactor(0).setDepth(DEPTH.fxTop + 5).setAlpha(0);
+    const img = scene.add.image(0, 0, KEEP_ART.board).setScale(BOARD_SCALE);
+    const title = scene.add.text(0, -88, 'THE JOB', { fontFamily: 'monospace', fontSize: '16px', color: '#f2e8c8', stroke: '#2a1a10', strokeThickness: 4 }).setOrigin(0.5).setResolution(3);
+    this.board = scene.add.container(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 24, [dim, img, title]).setScrollFactor(0).setDepth(DEPTH.fxTop + 5).setAlpha(0);
     for (let i = 0; i < STOPS.length; i++) {
       const [bx, by] = STOPS[i];
-      const m = scene.add.circle((bx - 110) * 1.25, (by - 65) * 1.25, 8, 0xffd84a, 0.0).setStrokeStyle(2, 0xb82a2a, 0);
-      const n = scene.add.text((bx - 110) * 1.25, (by - 65) * 1.25 - 14, String(i + 1), { fontFamily: 'monospace', fontSize: '10px', color: '#b82a2a', stroke: '#eadbb4', strokeThickness: 3 }).setOrigin(0.5).setResolution(3);
+      const m = scene.add.circle((bx - 110) * BOARD_SCALE, (by - 65) * BOARD_SCALE, 8, 0xffd84a, 0.0).setStrokeStyle(2, 0xb82a2a, 0);
+      const n = scene.add.text((bx - 110) * BOARD_SCALE, (by - 65) * BOARD_SCALE - 14, String(i + 1), { fontFamily: 'monospace', fontSize: '10px', color: '#b82a2a', stroke: '#eadbb4', strokeThickness: 3 }).setOrigin(0.5).setResolution(3);
       this.board.add([m, n]);
       this.marks.push(m);
     }

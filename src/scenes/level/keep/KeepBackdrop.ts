@@ -116,7 +116,7 @@ export class KeepBackdrop implements Backdrop {
     for (let i = 0; i < this.cliffs.length; i++) this.cliffs[i].setVisible(show && coast).setPosition(i * 600 - cliffShift - 40, horizon + 4).setAlpha(this.outside * 0.95);
     // Ravenspire across the water: ahead of the road, closer as the causeway goes on.
     const k = Math.max(0, Math.min(1, tileX / 80));
-    this.far.setVisible(show && coast).setPosition(cx + 220 - view.x * 0.06 - k * 40, horizon + 2).setScale(1.2 + k * 0.5).setAlpha(this.outside);
+    this.far.setVisible(show && coast).setPosition(cx + 110 - view.x * 0.04 - k * 30, horizon + 6).setScale(0.85 + k * 0.35).setAlpha(this.outside);
     // Surf breaking along the causeway's foot (world space, it moves with the level).
     const swell = Math.sin(this.time * 0.0016) * 3;
     for (let i = 0; i < this.foam.length; i++) this.foam[i].setVisible(tileX < 90).setPosition(24 * TILE + i * 320, 41 * TILE + swell).setAlpha(0.55 + Math.sin(this.time * 0.002 + i) * 0.15);

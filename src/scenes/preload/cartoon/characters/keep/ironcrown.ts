@@ -5,6 +5,9 @@ import { sigil } from '../../keep/keepArt';
 
 const C = IRONCROWN_CARTOON.colors;
 
+/** Fused with the core (STARFALL): every clip shows the split, glowing breastplate (the fight sets it). */
+export const ironcrownLook = { fused: false };
+
 /**
  * IRONCROWN's HD rig (an original villain, painted in code): the Grand
  * Marshal of the Iron Vigil. Blackened plate with gold trim, broad pauldrons,
@@ -142,6 +145,22 @@ function stride(p: Pose, t: number, gait = 20): void {
 }
 
 export function ironcrownRig(): RigDef {
+  const rig = ironcrownDef();
+  // Every clip shows the fused breastplate once he's taken the core.
+  const clips: Record<string, RigDef['clips'][string]> = {};
+  for (const [name, c] of Object.entries(rig.clips)) {
+    clips[name] = {
+      ...c,
+      pose: (t, p) => {
+        c.pose(t, p);
+        if (ironcrownLook.fused) p.show('body', 'fused');
+      },
+    };
+  }
+  return { ...rig, clips };
+}
+
+function ironcrownDef(): RigDef {
   return {
     id: 'ironcrown',
     parts: parts(),
