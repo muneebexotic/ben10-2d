@@ -73,4 +73,4 @@ Bugs found and fixed:
 - **A goon Ben ran past could hit him during the show** while it held him still; nothing hurts him while it does.
 - A test now checks every pose a line names is a drawing its speaker has. It caught Max's arms-folded pose named after the drawing instead of the clip that plays it (his cage pose would have shown him just standing).
 
-Tested: typecheck, build, 610 tests, the opening, the show (fresh start), the cage and the ending recorded line by line in headless Chromium, `npm run qa -- --fuzz` and `npm run bench` (PERFORMANCE.md, "Chapter 8 release").
+Tested: typecheck, build, 610 tests; the opening, the show (fresh start), the cage and the ending recorded line by line in headless Chromium; `npm run qa -- --fuzz`: 87 checkpoints and all eight boss fights with no failures and no page errors (the phone and small sweeps rerun for Chapter 8: the one flag, a "?" over CLEARED! on the Act 2 ending's Chapter Select, is the limited sweep's save, Chapter 6 cleared while locked, and was there before); `npm run bench`: no regression, no leaks (PERFORMANCE.md, "Chapter 8 release").
