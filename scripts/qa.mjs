@@ -304,10 +304,9 @@ async function sweepLevels(s) {
     await sleep(ms);
     await s.check(`act3end-dawn-${i}`);
   }
+  // One press ends the dawn; the black and the watch play on their own (a second press would skip the countdown).
   await s.page.keyboard.press('Enter');
-  await sleep(1400);
-  await s.page.keyboard.press('Enter');
-  await sleep(4200);
+  await sleep(4400);
   await s.check('act3end-watch');
   await s.page.keyboard.press('Enter');
   await sleep(1200);
