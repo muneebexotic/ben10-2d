@@ -178,7 +178,7 @@ class Session {
 
 // ------------------------------------------------------------------ the sweep
 
-const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'];
+const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'];
 /** The story's one named forced misfire (FORCED_MISFIRES in src/systems/MisfireRules.ts). */
 const FORCED_MISFIRES = ['ch5-lift'];
 
@@ -551,6 +551,8 @@ const BOSS_FIGHTS = [
   { level: 'ch8', cp: 'cp-bigtop', teleport: [380 * 16, 38 * 16] },
   // Through the dome's door: the fight starts as Ben walks in.
   { level: 'ch9', cp: 'cp-dome', teleport: [350 * 16, 31 * 16] },
+  // Into the Starforge: the fight starts as Ben walks past the antechamber.
+  { level: 'ch10', cp: 'cp-starforge', teleport: [380 * 16, 38 * 16] },
 ];
 const HIT_KINDS = ['melee', 'fire', 'burst', 'rocket', 'smash', 'slime', 'tech'];
 

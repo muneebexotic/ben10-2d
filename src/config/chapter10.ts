@@ -24,7 +24,8 @@ export const CH10_BEATS = {
     /** The bells toll this many times. */
     bells: 3,
     bellGapMs: 520,
-    /** The vault's door slams this long after the grab, and the alarm shakes. */
+    /** The vault's door slams this long after the grab, and the breach blows this long after. */
     sealMs: 500,
+    breachMs: 1700,
   },
 } as const;

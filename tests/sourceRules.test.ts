@@ -56,3 +56,13 @@ describe('source rules', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('level enemies', () => {
+  it('every kind of enemy a level places has a case in the spawner (Chapter 9\'s were silently never spawned)', async () => {
+    const { STORY_LEVELS } = await import('./support/levels');
+    const spawner = SOURCES['../src/scenes/level/Spawner.ts'];
+    const types = new Set<string>();
+    for (const level of STORY_LEVELS) for (const e of level.entities) if ('kind' in e && e.type !== 'boss' && e.type !== 'decor' && e.type !== 'mirror') types.add(e.type);
+    for (const t of types) expect(spawner.includes(`case '${t}'`), t).toBe(true);
+  });
+});

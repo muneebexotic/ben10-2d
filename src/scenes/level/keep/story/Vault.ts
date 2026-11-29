@@ -55,7 +55,7 @@ export class Vault implements SetPiece {
   }
 
   get cinematic(): boolean {
-    return this.stage === 'grab';
+    return false;
   }
 
   get storyLock(): boolean {
@@ -94,10 +94,12 @@ export class Vault implements SetPiece {
     playSfx(KEEP_SFX.glass, 1);
     kit.fx.popText(p.x, p.y - 44, 'THE STARGLASS!', 0xb8fff4);
     if (this.systems.quiet) kit.achievement('whisper');
-    p.controlsEnabled = false;
-    p.setVelocityX(0);
+    // The vault's own lights go dead (no more sneaking): the bells, the seal behind him, then the breach ahead.
+    // Ben keeps control: IRONCROWN's voice fills the castle while he runs.
+    this.systems.wakeCastle();
     kit.scene.time.delayedCall(CH10_BEATS.vault.sealMs, () => this.sealVault(false));
-    kit.dialogue.play(CH10_GLASS, { skippable: true, onDone: () => this.loud() });
+    kit.scene.time.delayedCall(CH10_BEATS.vault.breachMs, () => this.loud());
+    kit.dialogue.play(CH10_GLASS, { skippable: true });
   }
 
   private sealVault(instant: boolean): void {
@@ -128,7 +130,6 @@ export class Vault implements SetPiece {
     for (const [kind, dx] of [['squire', 40], ['squire', 70], ['sentinel', 100]] as const) {
       this.kit.spawnDrone(kind, bx + dx, floor - 16, { roam: true, delayMs: 1600, brain: { facing: -1 } });
     }
-    kit.player.controlsEnabled = true;
     kit.playMusic('subway');
     this.stage = 'done';
   }
