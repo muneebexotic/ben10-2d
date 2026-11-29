@@ -329,8 +329,10 @@ export const CHAPTER_10: LevelData = {
       { who: 'ben', text: 'FINDING MY WATCH\'S MAKER. AND GETTING THIS THING TO STOP COUNTING.', ms: 2600, mood: 'neutral', pose: 'lookHands', cue: 'glass' },
       { who: 'gwen', text: 'BEN. IT\'S POINTING. UP.', ms: 2000, mood: 'shocked', pose: 'point', cue: 'beam' },
       { who: 'max', text: 'THAT\'S WHERE THE WATCH WAS MADE. ONE STAR, A LONG WAY OFF.', ms: 2600, mood: 'neutral', pose: 'think' },
-      { who: 'ironcrown', text: 'THE VIGIL WILL WAIT, BOY. WE ARE VERY GOOD AT WAITING.', ms: 2600, mood: 'angry' },
-      { who: 'ben', text: 'WAIT ALL YOU WANT. WE\'VE GOT FORTY-EIGHT HOURS.', ms: 2400, mood: 'neutral', pose: 'shrug', cue: 'count' },
+      { who: 'ironcrown', text: 'THEN WHATEVER MADE IT WILL COME LOOKING FOR IT. FOUR HUNDRED YEARS WE KEPT WATCH FOR THAT DAY.', ms: 3200, mood: 'neutral' },
+      // His oath (IDEAS.md, From Chapter 10): the Vigil comes back in Act 4 as reluctant allies.
+      { who: 'ironcrown', text: 'ON MY SWORD, BOY: WHEN IT COMES, THE VIGIL STANDS WITH YOU.', ms: 2800, mood: 'neutral' },
+      { who: 'ben', text: 'KNIGHTS. ON OUR SIDE. COOL. NOW WE\'VE GOT FORTY-EIGHT HOURS.', ms: 2600, mood: 'happy', pose: 'shrug', cue: 'count' },
     ],
   },
 };
