@@ -11,6 +11,7 @@ import { EventBus } from '../../../../systems/EventBus';
 import { playSfx } from '../../../../systems/audio/Sfx';
 import { VESPER_SFX } from '../../../../entities/enemies/vesper/sfx';
 import { VESPER_ART } from '../../../preload/cartoon/vesper/keys';
+import { TEX } from '../../../preload/assetKeys';
 import type { FamilyActor } from '../../family/FamilyActor';
 import type { SetPiece, StoryKit } from '../../story/StoryKit';
 import type { Lamp, VesperSystems } from '../VesperSystems';
@@ -97,6 +98,7 @@ export class Parlour implements SetPiece {
   private shadow: Phaser.GameObjects.Image | null = null;
   private readonly lamps: Lamp[];
   private lastLit = 0;
+  private maxPlaced = false;
   private readonly doors: Phaser.GameObjects.Image[] = [];
 
   constructor(
@@ -113,12 +115,20 @@ export class Parlour implements SetPiece {
     // Past the parlour: it's done (the lamps are lit by the systems), Max is back to himself and stays here on the radio.
     if (resumeX > P.toX) {
       this.phase = 'done';
+      this.placeMax();
       return;
     }
-    // Max waits by the fireplace (he went ahead to find the fuse box).
-    max.place(P.maxX * TILE, P.floor * TILE);
-    max.face(-1);
-    max.pose('think');
+    // Max is placed by the fireplace once Ben nears the parlour (he went ahead to find the fuse box); until then the
+    // cold open has him (the same actor walks the road with the family).
+  }
+
+  /** Max by the cold fireplace, waiting (he got there first). */
+  private placeMax(): void {
+    const P = this.plan.parlour;
+    this.maxPlaced = true;
+    this.max.place(P.maxX * TILE, P.floor * TILE);
+    this.max.face(-1);
+    this.max.pose('think');
   }
 
   get cinematic(): boolean {
@@ -131,8 +141,12 @@ export class Parlour implements SetPiece {
 
   update(dtMs: number, _realDtMs: number, controls: Controls): void {
     if (this.phase === 'done' || this.phase === 'wait') {
+      if (this.phase === 'wait' && !this.maxPlaced && this.kit.player.x >= (this.plan.parlour.fromX - 8) * TILE) this.placeMax();
       this.max.update(dtMs);
-      if (this.phase === 'wait' && this.kit.player.x >= this.plan.parlour.triggerX * TILE && !this.kit.player.dead) this.start();
+      if (this.phase === 'wait' && this.kit.player.x >= this.plan.parlour.triggerX * TILE && !this.kit.player.dead) {
+        if (!this.maxPlaced) this.placeMax();
+        this.start();
+      }
       return;
     }
     this.t += dtMs;
@@ -203,7 +217,8 @@ export class Parlour implements SetPiece {
     kit.setLetterbox(true);
     kit.fx.glitch(500);
     // The shadow pours into him.
-    this.shadow = kit.scene.add.image(this.max.x, this.max.feetY, VESPER_ART.wisp, '0').setDepth(DEPTH.player - 1).setScale(5).setAlpha(0.8).setBlendMode(Phaser.BlendModes.MULTIPLY);
+    // A dark halo round him (a soft glow, multiplied), with wisps of shadow rising off him while UMBRA holds on.
+    this.shadow = kit.scene.add.image(this.max.x, this.max.centerY, TEX.light).setDepth(DEPTH.player - 3).setTint(0x2a1e52).setBlendMode(Phaser.BlendModes.MULTIPLY).setScale(1.2).setAlpha(0.9);
     this.max.pose('surprise');
     this.max.sprite.setTint(0x8a80c0);
     kit.dialogue.play(CH9_POSSESSED, { skippable: true, onDone: () => this.toFight() });
@@ -419,9 +434,9 @@ export class Parlour implements SetPiece {
     const s = this.shadow;
     if (!s) return;
     const on = this.phase === 'fight' || this.phase === 'enter';
-    s.setPosition(this.max.x, this.max.feetY - 18).setFrame(String(Math.floor(this.t / 160) % 2));
     const grip = on ? 1 - this.lastLit / Math.max(1, this.lamps.length) : 0;
-    s.setAlpha(0.25 + grip * 0.55).setScale(3.2 + grip * 2.2);
+    s.setPosition(this.max.x, this.max.centerY - 4).setAlpha(0.35 + grip * 0.6).setScale(0.9 + grip * 0.5 + Math.sin(this.t * 0.006) * 0.05);
+    if (on && Math.floor(this.t / 140) !== Math.floor((this.t - 16) / 140)) this.kit.fx.burst('ghost', this.max.x + (Math.random() - 0.5) * 14, this.max.feetY - 10 - Math.random() * 24, 1);
     // His eyes burn with UMBRA's light.
     if (on) this.kit.lighting.add(this.max.x + this.max.facing * 2, this.max.feetY - 30, 10, 0x9aff9a, 0.9);
   }
@@ -443,7 +458,7 @@ export class Parlour implements SetPiece {
     this.max.sprite.clearTint();
     this.max.pose('defeat');
     if (this.shadow) {
-      kit.scene.tweens.add({ targets: this.shadow, y: this.max.feetY + 40, alpha: 0, scale: 1, duration: 1200, ease: 'Cubic.easeIn' });
+      kit.scene.tweens.add({ targets: this.shadow, y: this.max.feetY + 30, alpha: 0, scale: 0.4, duration: 1200, ease: 'Cubic.easeIn' });
     }
     if (!this.hurtDuring) kit.achievement('grandpas-back');
   }

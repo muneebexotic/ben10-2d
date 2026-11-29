@@ -7,21 +7,13 @@ import { playSfx } from '../../systems/audio/Sfx';
 import { pixelText } from '../../ui/text';
 import { COVER_W, COVER_X } from '../../ui/view';
 import { TEX } from '../preload/assetKeys';
+import { countdownText } from './countdown';
 
 type Part = 'dawn' | 'black' | 'watch' | 'done';
 
 /** Each speaker's caption colour (light enough to read on the dawn). */
 const WHO: Record<string, number> = { GWEN: PALETTE.gwen, BEN: PALETTE.omnitrix, MAX: 0xff9a8a };
 const HORIZON = 250;
-
-/** "71:59:59" for a count of seconds. */
-export function countdownText(seconds: number): string {
-  const s = Math.max(0, Math.floor(seconds));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const r = s % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-}
 
 /**
  * Act 3's last scene (Chapter 9), drawn in the menus' pixel style: Mount

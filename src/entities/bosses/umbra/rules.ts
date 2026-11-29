@@ -12,7 +12,8 @@ export function stageFor(ratio: number): UmbraStage {
 
 /** His health at the start of a stage (a retry from that stage's hidden checkpoint). */
 export function stageStartHp(stage: UmbraStage): number {
-  return Math.round(UMBRA.maxHp * UMBRA.stageAt[stage]);
+  // Down, never up: a retry must start inside the stage, not on its edge.
+  return Math.floor(UMBRA.maxHp * UMBRA.stageAt[stage]);
 }
 
 /** What he's doing when a hit lands, for how much it hurts him. */

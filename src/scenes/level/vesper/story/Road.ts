@@ -202,8 +202,8 @@ export class Road implements StoryIntro {
     this.umbra = null;
     for (const s of this.steam) s.destroy();
     this.steam.length = 0;
-    // Max heads up the hill to the house ahead of them (they'll find him in the parlour).
-    this.max.runTo(this.plan.parlour.maxX * TILE, 90, () => this.max.hide(), 'walk');
+    // Max hurries on up the hill ahead of them (they'll find him in the parlour).
+    this.max.runTo((this.plan.road.stopX + 18) * TILE, 90, () => this.max.hide(), 'walk');
   }
 
   destroy(): void {
