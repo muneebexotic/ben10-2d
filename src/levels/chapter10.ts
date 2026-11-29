@@ -186,9 +186,9 @@ const entities: EntitySpawn[] = [
   { type: 'torch', id: 't-c3', x: 75, y: 38, look: 'post' },
 
   // ---- The sea wall and the bailey
-  { type: 'checkpoint', id: 'cp-bailey', x: 90, y: 20, density: 'normal', label: 'THE BAILEY' },
+  { type: 'checkpoint', id: 'cp-bailey', x: 88, y: 20, density: 'normal', label: 'THE BAILEY' },
   { type: 'ward', id: 'ward-bailey', from: 82, to: 150, label: 'THE BAILEY', gates: [{ x: 150, y: 32, h: 6 }] },
-  { type: 'keep', kind: 'arbalist', x: 93, y: 20, facing: 1 },
+  { type: 'keep', kind: 'arbalist', x: 96, y: 20, facing: 1 },
   { type: 'hideSpot', id: 'hay-1', x: 101, y: 38, w: 3, look: 'hay' },
   { type: 'keep', kind: 'squire', x: 106, y: 38, facing: 1, patrol: 5 },
   { type: 'torch', id: 't-b1', x: 108, y: 38, look: 'post' },

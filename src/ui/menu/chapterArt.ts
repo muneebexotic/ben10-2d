@@ -46,6 +46,8 @@ export function chapterArt(scene: Phaser.Scene, chapter: ChapterInfo, open: bool
     out.push(...circusPier(scene, bg, w, h));
   } else if (open && chapter.number === 9) {
     out.push(...mountVesper(scene, bg, w, h));
+  } else if (open && chapter.number === 10) {
+    out.push(...ravenspire(scene, bg, w, h));
   } else {
     const rim = ACT_COLORS[chapter.act] ?? PALETTE.omnitrix;
     bg.fillGradientStyle(0x05070f, 0x05070f, 0x141a33, 0x141a33, 1).fillRect(-w / 2, -h / 2, w, h);
@@ -576,6 +578,56 @@ function mountVesper(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: num
   bolt.setAlpha(0);
   scene.tweens.add({ targets: bolt, alpha: { from: 1, to: 0 }, duration: 260, repeat: -1, repeatDelay: 2600 });
   out.push(bolt);
+  return out;
+}
+
+/**
+ * Chapter 10's window: Ravenspire Keep on its sea stack under a big moon, its windows lit, the causeway
+ * across the water with one guard's lantern swinging along it (a cone of warm light that sweeps).
+ */
+function ravenspire(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  const sea = top + h * 0.62;
+  g.fillGradientStyle(0x070b1e, 0x070b1e, 0x24346a, 0x24346a, 1).fillRect(left, top, w, sea - top);
+  g.fillGradientStyle(0x2a5a82, 0x2a5a82, 0x081626, 0x081626, 1).fillRect(left, sea, w, h / 2 - sea);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(10);
+  const sky = scene.add.graphics();
+  for (let i = 0; i < 24; i++) sky.fillStyle(0xffffff, 0.4 + rng() * 0.5).fillRect(left + rng() * w, top + rng() * (sea - top) * 0.7, 1, 1);
+  // The moon, and its path on the water.
+  const mx = left + w * 0.78;
+  sky.fillStyle(0xb8c8ff, 0.18).fillCircle(mx, top + 18, 16);
+  sky.fillStyle(0xeef2ff, 1).fillCircle(mx, top + 18, 9);
+  sky.fillStyle(0xb8c0e0, 0.6).fillCircle(mx - 3, top + 16, 2).fillCircle(mx + 3, top + 21, 1.5);
+  for (let i = 0; i < 8; i++) sky.fillStyle(0xd8e8ff, 0.6 - i * 0.06).fillRect(mx - 4 - i, sea + 2 + i * 3, 8 + i * 2, 1);
+  out.push(sky);
+  // The keep on its stack: walls, two towers with cones, the spire, lit windows.
+  const k = scene.add.graphics();
+  const kx = left + w * 0.42;
+  k.fillStyle(0x14182c, 1).fillTriangle(kx - 40, sea + 2, kx - 26, sea - 22, kx + 42, sea + 2);
+  k.fillStyle(0x1c2038, 1).fillRect(kx - 26, sea - 34, 52, 14);
+  for (let x = kx - 26; x < kx + 26; x += 6) k.fillRect(x, sea - 37, 4, 3);
+  for (const [tx, tt] of [[kx - 30, sea - 50], [kx + 20, sea - 46]] as const) {
+    k.fillStyle(0x1c2038, 1).fillRect(tx, tt, 10, sea - 20 - tt);
+    k.fillStyle(0x262a48, 1).fillTriangle(tx - 2, tt, tx + 5, tt - 12, tx + 12, tt);
+  }
+  k.fillStyle(0x1c2038, 1).fillRect(kx - 4, sea - 58, 8, 26);
+  k.fillStyle(0x262a48, 1).fillTriangle(kx - 6, sea - 58, kx, sea - 78, kx + 6, sea - 58);
+  k.fillStyle(0x4ae8d8, 1).fillRect(kx - 1, sea - 82, 2, 3);
+  k.fillStyle(0xffd88a, 1);
+  for (const [wx, wy] of [[kx - 26, sea - 44], [kx + 23, sea - 38], [kx - 1, sea - 48], [kx - 14, sea - 28], [kx + 8, sea - 28]] as const) k.fillRect(wx, wy, 2, 3);
+  out.push(k);
+  // The causeway, and a guard's lantern swinging along it.
+  const c = scene.add.graphics();
+  c.fillStyle(0x2e3446, 1).fillRect(left, sea + 10, w, 4);
+  c.fillStyle(0x0c1020, 1).fillRect(left, sea + 14, w, h / 2 - sea - 14);
+  out.push(c);
+  const lx = left + w * 0.7;
+  const cone = scene.add.triangle(lx, sea + 6, 0, 0, -38, -9, -38, 9, 0xffd88a, 0.28).setOrigin(0, 0).setBlendMode(Phaser.BlendModes.ADD);
+  const lamp = scene.add.circle(lx, sea + 6, 1.5, 0xffd88a, 1);
+  scene.tweens.add({ targets: [cone, lamp], x: lx - 30, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  out.push(cone, lamp);
   return out;
 }
 

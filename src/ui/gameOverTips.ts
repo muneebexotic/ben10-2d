@@ -48,6 +48,16 @@ export const GAME_OVER_TIPS: readonly GameOverTip[] = [
   { text: "UMBRA IS SPENT AFTER HIS SCREAM. HIT HIM THEN, LIGHT OR NO LIGHT.", chapters: [9] },
   { text: 'IN THE DOME AT DAWN: TURN THE CRANK, THEN HIT THE MIRROR TO THROW THE SUN AT HIM.', chapters: [9] },
   { text: "ROCKERS STOP DAZED AT A WALL. HIT THEM FROM BEHIND FOR DOUBLE.", chapters: [9] },
+  { text: 'A GUARD ONLY SEES ALONG HIS LANTERN LIGHT. GO ROUND IT, OR WAIT FOR HIM TO TURN.', chapters: [10] },
+  { text: 'HIT A GUARD FROM BEHIND BEFORE HE SEES YOU: ONE HIT, TAKEDOWN.', chapters: [10] },
+  { text: 'STAND STILL IN A HAY CART, BEHIND A TAPESTRY OR BY THE ROCKS: THEY CANNOT SEE YOU.', chapters: [10] },
+  { text: 'HIT A TORCH TO PUT IT OUT. THE DARK MAKES YOU HARDER TO SPOT.', chapters: [10] },
+  { text: 'HEATBLAST GLOWS. EVERY GUARD SEES HIM TWICE AS FAST.', chapters: [10], needs: 'heatblast' },
+  { text: 'SHIELDBEARERS TURN SLOWLY. GET BEHIND THEM, OR SMASH THE SHIELD.', chapters: [10] },
+  { text: 'BRAMBLE: HOLD {DOWN} STANDING STILL TO ROOT. NOBODY NOTICES A SHRUB.', chapters: [10], needs: 'bramble' },
+  { text: "EVERY THIRD LASH AS BRAMBLE IS A SNAG: IT TEARS IRONCROWN'S SHIELD AWAY.", chapters: [10], needs: 'bramble' },
+  { text: 'AFTER A STARFALL, IRONCROWN IS WINDED. HIT THE GLOWING CORE IN HIS CHEST.', chapters: [10] },
+  { text: 'SEEKER LIGHTS SEE THROUGH COVER. WAIT FOR THE BEAM TO PASS.', chapters: [10] },
 ];
 
 export function tipsFor(chapter: number, aliens: readonly string[]): readonly GameOverTip[] {
