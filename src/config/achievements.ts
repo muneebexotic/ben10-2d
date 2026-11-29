@@ -88,6 +88,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   // Chapter 10 (Ravenspire Keep).
   { id: 'whisper', title: 'NOT EVEN A WHISPER', text: 'REACH THE STARGLASS WITHOUT A SINGLE ALARM', icon: 'star' },
   { id: 'nighty-night', title: 'NIGHTY NIGHT', text: 'TEN SILENT TAKEDOWNS IN ONE RUN OF RAVENSPIRE', icon: 'skull' },
+  { id: 'nobody-was-here', title: 'NOBODY WAS HERE', text: 'A SHADOW RUN OF RAVENSPIRE WITHOUT ONE TAKEDOWN', icon: 'star' },
   { id: 'bush', title: 'WAS THAT BUSH ALWAYS THERE?', text: 'LET A GUARD WALK RIGHT PAST BRAMBLE ROOTED AS A SHRUB', icon: 'bramble' },
   { id: 'disarmed', title: 'DISARMED', text: "TEAR IRONCROWN'S SHIELD AWAY WITH A SNAG", icon: 'boss' },
 ];

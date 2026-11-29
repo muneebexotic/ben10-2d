@@ -44,6 +44,11 @@ export interface RunStats {
   mixedDifficulty: boolean;
   /** Splits reached so far (timed runs only), for the review on Chapter Complete. */
   splits: RunSplit[];
+  /** Chapter 10's stealth: alarms raised before the Starglass (any one ends the SHADOW RUN) and silent takedowns. */
+  alarms: number;
+  takedowns: number;
+  /** The SHADOW RUN: the run clock when Ben took the Starglass with no alarm on a full run (null otherwise). */
+  shadowMs: number | null;
 }
 
 export interface RankResult {
@@ -74,6 +79,9 @@ export function createRunStats(totalCards: number, fullRun = true, difficulty: D
     difficulty,
     mixedDifficulty: false,
     splits: [],
+    alarms: 0,
+    takedowns: 0,
+    shadowMs: null,
   };
 }
 
@@ -105,6 +113,9 @@ export function sanitizeRunStats(raw: unknown): RunStats | null {
     difficulty: isDifficultyId(r.difficulty) ? r.difficulty : 'normal',
     mixedDifficulty: r.mixedDifficulty === true,
     splits: sanitizeSplits(r.splits),
+    alarms: n(r.alarms),
+    takedowns: n(r.takedowns),
+    shadowMs: typeof r.shadowMs === 'number' && Number.isFinite(r.shadowMs) && r.shadowMs >= 0 ? r.shadowMs : null,
   };
 }
 

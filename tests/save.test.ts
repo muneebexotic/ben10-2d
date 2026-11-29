@@ -362,3 +362,35 @@ describe('save safety', () => {
     expect(system.getSlot(2)?.difficulty).toBe('hard');
   });
 });
+
+describe('SHADOW RUN records', () => {
+  it('keeps the fastest per difficulty, survives a chapter clear and a reload, and drops junk', () => {
+    const storage = new MemoryStorage();
+    const system = new SaveSystem(storage, 'k', clock);
+    system.createSlot(0, 'normal');
+    expect(system.recordShadow(0, 'ch10', 'normal', 300_000, 4)).toBeNull();
+    expect(system.recordShadow(0, 'ch10', 'normal', 320_000, 0)).toEqual({ ms: 300_000, takedowns: 4 });
+    expect(system.getChapter(0, 'ch10').shadow?.normal).toEqual({ ms: 300_000, takedowns: 4 });
+    system.recordShadow(0, 'ch10', 'normal', 250_000, 9);
+    system.recordShadow(0, 'ch10', 'hard', 400_000, 2);
+    system.recordChapter(0, 'ch10', result());
+    const reloaded = new SaveSystem(storage, 'k', clock);
+    reloaded.load();
+    const rec = reloaded.getChapter(0, 'ch10');
+    expect(rec.shadow).toEqual({ normal: { ms: 250_000, takedowns: 9 }, hard: { ms: 400_000, takedowns: 2 } });
+    expect(rec.completed).toBe(true);
+    const raw = JSON.parse(storage.getItem('k')!);
+    raw.slots[0].chapters.ch10.shadow = { normal: { ms: -5 }, nope: { ms: 1 }, hard: { ms: 1000, takedowns: 'x' } };
+    storage.setItem('k', JSON.stringify(raw));
+    const junk = new SaveSystem(storage, 'k', clock);
+    junk.load();
+    expect(junk.getChapter(0, 'ch10').shadow).toEqual({ hard: { ms: 1000, takedowns: 0 } });
+  });
+
+  it('run stats carry the stealth counts through a resume', async () => {
+    const { sanitizeRunStats } = await import('../src/systems/RunStats');
+    const stats = { ...createRunStats(7), alarms: 2, takedowns: 5, shadowMs: 123_000 };
+    expect(sanitizeRunStats(JSON.parse(JSON.stringify(stats)))).toMatchObject({ alarms: 2, takedowns: 5, shadowMs: 123_000 });
+    expect(sanitizeRunStats({ timeMs: 10 })).toMatchObject({ alarms: 0, takedowns: 0, shadowMs: null });
+  });
+});

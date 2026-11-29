@@ -87,6 +87,8 @@ export interface GameEvents {
   'combo:drop': { count: number };
   /** A thrown enemy bowled over `hits` others. */
   'hud:strike': { hits: number };
+  /** A line under the run timer for a challenge running this run (SHADOW RUN), or null to clear it. `lost` flashes it red and fades it. */
+  'hud:runTag': { text: string | null; color?: number; lost?: boolean };
   /** XLR8's dash cut `count` enemies at once: a comic-panel freeze. `x`/`y` are screen coordinates of XLR8. */
   /** A new alien's DNA lands in the Omnitrix: the scanning card, its reveal, then it clears. */
   'hud:unlock': { alienId: string; stage: 'scan' | 'reveal' | 'hide' };

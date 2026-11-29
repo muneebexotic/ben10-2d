@@ -139,6 +139,13 @@ export const KEEP_TORCH = {
   /** Heatblast's fire relights one. */
 } as const;
 
+/** The SHADOW RUN: the causeway to the Starglass with no alarm (its line under the run timer). */
+export const SHADOW_RUN = {
+  color: 0x9aff9a,
+  doneColor: 0xffd84a,
+  bannerMs: 2200,
+} as const;
+
 /** The UNSEEN bonus per ward crossed without an alarm (score). */
 export const KEEP_UNSEEN = { score: 100 } as const;
 

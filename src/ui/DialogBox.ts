@@ -136,6 +136,14 @@ export class DialogBox {
     this.body.setText(this.full);
   }
 
+  /** A line is on screen (the banner drops below the box while it is). */
+  get open(): boolean {
+    return this.root.visible;
+  }
+
+  /** The box's bottom edge (game px). */
+  static readonly bottom = Y + H / 2;
+
   clear(): void {
     this.skippable = false;
     this.full = '';

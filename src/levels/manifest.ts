@@ -18,6 +18,8 @@ export interface LevelMeta {
   actEnd?: number;
   /** Drawn in the HD cartoon look (Act 3). */
   look?: 'hd';
+  /** Has a SHADOW RUN (Chapter 10's stealth: the Starglass with no alarm), shown on its chapter card. */
+  shadowRun?: true;
   cards: ReadonlyArray<Pick<CardSpawn, 'id' | 'requires' | 'reward'>>;
   checkpoints: ReadonlyArray<{ id: string; label: string }>;
 }
@@ -278,6 +280,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
     theme: 'keep',
     parTimeMs: 760_000,
     look: 'hd',
+    shadowRun: true,
     cards: [
       { id: 'ch10-card-pool' },
       { id: 'ch10-card-tower' },
@@ -311,6 +314,7 @@ export function metaOf(level: LevelData): LevelMeta {
     ...(level.parTimeMs !== undefined ? { parTimeMs: level.parTimeMs } : {}),
     ...(level.story?.actEnd !== undefined ? { actEnd: level.story.actEnd } : {}),
     ...(level.look !== undefined ? { look: level.look } : {}),
+    ...(level.story?.keep ? { shadowRun: true as const } : {}),
     cards: level.entities
       .filter((e): e is CardSpawn => e.type === 'card')
       .map((c) => ({ id: c.id, ...(c.requires ? { requires: c.requires } : {}), ...(c.reward ? { reward: c.reward } : {}) })),

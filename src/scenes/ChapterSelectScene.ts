@@ -262,7 +262,14 @@ export class ChapterSelectScene extends Phaser.Scene {
       out.push(img);
     });
     out.push(pixelText(this, CARD_W / 2 - 14, y0 + 46, `${found.filter((id) => counted.some((c) => c.id === id)).length}/${counted.length}`, { originX: 1, originY: 0.5, color: PALETTE.gold }));
-    out.push(pixelText(this, 0, y0 + 66, info.tease, { originX: 0.5, originY: 0.5, color: PALETTE.uiDim, maxWidth: CARD_W - 24, align: 'center' }));
+    // A chapter with a SHADOW RUN shows the file's best one (or, once cleared, the dare) where its tease was.
+    const shadow = level.shadowRun ? (record?.shadow?.[file.difficulty] ?? null) : null;
+    const line = shadow
+      ? `SHADOW RUN ${formatTime(shadow.ms)}  -  ${shadow.takedowns} TAKEDOWN${shadow.takedowns === 1 ? '' : 'S'}`
+      : level.shadowRun && record?.completed
+        ? 'SHADOW RUN: THE STARGLASS WITHOUT ONE ALARM'
+        : info.tease;
+    out.push(pixelText(this, 0, y0 + 66, line, { originX: 0.5, originY: 0.5, color: shadow ? 0x9aff9a : PALETTE.uiDim, maxWidth: CARD_W - 24, align: 'center' }));
     return out;
   }
 

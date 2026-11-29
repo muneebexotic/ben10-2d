@@ -151,6 +151,16 @@ export class ChapterCompleteScene extends Phaser.Scene {
             { label: 'BEST TAG TEAM', value: () => (s.bestTagTeam >= 2 ? `${s.bestTagTeam} FORMS` : '-'), highlight: TAG_TEAM_NAMES[Math.min(s.bestTagTeam, TAG_TEAM_NAMES.length - 1)] || undefined, highlightColor: PALETTE.omnitrix },
           ]
         : []),
+      ...(levelMeta(this.levelId).shadowRun && (s.shadowMs !== null || s.alarms > 0 || s.takedowns > 0)
+        ? [
+            {
+              label: 'SHADOW RUN',
+              value: () => (s.shadowMs !== null ? formatTime(s.shadowMs) : 'SEEN'),
+              highlight: s.takedowns > 0 ? `${s.takedowns} TAKEDOWN${s.takedowns === 1 ? '' : 'S'}` : s.shadowMs !== null ? 'NOBODY WAS HERE' : undefined,
+              highlightColor: 0x9aff9a,
+            },
+          ]
+        : []),
       { label: 'DEATHS', value: () => String(s.deaths), highlight: s.deaths === 0 ? 'FLAWLESS!' : undefined },
       { label: 'SUMO SLAMMERS', value: () => `${s.cardsFound.length} / ${s.totalCards}`, highlight: s.cardsFound.length === s.totalCards ? 'ALL FOUND!' : undefined },
       { label: 'SCORE', value: () => String(this.score), count: { to: Math.max(0, this.score), format: (n) => String(Math.round(n)) } },
@@ -348,7 +358,8 @@ export class ChapterCompleteScene extends Phaser.Scene {
     const misfires = s.misfires > 0 ? ` and survived ${s.misfires} Omnitrix misfire${s.misfires === 1 ? '' : 's'}` : '';
     const tag = s.bestTagTeam >= 3 ? ` with a ${s.bestTagTeam}-form tag team` : '';
     const master = this.master ? ' (OMNITRIX MASTER: S on every difficulty!)' : '';
-    return `I beat BEN 10: OMNITRIX SUMMER - ${chapter} on ${difficulty} in ${formatTime(s.timeMs)} with ${article} ${this.rank} rank${master}, a ${s.bestCombo}-hit combo, ${s.cardsFound.length}/${s.totalCards} Sumo Slammers cards${tag}${misfires}. Your turn! ${url}`.trim();
+    const shadow = s.shadowMs !== null ? ` Shadow run (not one alarm): ${formatTime(s.shadowMs)} with ${s.takedowns} takedown${s.takedowns === 1 ? '' : 's'}.` : '';
+    return `I beat BEN 10: OMNITRIX SUMMER - ${chapter} on ${difficulty} in ${formatTime(s.timeMs)} with ${article} ${this.rank} rank${master}, a ${s.bestCombo}-hit combo, ${s.cardsFound.length}/${s.totalCards} Sumo Slammers cards${tag}${misfires}.${shadow} Your turn! ${url}`.trim();
   }
 
   /** The native share sheet where there is one (phones), otherwise the clipboard. */

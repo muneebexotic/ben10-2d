@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
 import { DEPTH, FX, TILE } from '../../../config/constants';
-import { KEEP_ALARM, KEEP_DISTRACT, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, TAKEDOWN } from '../../../config/keep';
+import { KEEP_ALARM, KEEP_DISTRACT, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, SHADOW_RUN, TAKEDOWN } from '../../../config/keep';
 import { PALETTE } from '../../../config/palette';
 import { activeDifficultyId } from '../../../systems/Difficulty';
+import { formatTime } from '../../../systems/RunStats';
 import { cameraZoom } from '../../../systems/CameraZoom';
 import { keepEnv, makeNoise, resetKeepEnv } from '../../../entities/enemies/keep/kit';
 import { KEEP_SFX } from '../../../entities/enemies/keep/sfx';
@@ -143,11 +144,17 @@ export class KeepSystems implements SetPiece {
   private noiseReadyAt = 0;
   /** Distractions made this run. */
   distractions = 0;
-  /** Takedowns this run, alarms raised this run (the results and achievements). */
-  takedowns = 0;
+  /** Alarms raised (any ward, any time) since this level started. */
   alarms = 0;
-  /** No alarm from the causeway to the vault yet (NOT EVEN A WHISPER). */
-  quiet = true;
+  /** No alarm from the causeway to the vault yet (NOT EVEN A WHISPER). Kept in the run's stats: a checkpoint restart doesn't undo it. */
+  quiet: boolean;
+  /** A SHADOW RUN is still on (a full run, no alarm yet, the Starglass still on its pedestal). */
+  private shadowLive: boolean;
+  /** The Starglass is Ben's (alarms after it don't count against the run). */
+  private glassTaken: boolean;
+  /** The finished SHADOW RUN's line for its banner, until it's shown. */
+  private shadowLine: string | null = null;
+  private radioHoldUntil = 0;
   /** Wards crossed without an alarm this run (the results). */
   unseen = 0;
   /** A ward's alarm rang or cleared (the story listens). */
@@ -161,6 +168,13 @@ export class KeepSystems implements SetPiece {
   ) {
     const scene = kit.scene;
     keepEnv.active = true;
+    const stats = kit.runStats();
+    this.quiet = stats.alarms === 0;
+    const glassX = kit.level.story?.keep?.vault.glassX ?? Infinity;
+    this.glassTaken = resumeX > glassX;
+    this.shadowLive = this.quiet && stats.fullRun && !stats.mixedDifficulty && !this.glassTaken;
+    if (this.shadowLive) EventBus.emit('hud:runTag', { text: 'SHADOW RUN', color: SHADOW_RUN.color });
+    else if (stats.shadowMs !== null) EventBus.emit('hud:runTag', { text: `SHADOW ${formatTime(stats.shadowMs)}`, color: SHADOW_RUN.doneColor });
     for (const e of kit.level.entities) {
       if (e.type === 'torch') {
         const t = new Torch(scene, e, (torch, by) => this.torchChanged(torch, by));
@@ -205,6 +219,7 @@ export class KeepSystems implements SetPiece {
     keepEnv.dropShield = (x, y, f) => this.dropShield(x, y, f);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       resetKeepEnv();
+      EventBus.emit('hud:runTag', { text: null });
       kit.projectiles.onLanded = null;
       kit.combat.onThrowLand = null;
     });
@@ -323,7 +338,14 @@ export class KeepSystems implements SetPiece {
     w.bellAt = 0;
     w.holdUntil = this.now + KEEP_ALARM.reinforceMs + 600;
     this.alarms++;
-    if (x < (this.kit.level.story?.keep?.vault.glassX ?? Infinity) * TILE) this.quiet = false;
+    if (!this.glassTaken && this.quiet) {
+      this.quiet = false;
+      this.kit.runStats().alarms++;
+      if (this.shadowLive) {
+        this.shadowLive = false;
+        EventBus.emit('hud:runTag', { text: 'SHADOW RUN LOST', lost: true });
+      }
+    }
     EventBus.emit('hud:banner', { title: 'ALARM!', color: PALETTE.enemy, durationMs: 1100, style: 'slam' });
     this.kit.fx.shake(FX.shakeLight, 200);
     // The ward's portcullises drop (not on Ben's head: a gate he's standing in waits for him to move).
@@ -375,7 +397,8 @@ export class KeepSystems implements SetPiece {
     const zzz = kit.scene.add.text(d.x, feet - 22, 'Z z z', { fontFamily: 'monospace', fontSize: '8px', color: '#c8d0ff' }).setOrigin(0.5, 1).setDepth(DEPTH.fxTop).setResolution(3);
     this.bodies.push({ actor, t: 0, zzz });
     if (!takedown) return;
-    this.takedowns++;
+    const stats = kit.runStats();
+    stats.takedowns++;
     kit.fx.popText(d.x, d.y - 30, 'TAKEDOWN!', 0x9aff6a);
     kit.fx.hitStop(TAKEDOWN.hitStopMs);
     kit.fx.shake(FX.shakeLight, 120);
@@ -383,8 +406,8 @@ export class KeepSystems implements SetPiece {
     // The camera leans in for a beat.
     const cam = kit.scene.cameras.main;
     kit.scene.tweens.add({ targets: cam, zoom: cameraZoom.base * (1 + TAKEDOWN.zoom), duration: TAKEDOWN.zoomMs / 2, yoyo: true, ease: 'Sine.easeOut', onComplete: () => cam.setZoom(cameraZoom.base) });
-    this.onTakedown?.(this.takedowns);
-    if (this.takedowns === 10) kit.achievement('nighty-night');
+    this.onTakedown?.(stats.takedowns);
+    if (stats.takedowns >= 10) kit.achievement('nighty-night');
   }
 
   private dropShield(x: number, y: number, facing: 1 | -1): void {
@@ -555,6 +578,46 @@ export class KeepSystems implements SetPiece {
         this.shields.splice(i, 1);
       }
     }
+  }
+
+  /** Takedowns this run (kept in the run's stats). */
+  get takedowns(): number {
+    return this.kit.runStats().takedowns;
+  }
+
+  /**
+   * Ben took the Starglass: a SHADOW RUN if no alarm rang on the way (the run clock now, saved if it's the file's
+   * fastest). Returns whether it was one.
+   */
+  finishShadow(): boolean {
+    this.glassTaken = true;
+    if (!this.shadowLive) return false;
+    this.shadowLive = false;
+    const kit = this.kit;
+    const stats = kit.runStats();
+    stats.shadowMs = stats.timeMs;
+    const previous = kit.recordShadowRun(stats.shadowMs, stats.takedowns);
+    const td = `${stats.takedowns} TAKEDOWN${stats.takedowns === 1 ? '' : 'S'}`;
+    const best = previous !== null && stats.shadowMs < previous.ms ? '  -  NEW BEST!' : '';
+    this.shadowLine = `${formatTime(stats.shadowMs)}  -  ${td}${best}`;
+    // Right away: a word over Ben and the line under the timer. The banner waits for the vault's dialogue (`shadowBanner`).
+    kit.fx.popText(kit.player.x, kit.player.y - 60, 'SHADOW RUN!', SHADOW_RUN.doneColor);
+    EventBus.emit('hud:runTag', { text: `SHADOW ${formatTime(stats.shadowMs)}`, color: SHADOW_RUN.doneColor });
+    if (stats.takedowns === 0) kit.achievement('nobody-was-here');
+    return true;
+  }
+
+  /** The SHADOW RUN's banner: its time, its takedowns, a new best (once the vault's dialogue is done with the top of the screen). */
+  shadowBanner(): void {
+    if (this.shadowLine === null) return;
+    EventBus.emit('hud:banner', { title: 'SHADOW RUN!', subtitle: this.shadowLine, color: SHADOW_RUN.doneColor, durationMs: SHADOW_RUN.bannerMs, style: 'slam' });
+    this.shadowLine = null;
+    this.radioHoldUntil = this.now + SHADOW_RUN.bannerMs + 400;
+  }
+
+  /** The radio keeps quiet a moment (a banner has the top of the screen). */
+  get radioHold(): boolean {
+    return this.now < this.radioHoldUntil;
   }
 
   /** The whole castle wakes (the vault): every ward's alarm is moot, cones go out, every knight hunts. */

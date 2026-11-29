@@ -23,6 +23,8 @@ import type { Tutorial } from '../Tutorial';
 import type { Dialogue } from './Dialogue';
 import type { GwenCompanion } from '../family/GwenCompanion';
 import type { WaterProvider } from '../Swimming';
+import type { RunStats } from '../../../systems/RunStats';
+import type { ShadowBest } from '../../../systems/SaveSystem';
 
 /**
  * A chapter's scripted moment (the opening drive, an alien unlocking, the
@@ -117,4 +119,8 @@ export interface StoryKit {
   payReward(reward: string, x: number, y: number): void;
   /** Gwen at Ben's side (Chapter 6, or a replay with her spells on), or null. */
   gwen: GwenCompanion | null;
+  /** This run's stats, live (Chapter 10 counts its alarms and takedowns in them, so they survive a checkpoint restart). */
+  runStats(): RunStats;
+  /** A SHADOW RUN finished (Chapter 10): kept if it's the file's fastest on this difficulty. The previous best, or null. */
+  recordShadowRun(ms: number, takedowns: number): ShadowBest | null;
 }

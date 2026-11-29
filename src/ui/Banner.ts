@@ -23,11 +23,13 @@ export class Banner {
       .setDepth(500);
   }
 
-  show(p: BannerPayload): void {
+  /** `below`: the top of the screen is taken down to this y (a line of dialogue): the banner goes under it. */
+  show(p: BannerPayload, below = 0): void {
     this.current?.destroy();
     const color = p.color ?? PALETTE.white;
     const style = p.style ?? 'soft';
-    const y = style === 'boss' ? 110 : 96;
+    const half = (style === 'soft' ? 13 : 20) + (p.subtitle ? (style === 'soft' ? 2 : 0) : 0);
+    const y = Math.max(style === 'boss' ? 110 : 96, below + 4 + half);
     const title = pixelText(this.scene, 0, 0, p.title, { scale: style === 'soft' ? 2 : 3, originX: 0.5, originY: 0.5, color });
     const items: Phaser.GameObjects.GameObject[] = [];
     const stripe = this.scene.add.rectangle(0, 0, COVER_W + 40, style === 'soft' ? 26 : 40, 0x000000, 0.55);

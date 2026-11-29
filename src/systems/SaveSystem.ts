@@ -40,6 +40,13 @@ export interface ChapterRecord {
   /** Sumo Slammers cards are collected once per file, whatever the difficulty. */
   cards: string[];
   bests: Partial<Record<DifficultyId, DifficultyRecord>>;
+  /** Chapter 10's SHADOW RUN (the Starglass with no alarm): the fastest per difficulty, and its takedowns. */
+  shadow?: Partial<Record<DifficultyId, ShadowBest>>;
+}
+
+export interface ShadowBest {
+  ms: number;
+  takedowns: number;
 }
 
 /** Where Continue drops the player back in: the last checkpoint of an unfinished chapter. */
@@ -249,6 +256,15 @@ function migrateChapter(raw: unknown): ChapterRecord | null {
         bestSplits: migrateSplits(b.bestSplits),
         bestSegments: migrateSplits(b.bestSegments),
       };
+    }
+  }
+  if (r.shadow && typeof r.shadow === 'object') {
+    for (const [id, value] of Object.entries(r.shadow as Record<string, unknown>)) {
+      if (!isDifficultyId(id) || !value || typeof value !== 'object') continue;
+      const b = value as Record<string, unknown>;
+      const ms = num(b.ms);
+      if (ms === null || ms <= 0) continue;
+      rec.shadow = { ...rec.shadow, [id]: { ms, takedowns: Math.max(0, Math.floor(num(b.takedowns) ?? 0)) } };
     }
   }
   return rec;
@@ -481,6 +497,20 @@ export class SaveSystem {
     return previous;
   }
 
+  /** Stores a SHADOW RUN if it's the fastest on that difficulty. Returns the previous best (null if none). */
+  recordShadow(slot: number, chapterId: string, difficulty: DifficultyId, ms: number, takedowns: number): ShadowBest | null {
+    const s = this.getSlot(slot);
+    if (!s || !(ms > 0)) return null;
+    const record = s.chapters[chapterId] ?? createChapterRecord();
+    const previous = record.shadow?.[difficulty] ?? null;
+    if (previous === null || ms < previous.ms) {
+      record.shadow = { ...record.shadow, [difficulty]: { ms, takedowns } };
+      s.chapters[chapterId] = record;
+      this.save();
+    }
+    return previous;
+  }
+
   // ---------------------------------------------------------------- Extras
 
   /** Marks an achievement unlocked. True if it's new. */
@@ -556,6 +586,7 @@ export class SaveSystem {
       clears: previous.clears + 1,
       cards: [...previous.cards, ...newCards],
       bests: { ...previous.bests, [result.difficulty]: best },
+      ...(previous.shadow ? { shadow: previous.shadow } : {}),
     };
     if (s) {
       s.chapters[chapterId] = record;

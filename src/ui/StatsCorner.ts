@@ -11,6 +11,9 @@ export class StatsCorner {
   private readonly kills: Phaser.GameObjects.BitmapText;
   private readonly cards: Phaser.GameObjects.Image[] = [];
   private readonly droneIcon: Phaser.GameObjects.Image;
+  /** A challenge running this run (SHADOW RUN), under the cards. */
+  private readonly tag: Phaser.GameObjects.BitmapText;
+  private tagOn = false;
   private visible = false;
   /** Frame x of the screen's right edge (moves out on wide screens). */
   private right = GAME_WIDTH;
@@ -19,6 +22,7 @@ export class StatsCorner {
     this.time = pixelText(scene, GAME_WIDTH - 8, 7, '0:00.00', { originX: 1, color: PALETTE.white });
     this.kills = pixelText(scene, GAME_WIDTH - 8, 20, '0', { originX: 1, color: PALETTE.enemyGlow });
     this.droneIcon = scene.add.image(GAME_WIDTH - 30, 24, TEX.droneIcon);
+    this.tag = pixelText(scene, GAME_WIDTH - 8, 49, '', { originX: 1, color: PALETTE.white });
     this.setTotalCards(totalCards);
     this.setVisible(false);
   }
@@ -28,6 +32,7 @@ export class StatsCorner {
     this.right = right;
     this.time.setX(right - 8);
     this.kills.setX(right - 8);
+    this.tag.setX(right - 8);
     this.droneIcon.setX(right - 14 - this.kills.width);
     this.layoutCards();
   }
@@ -53,7 +58,29 @@ export class StatsCorner {
     this.time.setVisible(v);
     this.kills.setVisible(v);
     this.droneIcon.setVisible(v);
+    this.tag.setVisible(v && this.tagOn);
     for (const c of this.cards) c.setVisible(v);
+  }
+
+  /** The challenge line: shown steady, cleared, or (lost) flashed red and faded out. */
+  setTag(text: string | null, color: number = PALETTE.white, lost = false): void {
+    this.scene.tweens.killTweensOf(this.tag);
+    this.tagOn = text !== null;
+    this.tag.setText(text ?? '').setTint(lost ? PALETTE.enemy : color).setAlpha(1).setScale(1);
+    this.tag.setVisible(this.visible && this.tagOn);
+    if (!lost || !this.tagOn) return;
+    this.tag.setScale(1.6);
+    this.scene.tweens.add({ targets: this.tag, scale: 1, duration: 260, ease: 'Back.easeOut' });
+    this.scene.tweens.add({
+      targets: this.tag,
+      alpha: 0,
+      delay: 2400,
+      duration: 600,
+      onComplete: () => {
+        this.tagOn = false;
+        this.tag.setVisible(false);
+      },
+    });
   }
 
   /** Slots past `reachable` are cards behind an alien you don't have yet: shown faded, a promise for later. */

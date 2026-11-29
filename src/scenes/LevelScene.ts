@@ -638,6 +638,8 @@ export class LevelScene extends Phaser.Scene {
         this.cameras?.main?.setVisible(!hidden);
       },
       payReward: (reward, x, y) => this.onSumoWon(reward, x, y),
+      runStats: () => this.stats,
+      recordShadowRun: (ms, takedowns) => (session.slot === null ? null : saveSystem.recordShadow(session.slot, this.level.id, this.stats.difficulty, ms, takedowns)),
       spawnIntroDrones: () => this.spawnIntroDrones(),
       gwen: null,
     };

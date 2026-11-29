@@ -71,7 +71,8 @@ class Radio implements SetPiece {
     const kit = this.kit;
     const px = kit.player.x / TILE;
     for (const c of this.calls) {
-      if (c.done || px < c.x) continue;
+      // Never over the story's own lines (the vault's): the call waits until they're done.
+      if (c.done || px < c.x || kit.dialogue.playing || this.systems.radioHold) continue;
       c.done = true;
       kit.dialogue.play(c.lines, { skippable: true });
     }

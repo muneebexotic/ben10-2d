@@ -178,6 +178,7 @@ export class UIScene extends Phaser.Scene {
       this.combo.hide();
       this.comic.hide();
       this.whisper.clear();
+      this.stats.setTag(null);
     }, this);
     on('combo:update', (p) => this.combo.set(p.count, this.time.now, p.forms.map((id) => ({ icon: getForm(id).hudIcon, color: getForm(id).theme.color }))), this);
     on('combo:tag', (p) => {
@@ -190,6 +191,7 @@ export class UIScene extends Phaser.Scene {
     on('combo:drop', (p) => this.combo.drop(p.count), this);
     on('stats:update', (p) => this.stats.set(p.timeMs, p.enemiesDefeated, p.cards, p.totalCards, p.reachableCards), this);
     on('card:collected', (p) => this.stats.cardPop(p.found - 1), this);
+    on('hud:runTag', (p) => this.stats.setTag(p.text, p.color, p.lost), this);
     const revealed = () => EventBus.emit('reveal:done');
     on('card:reveal', (p) => this.reveal.showCard(p.id, { found: p.album, total: p.albumTotal }, { found: p.found, total: p.total }, revealed), this);
     on('drink:reveal', (p) => this.reveal.showDrink(p.look, p.heal, revealed), this);
@@ -201,7 +203,7 @@ export class UIScene extends Phaser.Scene {
     on('hud:prompt', (p) => this.prompts.add(p.id, p.text, p.priority), this);
     on('hud:promptClear', (p) => this.prompts.clear(p.id), this);
     on('hud:promptMute', (p) => this.prompts.setMuted(p.muted), this);
-    on('hud:banner', (p) => this.banner.show(p), this);
+    on('hud:banner', (p) => this.banner.show(p, this.dialog.open ? DialogBox.bottom : 0), this);
     on('hud:letterbox', (p) => {
       this.letterbox.set(p.visible);
       this.dialog.setLetterbox(p.visible);

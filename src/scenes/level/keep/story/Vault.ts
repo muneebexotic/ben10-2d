@@ -93,13 +93,14 @@ export class Vault implements SetPiece {
     kit.fx.ring(this.gx, this.gy, 0xb8fff4, 50, 500);
     playSfx(KEEP_SFX.glass, 1);
     kit.fx.popText(p.x, p.y - 44, 'THE STARGLASS!', 0xb8fff4);
-    if (this.systems.quiet) kit.achievement('whisper');
+    if (this.systems.quiet && kit.runStats().fullRun) kit.achievement('whisper');
+    const shadow = this.systems.finishShadow();
     // The vault's own lights go dead (no more sneaking): the bells, the seal behind him, then the breach ahead.
     // Ben keeps control: IRONCROWN's voice fills the castle while he runs.
     this.systems.wakeCastle();
     kit.scene.time.delayedCall(CH10_BEATS.vault.sealMs, () => this.sealVault(false));
     kit.scene.time.delayedCall(CH10_BEATS.vault.breachMs, () => this.loud());
-    kit.dialogue.play(CH10_GLASS, { skippable: true });
+    kit.dialogue.play(CH10_GLASS, { skippable: true, onDone: shadow ? () => this.systems.shadowBanner() : undefined });
   }
 
   private sealVault(instant: boolean): void {
