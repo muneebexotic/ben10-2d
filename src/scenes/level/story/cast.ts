@@ -10,7 +10,8 @@ export type CastId =
   | 'max' | 'gwen' | 'ben' | 'vilgax' | 'animo' | 'wildmutt' | 'kevin' | 'stranger' | 'sixsix' | 'kraab' | 'tetrax' | 'ghostfreak'
   | 'hex' | 'charmcaster' | 'rauf' | 'rafiq' | 'zain'
   | 'deepmaw' | 'korr'
-  | 'cacklejack' | 'ironjaw' | 'tangle';
+  | 'cacklejack' | 'ironjaw' | 'tangle'
+  | 'umbra';
 
 export interface CastMember {
   name: string;
@@ -52,6 +53,8 @@ export const CAST: Record<CastId, CastMember> = {
   cacklejack: { name: 'CACKLEJACK', color: PALETTE.cacklejack, portrait: HD_PORTRAITS.cacklejack, voicePitch: 1.3 },
   ironjaw: { name: 'IRONJAW', color: 0xd8324a, portrait: HD_PORTRAITS.ironjaw, voicePitch: 0.5 },
   tangle: { name: 'THE TANGLE', color: 0x3ac8c0, portrait: HD_PORTRAITS.tangle, voicePitch: 1.5 },
+  // Chapter 9: UMBRA, the thing that rode in the watch (his portrait painted from his rig).
+  umbra: { name: 'UMBRA', color: PALETTE.umbra, portrait: HD_PORTRAITS.umbra, voicePitch: 0.4 },
 };
 
 export function isCastId(id: string): id is CastId {

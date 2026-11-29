@@ -18,6 +18,8 @@ export class AlienDial {
     private readonly y: number,
     private readonly radius: number,
     private readonly aliens: readonly FormDefinition[],
+    /** Aliens whose DNA is gone for good (Act 3 on: the ghost alien's): their place on the ring lands dark and cracked. */
+    private readonly lost: readonly string[] = [],
   ) {
     const ring = scene.add.graphics();
     ring.fillStyle(PALETTE.ink, 0.85).fillCircle(x, y, radius + 22);
@@ -39,9 +41,17 @@ export class AlienDial {
     const angle = -Math.PI / 2 + (i / this.aliens.length) * Math.PI * 2;
     const ax = this.x + Math.cos(angle) * this.radius;
     const ay = this.y + Math.sin(angle) * this.radius;
-    const disc = this.scene.add.circle(ax, ay, 15, PALETTE.ink, 1).setStrokeStyle(2, a.theme.color);
-    const icon = this.scene.add.image(ax, ay, a.hudIcon).setTint(a.theme.color).setScale(1.5);
+    const gone = this.lost.includes(a.id);
+    const color = gone ? PALETTE.inkSoft : a.theme.color;
+    const disc = this.scene.add.circle(ax, ay, 15, PALETTE.ink, 1).setStrokeStyle(2, color);
+    const icon = this.scene.add.image(ax, ay, a.hudIcon).setTint(color).setScale(1.5).setAlpha(gone ? 0.45 : 1);
     const c = this.scene.add.container(0, 0, [disc, icon]);
+    if (gone) {
+      // DNA LOST: a crack across the dark slot.
+      const crack = this.scene.add.graphics();
+      crack.lineStyle(1, PALETTE.uiDim, 0.9).lineBetween(ax - 9, ay - 8, ax - 2, ay - 1).lineBetween(ax - 2, ay - 1, ax + 1, ay + 3).lineBetween(ax + 1, ay + 3, ax + 9, ay + 8);
+      c.add(crack);
+    }
     // From big and above the screen, down onto the ring.
     for (const o of [disc, icon]) {
       const s = o.scale;

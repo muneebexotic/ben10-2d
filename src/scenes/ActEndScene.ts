@@ -409,7 +409,8 @@ export class ActEndScene extends Phaser.Scene {
     tracker.unlock(`act-${act}`);
     // Every alien so far, onto the dial; every chapter so far, in the table.
     const aliens = allAliens().filter((a) => a.unlockChapter > 0 && (CHAPTERS.find((ch) => ch.number === a.unlockChapter)?.act ?? 99) <= act);
-    this.dial = new AlienDial(this, GAME_WIDTH / 2 - 168, 206, 62, aliens);
+    // From Act 3 on, the ghost alien's place is dark: UMBRA took his DNA (Chapter 9).
+    this.dial = new AlienDial(this, GAME_WIDTH / 2 - 168, 206, 62, aliens, act >= 3 ? ACT_END.lostFromAct3 : []);
     pixelText(this, GAME_WIDTH / 2 - 168, 306, `${aliens.length} ALIENS ON THE DIAL`, { originX: 0.5, originY: 0.5, color: PALETTE.omnitrix });
     const x = GAME_WIDTH / 2 - 56;
     this.add.rectangle(x - 12, 116, 304, 206, PALETTE.ink, 0.78).setOrigin(0, 0).setStrokeStyle(1, PALETTE.omnitrixDark);
@@ -462,7 +463,7 @@ export class ActEndScene extends Phaser.Scene {
     const total = this.tally?.totalMs ?? null;
     const cards = this.tally?.cards ?? { found: 0, total: 0 };
     const time = total ? ` in ${formatTime(total)}` : '';
-    return `I finished ACT ${act} of BEN 10: OMNITRIX SUMMER on ${difficulty}: ${aliens} aliens on the dial, ${cards.found}/${cards.total} Sumo Slammers cards, the whole summer so far${time}.${act === 2 ? " Karachi's clock tower is still standing." : ''} Your turn! ${url}`.trim();
+    return `I finished ACT ${act} of BEN 10: OMNITRIX SUMMER on ${difficulty}: ${aliens} aliens on the dial, ${cards.found}/${cards.total} Sumo Slammers cards, the whole summer so far${time}.${act === 2 ? " Karachi's clock tower is still standing." : act === 3 ? ' The sun came up on Mount Vesper.' : ''} Your turn! ${url}`.trim();
   }
 
   /** The native share sheet where there is one (phones), otherwise the clipboard. */

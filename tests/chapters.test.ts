@@ -18,7 +18,8 @@ describe('chapter catalogue', () => {
 
   it('every silhouette on a locked card can be drawn', () => {
     for (const c of CHAPTERS) {
-      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'vilgax' || id === 'omnitrix', `${c.number}: ${id}`).toBe(true);
+      // 'umbra' (Chapter 9's eclipse) and 'omnitrix' (Chapter 11's countdown) are drawn shapes, not sprites.
+      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'vilgax' || id === 'omnitrix' || id === 'umbra', `${c.number}: ${id}`).toBe(true);
     }
   });
 
@@ -28,7 +29,7 @@ describe('chapter catalogue', () => {
 });
 
 describe('chapter unlocks', () => {
-  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers and Cacklejack open in turn; unbuilt chapters are coming soon', () => {
+  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers, Cacklejack and Umbra open in turn; unbuilt chapters are coming soon', () => {
     expect(chapterState(CHAPTERS[0], [])).toBe('open');
     expect(chapterState(CHAPTERS[1], [])).toBe('locked');
     expect(chapterState(CHAPTERS[1], ['ch1'])).toBe('open');
@@ -44,7 +45,9 @@ describe('chapter unlocks', () => {
     expect(chapterState(CHAPTERS[6], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'])).toBe('open');
     expect(chapterState(CHAPTERS[7], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'])).toBe('locked');
     expect(chapterState(CHAPTERS[7], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe('open');
-    expect(chapterState(CHAPTERS[8], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe('soon');
+    expect(chapterState(CHAPTERS[8], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe('locked');
+    expect(chapterState(CHAPTERS[8], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe('open');
+    expect(chapterState(CHAPTERS[9], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe('soon');
   });
 
   it('a built chapter opens once the one before it is done', () => {
@@ -69,6 +72,7 @@ describe('chapter unlocks', () => {
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5'])).toBe(5);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'])).toBe(6);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7'])).toBe(7);
-    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe(7);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe(8);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe(8);
   });
 });

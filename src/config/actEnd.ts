@@ -1,5 +1,7 @@
 /** Act 1's last scene and the ACT COMPLETE screen (real milliseconds). */
 export const ACT_END = {
+  /** From Act 3's ending on, the dial shows these aliens' places dark: UMBRA took the ghost alien's DNA (Chapter 9). */
+  lostFromAct3: ['ghostfreak'] as readonly string[],
   /** "MEANWHILE..." on black. */
   meanwhileMs: 1600,
   /** Kevin at the arcade: each beat starts this long after the previous one. */
@@ -60,4 +62,27 @@ export const HARBOUR_END = {
   tallyRowMs: 260,
   countMs: 520,
   promptAt: 5600,
+} as const;
+
+/** Act 3's last scene (Chapter 9): sunrise over Mount Vesper, then the watch starts counting (real milliseconds). */
+export const VESPER_END = {
+  lines: [
+    { at: 700, who: '', text: 'MOUNT VESPER. SUNRISE.' },
+    { at: 2400, who: 'GWEN', text: 'HE\'S GONE. FOR NOW. THE SUN DID WHAT WE COULDN\'T.' },
+    { at: 5200, who: 'BEN', text: 'ONE ALIEN DOWN. I\'LL MISS THE WALKING-THROUGH-WALLS THING.' },
+    { at: 8000, who: 'MAX', text: 'COME ON. THE RV WON\'T FIX ITSELF.' },
+    { at: 10200, who: 'BEN', text: '...GRANDPA? WHY IS THE WATCH BEEPING?' },
+  ],
+  dawnMs: 12600,
+  /** Black, then the watch face filling the screen, red, counting down. */
+  blackMs: 900,
+  beepEveryMs: 1000,
+  growMs: 2600,
+  /** The countdown starts here (seconds) and ticks once a second. */
+  countFrom: 72 * 3600,
+  armedAt: 2400,
+  typeMs: 45,
+  watchMs: 7600,
+  /** ACT 3 COMPLETE: the sun rising over the hills behind the dial, motes of light. */
+  moteEveryMs: [120, 260] as const,
 } as const;

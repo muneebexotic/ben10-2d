@@ -39,6 +39,8 @@ export const BENCH_SCENARIOS: readonly BenchScenario[] = [
   { id: 'ch7-maelstrom', title: 'Ch7 DEEPMAW: THE MAELSTROM', levelId: 'ch7', checkpoint: 'cp-maelstrom', driver: 'brawl' },
   { id: 'ch8-maze', title: 'Ch8 THE MIRROR MAZE', levelId: 'ch8', checkpoint: 'cp-maze', driver: 'brawl' },
   { id: 'ch8-bighead', title: 'Ch8 CACKLEJACK: THE BIG HEAD', levelId: 'ch8', checkpoint: 'cp-bighead', driver: 'brawl' },
+  { id: 'ch9-hill', title: 'Ch9 THE HILL PATH (THE STORM)', levelId: 'ch9', checkpoint: 'cp-hill', driver: 'brawl' },
+  { id: 'ch9-firstlight', title: 'Ch9 UMBRA: FIRST LIGHT', levelId: 'ch9', checkpoint: 'cp-firstlight', driver: 'brawl' },
 ];
 
 export interface BenchVariant {

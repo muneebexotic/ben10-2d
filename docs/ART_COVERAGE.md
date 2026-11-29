@@ -40,6 +40,11 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | IRONJAW | 6 | 0 | 0 | 0 | 6 |
 | THE TANGLE | 5 | 0 | 0 | 0 | 5 |
 | THE BIG HEAD | 4 | 0 | 0 | 0 | 4 |
+| SHADE | 4 | 0 | 0 | 0 | 4 |
+| GLOOM CROW | 4 | 0 | 0 | 0 | 4 |
+| ROCKER | 4 | 0 | 0 | 0 | 4 |
+| ORRERY | 4 | 0 | 0 | 0 | 4 |
+| UMBRA | 10 | 0 | 0 | 0 | 10 |
 
 ## BEN TENNYSON (`ben`)
 
@@ -572,3 +577,54 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | quiver | lips quivering, a red glow inside (the tell) | painted |  |
 | open | the jaw dropped open, the valve showing | painted |  |
 | pop | popped: spinning away as it deflates | painted |  |
+
+## SHADE (`shade`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| drift | floating, smoke trailing, fingers flexing | painted |  |
+| tell | reared up, eyes flaring red, claws back (the tell) | painted |  |
+| claw | a raking swipe | painted |  |
+| burn | shrinking from light, smoking | painted |  |
+
+## GLOOM CROW (`crow`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| perch | hunched on a perch, head twitching | painted |  |
+| rear | wings up, beak open (the tell) | painted |  |
+| dive | wings swept back, diving | painted |  |
+| fly | flapping back up | painted |  |
+
+## ROCKER (`rocker`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | rocking gently on its own | painted |  |
+| windup | rocking faster and faster, tipped back (the tell) | painted |  |
+| charge | tumbling forward across the floor | painted |  |
+| dazed | on its back, runners spinning | painted |  |
+
+## ORRERY (`orrery`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | the planets turning slowly | painted |  |
+| spin | one planet glowing red, spinning up (the tell) | painted |  |
+| fling | the arm whipping round, the planet gone | painted |  |
+| broken | arms bent, smoking | painted |  |
+
+## UMBRA (`umbra`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | hovering, cloak rippling, the stars inside drifting | painted |  |
+| lash | an arm stretched out across the floor | painted |  |
+| rush | leaning in, going see-through for a dash | painted |  |
+| scream | reared back, corona flaring red, then the scream | painted |  |
+| vanish | folding into nothing | painted |  |
+| hurt | recoiling, corona flickering | painted |  |
+| burn | smoking in the sun, shrinking | painted |  |
+| cover | spread wide over the slit, arms out | painted |  |
+| defeat | burnt down to a wisp | painted |  |
+| talk | leaning in close | painted |  |

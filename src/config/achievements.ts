@@ -80,6 +80,11 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'perfect-bounce', title: 'PERFECT BOUNCE', text: 'THREE PERFECT BOUNCES IN A ROW AS RICOCHET', icon: 'ricochet' },
   { id: 'looking-glass', title: 'THROUGH THE LOOKING GLASS', text: 'WALK THROUGH EVERY LYING MIRROR IN THE MAZE', icon: 'star' },
   { id: 'standing-ovation', title: 'STANDING OVATION', text: "POP CACKLEJACK'S BIG HEAD FROM THE INSIDE", icon: 'boss' },
+  // Chapter 9 (Mount Vesper).
+  { id: 'lights-on', title: 'LIGHTS ON', text: 'LIGHT EVERY LAMP ON MOUNT VESPER YOURSELF', icon: 'star' },
+  { id: 'grandpas-back', title: "GRANDPA'S BACK", text: 'DRIVE UMBRA OUT OF GRANDPA MAX WITHOUT TAKING A HIT', icon: 'heart' },
+  { id: 'first-light', title: 'FIRST LIGHT', text: "BURN UMBRA WITH SUNLIGHT OFF DIAMONDHEAD'S SHIELD", icon: 'diamondhead' },
+  { id: 'act-3', title: 'SECRETS', text: 'FINISH ACT 3', icon: 'omnitrix', secret: true },
 ];
 
 /** Thrown enemies that bowl over this many in one throw: STEE-RIKE! */

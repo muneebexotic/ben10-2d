@@ -106,6 +106,9 @@ export function openedCells(level: LevelData, caps: Capabilities): Set<string> {
   // Chapter 8: the barrel's far door (Ricochet smashes out) and the heart's wall (Gwen freed) open in the story.
   const circus = level.story?.circus;
   if (circus) open(circus.heart.exit);
+  // Chapter 9: the generator under the hill opens its door into the observatory (anyone can start it).
+  const vesper = level.story?.vesper;
+  if (vesper) open(vesper.generator.gate);
   return opened;
 }
 

@@ -40,6 +40,12 @@ export function chapterArt(scene: Phaser.Scene, chapter: ChapterInfo, open: bool
     out.push(...silverSpur(scene, bg, w, h));
   } else if (open && chapter.number === 7) {
     out.push(...plumbersDeep(scene, bg, w, h));
+  } else if (open && chapter.number === 6) {
+    out.push(...seafrontFair(scene, bg, w, h));
+  } else if (open && chapter.number === 8) {
+    out.push(...circusPier(scene, bg, w, h));
+  } else if (open && chapter.number === 9) {
+    out.push(...mountVesper(scene, bg, w, h));
   } else {
     const rim = ACT_COLORS[chapter.act] ?? PALETTE.omnitrix;
     bg.fillGradientStyle(0x05070f, 0x05070f, 0x141a33, 0x141a33, 1).fillRect(-w / 2, -h / 2, w, h);
@@ -322,6 +328,10 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
       out.push(...selfDestruct(scene, h));
       return;
     }
+    if (id === 'umbra') {
+      out.push(...eclipse(scene, x, -4, Math.min(28, h * 0.22), rim));
+      return;
+    }
     const tex = textureFor(id);
     if (!tex) return;
     const fit = id === 'greymatter' ? 1 : Math.min(2, (h - 10) / tex.h);
@@ -340,7 +350,8 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
     out.push(silhouette(scene, tex, x, base, scale, SHADOW, 1, crop));
     if (id === 'greymatter') out.push(pixelText(scene, x + 10, floor - 18, '?', { originX: 0.5, originY: 0.5, color: rim }));
   });
-  if (!ids.includes('omnitrix')) out.push(pixelText(scene, 0, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
+  // The question mark sits in the window's top-left corner, clear of the tallest silhouette (the lock is top right).
+  if (!ids.includes('omnitrix')) out.push(pixelText(scene, -w / 2 + 12, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
   return out;
 }
 
@@ -382,6 +393,190 @@ function textureFor(id: string): { key: string; frame: number; h: number } | nul
     return { key, frame: 0, h: heights[id as SilhouetteId] };
   }
   return null;
+}
+
+/** Chapter 6's window: Karachi's seafront fair at night, the Ferris wheel turning, kites up, the sea and a palace dome. */
+function seafrontFair(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  const floor = h / 2 - 8;
+  g.fillGradientStyle(0x10143a, 0x10143a, 0x5a2a5a, 0x5a2a5a, 1).fillRect(left, top, w, h);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(6);
+  for (let i = 0; i < 16; i++) g.fillStyle(PALETTE.star, 0.3 + rng() * 0.5).fillRect(Math.round(left + rng() * w), Math.round(top + rng() * h * 0.4), 1, 1);
+  out.push(scene.add.image(left + w - 26, top + 16, TEX.moon).setScale(0.6));
+  const land = scene.add.graphics();
+  // The sea along the horizon, a pink palace dome far off, the fair's lights in a string.
+  land.fillStyle(0x1a2a5a, 1).fillRect(left, floor - 26, w, 12);
+  land.fillStyle(0x6a8ad8, 0.5).fillRect(left, floor - 26, w, 1);
+  land.fillStyle(0xd88aa8, 1).fillRect(left + w * 0.72, floor - 40, 20, 14);
+  land.fillStyle(0xe8a0b8, 1).fillCircle(left + w * 0.72 + 10, floor - 40, 8);
+  land.fillStyle(0x2a1e2e, 1).fillRect(left, floor - 14, w, h / 2 - floor + 14);
+  const colors = [0xffd890, 0xff8ad8, 0x7ae0ff, 0x9aff7a];
+  for (let i = 0; i < 18; i++) land.fillStyle(colors[i % 4], 0.9).fillRect(left + 6 + i * (w / 18), floor - 22 + Math.sin(i * 0.8) * 2, 2, 2);
+  out.push(land);
+  // The Ferris wheel, turning.
+  const cx = left + w * 0.3;
+  const cy = floor - 46;
+  const wheel = scene.add.graphics();
+  wheel.lineStyle(1, 0xffd890, 0.9).strokeCircle(0, 0, 30);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    wheel.lineBetween(0, 0, Math.cos(a) * 30, Math.sin(a) * 30);
+    wheel.fillStyle(colors[i % 4], 1).fillRect(Math.cos(a) * 30 - 2, Math.sin(a) * 30 - 2, 4, 4);
+  }
+  wheel.setPosition(cx, cy);
+  scene.tweens.add({ targets: wheel, angle: 360, duration: 16000, repeat: -1 });
+  const legs = scene.add.graphics();
+  legs.lineStyle(2, 0x6a4a5a, 1).lineBetween(cx, cy, cx - 16, floor - 14).lineBetween(cx, cy, cx + 16, floor - 14);
+  out.push(legs, wheel);
+  // Kites on their strings.
+  for (const [kx, ky, c] of [[0.55, 0.22, 0xff8a3a], [0.64, 0.12, 0x7ae0ff], [0.86, 0.3, 0x9aff7a]] as const) {
+    const k = scene.add.graphics();
+    const x = left + w * kx;
+    const y = top + h * ky;
+    k.fillStyle(c, 1).fillTriangle(x, y - 5, x - 4, y, x + 4, y).fillTriangle(x - 4, y, x + 4, y, x, y + 6);
+    k.lineStyle(1, 0xffffff, 0.35).lineBetween(x, y + 6, x - 14, floor - 14);
+    scene.tweens.add({ targets: k, y: 3, yoyo: true, repeat: -1, duration: 1300 + kx * 900, ease: 'Sine.InOut' });
+    out.push(k);
+  }
+  return out;
+}
+
+/** Chapter 8's window: the circus's big top on the pier at night, strings of bulbs chasing, the lighthouse's beam over the bay. */
+function circusPier(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  const floor = h / 2 - 10;
+  g.fillGradientStyle(0x0e0a26, 0x0e0a26, 0x5a2a5a, 0x5a2a5a, 1).fillRect(left, top, w, h);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(8);
+  for (let i = 0; i < 14; i++) g.fillStyle(PALETTE.star, 0.3 + rng() * 0.5).fillRect(Math.round(left + rng() * w), Math.round(top + rng() * h * 0.4), 1, 1);
+  out.push(scene.add.image(left + 24, top + 16, TEX.moon).setScale(0.6));
+  // The bay and the lighthouse, its beam sweeping.
+  const bay = scene.add.graphics();
+  bay.fillStyle(0x1a1a3a, 1).fillRect(left, floor - 24, w, 24);
+  const lx = left + w * 0.86;
+  bay.fillStyle(0xe8e0e8, 1).fillRect(lx - 3, floor - 50, 6, 26);
+  bay.fillStyle(0xd8324a, 1).fillRect(lx - 3, floor - 44, 6, 4).fillRect(lx - 3, floor - 34, 6, 4);
+  bay.fillStyle(0xfff2b0, 1).fillRect(lx - 3, floor - 54, 6, 4);
+  out.push(bay);
+  const beam = scene.add.graphics();
+  beam.fillStyle(0xfff2b0, 0.18).fillTriangle(0, 0, -150, -14, -150, 14);
+  beam.setPosition(lx, floor - 52).setBlendMode(Phaser.BlendModes.ADD);
+  scene.tweens.add({ targets: beam, angle: { from: -18, to: 18 }, yoyo: true, repeat: -1, duration: 2400, ease: 'Sine.InOut' });
+  out.push(beam);
+  // The big top: red and cream stripes, a pennant.
+  const tx = left + w * 0.42;
+  const tent = scene.add.graphics();
+  tent.fillStyle(0xf4e8d0, 1).fillTriangle(tx, floor - 62, tx - 46, floor - 22, tx + 46, floor - 22);
+  tent.fillStyle(0xd8324a, 1);
+  for (let i = 0; i < 6; i++) tent.fillTriangle(tx, floor - 62, tx - 46 + i * 16, floor - 22, tx - 38 + i * 16, floor - 22);
+  tent.fillStyle(0xf4e8d0, 1).fillRect(tx - 46, floor - 22, 92, 14);
+  tent.fillStyle(0xd8324a, 1);
+  for (let i = 0; i < 6; i++) tent.fillRect(tx - 46 + i * 16, floor - 22, 8, 14);
+  tent.fillStyle(0x1a0c28, 1).fillRect(tx - 6, floor - 18, 12, 10);
+  tent.lineStyle(1, 0xf4e8d0, 1).lineBetween(tx, floor - 62, tx, floor - 72);
+  tent.fillStyle(0x9aff3a, 1).fillTriangle(tx, floor - 72, tx + 8, floor - 69, tx, floor - 66);
+  // The pier.
+  tent.fillStyle(0x6e4e34, 1).fillRect(left, floor - 8, w, 3);
+  tent.fillStyle(0x2c2230, 1).fillRect(left, floor - 5, w, h / 2 - floor + 5);
+  for (let x = left + 6; x < left + w; x += 22) tent.fillRect(x, floor - 5, 3, 14);
+  out.push(tent);
+  // Strings of bulbs, chasing.
+  const bulbs: Phaser.GameObjects.Rectangle[] = [];
+  const bcolors = [0xffd890, 0xff6a8a, 0x7ae0ff, 0x9aff3a];
+  for (let i = 0; i < 22; i++) {
+    const bx = left + 6 + i * ((w - 12) / 21);
+    const by = top + 30 + Math.abs(Math.sin((i / 21) * Math.PI * 2)) * 10;
+    const b = scene.add.rectangle(bx, by, 2, 2, bcolors[i % 4]);
+    bulbs.push(b);
+    out.push(b);
+  }
+  // Odd and even bulbs blink in turn (tweens, like every window's motion: they go with the window).
+  scene.tweens.add({ targets: bulbs.filter((_, i) => i % 2 === 0), alpha: 0.3, yoyo: true, repeat: -1, duration: 380, hold: 0, ease: 'Stepped' });
+  scene.tweens.add({ targets: bulbs.filter((_, i) => i % 2 === 1), alpha: { from: 0.3, to: 1 }, yoyo: true, repeat: -1, duration: 380, ease: 'Stepped' });
+  return out;
+}
+
+/** UMBRA (Chapter 9) as Chapter Select shows him: an eclipse, a black disc in a burning corona, one green crescent of an eye. */
+function eclipse(scene: Phaser.Scene, x: number, y: number, r: number, rim: number): Phaser.GameObjects.GameObject[] {
+  const glow = scene.add.image(x, y, TEX.light).setScale(r / 18).setTint(0xb8a0ff).setAlpha(0.45).setBlendMode(Phaser.BlendModes.ADD);
+  const g = scene.add.graphics();
+  g.fillStyle(0xe8e0ff, 0.9);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const r1 = r + 3 + (i % 3) * 2;
+    g.fillTriangle(x + Math.cos(a - 0.16) * r, y + Math.sin(a - 0.16) * r, x + Math.cos(a) * r1, y + Math.sin(a) * r1, x + Math.cos(a + 0.16) * r, y + Math.sin(a + 0.16) * r);
+  }
+  g.fillStyle(0x05040c, 1).fillCircle(x, y, r);
+  g.lineStyle(1, rim, 0.8).strokeCircle(x, y, r);
+  g.fillStyle(0x7dff5a, 1).fillEllipse(x + r * 0.15, y - r * 0.1, r * 0.7, r * 0.18);
+  scene.tweens.add({ targets: glow, alpha: 0.2, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.InOut' });
+  return [glow, g];
+}
+
+/**
+ * Chapter 9's window: Mount Vesper in the storm, the observatory on its summit with its slit lit, rain, a bolt
+ * cracking down, and an eclipse hanging in the clouds over the dome.
+ */
+function mountVesper(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  const floor = h / 2 - 6;
+  g.fillGradientStyle(0x080a18, 0x080a18, 0x2a3052, 0x2a3052, 1).fillRect(left, top, w, h);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(9);
+  // Storm clouds, kept inside the window (every window's art stays within its w x h).
+  const clouds = scene.add.graphics();
+  for (let i = 0; i < 8; i++) {
+    const cw = 36 + rng() * 24;
+    const cx = left + cw / 2 + 2 + rng() * (w - cw - 4);
+    clouds.fillStyle(i % 2 ? 0x1c2038 : 0x262a48, 0.95).fillEllipse(cx, top + 10 + rng() * h * 0.2, cw, 10 + rng() * 6);
+  }
+  out.push(clouds);
+  // The hill and the observatory on its summit, its slit lit.
+  const ex = w * 0.14;
+  const summit = top + h * 0.5;
+  const hill = scene.add.graphics();
+  hill.fillStyle(0x2e3456, 1).fillTriangle(left, floor, ex - 4, summit, left + w, floor);
+  hill.lineStyle(1, 0x4a5278, 1).lineBetween(left + 20, floor - 6, ex - 4, summit).lineBetween(ex - 4, summit, left + w - 20, floor - 6);
+  hill.fillStyle(0x10132a, 1).fillRect(left, floor, w, h / 2 - floor);
+  hill.fillStyle(0x3a4064, 1).fillRect(ex - 13, summit - 14, 18, 14);
+  hill.fillStyle(0x4a5078, 1).fillCircle(ex - 4, summit - 14, 10);
+  hill.fillStyle(0xffd890, 1).fillRect(ex - 5, summit - 24, 2, 10);
+  hill.fillStyle(0xffd890, 0.8).fillRect(ex - 11, summit - 9, 3, 3);
+  out.push(hill);
+  // The eclipse hanging over the dome.
+  out.push(...eclipse(scene, ex + 46, top + 22, 10, 0xb8a0ff));
+  const fore = scene.add.graphics();
+  // Pines along the bottom.
+  fore.fillStyle(0x0a0e18, 1);
+  for (let i = 0; i < 12; i++) {
+    const px = left + 8 + i * ((w - 16) / 11);
+    fore.fillTriangle(px, floor - 18 - (i % 3) * 6, px - 7, floor + 2, px + 7, floor + 2);
+  }
+  out.push(fore);
+  // Rain, and a bolt that cracks down now and then.
+  const rain = scene.add.graphics();
+  rain.lineStyle(1, 0xa8b8e8, 0.35);
+  for (let i = 0; i < 40; i++) {
+    const rx = left + rng() * w;
+    const ry = top + rng() * h;
+    rain.lineBetween(rx, ry, rx - 2, ry + 6);
+  }
+  out.push(rain);
+  const bolt = scene.add.graphics();
+  const bx = left + w * 0.3;
+  bolt.lineStyle(2, 0xffffff, 1);
+  bolt.beginPath();
+  bolt.moveTo(bx, top);
+  for (let i = 1; i <= 6; i++) bolt.lineTo(bx + (i % 2 ? 6 : -4), top + i * ((floor - top) / 6) * 0.8);
+  bolt.strokePath();
+  bolt.setAlpha(0);
+  scene.tweens.add({ targets: bolt, alpha: { from: 1, to: 0 }, duration: 260, repeat: -1, repeatDelay: 2600 });
+  out.push(bolt);
+  return out;
 }
 
 /** Chapter 11: no silhouette, just the Omnitrix glowing red with a countdown. */

@@ -29,6 +29,8 @@ export const TELL = {
   deepmaw: { core: PALETTE.enemy, edge: PALETTE.deepmaw },
   /** Chapter 8: Cacklejack's acid green (his acts and his circus fight for him). */
   cacklejack: { core: PALETTE.enemy, edge: PALETTE.cacklejack },
+  /** Chapter 9: UMBRA's corona violet (his shades, crows and the things he possesses fight for him). */
+  umbra: { core: PALETTE.enemy, edge: PALETTE.umbra },
 } as const satisfies Record<string, Tell>;
 
 /** A villain's tell for an effect colour (Kevin's purple, Animo's violet...), or plain danger red. */

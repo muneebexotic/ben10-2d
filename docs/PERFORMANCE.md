@@ -532,3 +532,19 @@ The rest passed the full run, from ch4-arcade -9% to ch6-fair +13.5% (inside the
 ## Chapter 8 release (the owner's drawings, beat by beat)
 
 `npm run bench -- --base=6ffd1ec` (the release against the previous main, 2 alternating rounds): no frame-time regression in any scenario (ch8-maze +7.1%, ch8-bighead -3.8%, the rest from -16.4% to +11.7%, all inside the gate), no leaks (62 listeners, 423 textures, 7-8 audio sources and none held across seven chapter switches, heap 16.6-18.4 MB). The one flag was the stress scene's longest GC pause, 21.7 ms against main's 5.5 (a single major GC landing in one round); alone over four rounds it read 4.8 ms against main's 5.2, mean 14.06 against 13.87 ms (+1.4%), and passed. The per-frame additions (Talkers' line poses, the show updating Max and Kevin, the cage's pose) allocate nothing.
+
+## Chapter 9 check (Milestone 4 part 8)
+
+**The gate** (`npm run bench -- --base=7d43e14`: this build against the main before the session, 4x on the emulated wide phone). The full run (two rounds) passed every scenario but one: ch8-bighead's p95 (35.1 against a 34.96 limit; its mean was +9.1%), while ch8-maze, the same rigs and presentation, was 7.2% faster. Main's own p95 for the big head measured 29.1 and 22.4 ms in two runs. One real difference was found and removed anyway: Chapter 9's five new rigs had joined the shared cast, so Chapters 7 and 8 painted UMBRA's and the shades' atlases on entry without ever drawing them; they're now painted only when Chapter 9 enters (`CastRig.chapter`). The final run, on the final tree, four rounds, mean CPU ms per frame:
+
+| Scenario | main | this | change | p95 main | p95 this |
+|---|---|---|---|---|---|
+| ch8-maze | 17.67 | 17.42 | -1.4% | 28.2 | 27.8 |
+| ch8-bighead | 15.71 | 16.31 | +3.8% | 25.2 | 21.3 |
+| ch9-hill (new) | - | 16.21 | | | 29.4 |
+| ch9-firstlight (new) | - | 17.53 | | | 27.1 |
+
+"No regression against main at 4x, and no leaks." The rest of the full run ranged from ch1-boss -18% to ch5-dive +19.2% (4.33 to 5.16 ms, the lightest scene; -8.8% on its four-round rerun) and ch3-frog +10% (+4.1% on the rerun): nothing in either chapter changed. **No leaks:** flat over seven chapter cycles (62 EventBus listeners, 423 textures, 6-8 audio sources with none held, heap 16.7 to 18.4 MB).
+
+- **The new scenes sit under main's heaviest** (ch8-maze, ch7-maelstrom, about 17.5-18 ms): THE HILL PATH (rain sheets, lightning that lights the whole lightmap, lamps, shades, gloom crows, the lightning pine) and FIRST LIGHT (UMBRA's rig, the dawn, the sunbeam and the mirror's ray, shades). `?autobench=1` plays both; the phone's report is the final word.
+- **Chapter 9's per-frame code allocates nothing**: the light test runs for every shade every frame, so player fire in flight is gathered once a frame into a reused array, and the outdoors test, the parlour's lamp count and the possessed tint are plain loops and constants.

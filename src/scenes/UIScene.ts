@@ -112,8 +112,8 @@ export class UIScene extends Phaser.Scene {
     on('omnitrix:tick', (t) => this.dial.setTick(t), this);
     on('omnitrix:denied', (p) => {
       this.dial.deny();
-      const text = p.reason === 'jammed' ? 'JAMMED!' : p.reason === 'lowTime' ? 'NOT ENOUGH TIME TO SWAP!' : p.reason === 'stolen' ? 'DNA STOLEN!' : p.reason === 'cramped' ? 'NO ROOM TO CHANGE HERE!' : 'RECHARGING!';
-      this.popText(text, p.reason === 'jammed' ? PALETTE.jammer : p.reason === 'stolen' ? PALETTE.kevin : p.reason === 'cramped' ? PALETTE.greymatter : PALETTE.enemy);
+      const text = p.reason === 'jammed' ? 'JAMMED!' : p.reason === 'lowTime' ? 'NOT ENOUGH TIME TO SWAP!' : p.reason === 'stolen' ? 'DNA STOLEN!' : p.reason === 'lost' ? 'DNA LOST!' : p.reason === 'cramped' ? 'NO ROOM TO CHANGE HERE!' : 'RECHARGING!';
+      this.popText(text, p.reason === 'jammed' ? PALETTE.jammer : p.reason === 'stolen' ? PALETTE.kevin : p.reason === 'lost' ? PALETTE.uiDim : p.reason === 'cramped' ? PALETTE.greymatter : PALETTE.enemy);
     }, this);
     on('omnitrix:warning', (p) => this.popText(String(p.secondsLeft), PALETTE.enemy, 2), this);
     on('omnitrix:ready', () => {

@@ -10,6 +10,7 @@ import { playSfx } from '../systems/audio/Sfx';
 import { EventBus } from '../systems/EventBus';
 import { inputMode } from '../systems/InputMode';
 import { saveSystem } from '../systems/SaveSystem';
+import { ACT_END } from '../config/actEnd';
 import { session } from '../systems/Session';
 import { bindMuteKey } from '../systems/Settings';
 import { trainingAliens } from '../systems/Unlocks';
@@ -39,6 +40,8 @@ export class AlienFilesScene extends Phaser.Scene {
   private backdrop!: MenuBackdrop;
   private aliens: readonly FormDefinition[] = [];
   private known = new Set<string>();
+  /** Aliens whose DNA is gone from the story's dial (stamped DNA LOST). */
+  private lost: Set<string> = new Set();
   private alien = 0;
   private move = 0;
   private icons: Phaser.GameObjects.Container[] = [];
@@ -65,6 +68,8 @@ export class AlienFilesScene extends Phaser.Scene {
       .filter(([, r]) => r.completed)
       .map(([id]) => id);
     this.known = new Set(trainingAliens(completedChapters(completedIds)));
+    // Past Chapter 9, the ghost alien's file is stamped: UMBRA took his DNA (Training and replays still have him).
+    this.lost = new Set(completedIds.includes('ch9') ? ACT_END.lostFromAct3 : []);
     this.aliens = allAliens();
     this.alien = Math.max(0, this.aliens.findIndex((a) => this.known.has(a.id)));
     this.move = 0;
@@ -157,7 +162,14 @@ export class AlienFilesScene extends Phaser.Scene {
     this.page?.destroy();
     this.rows = [];
     const items: Phaser.GameObjects.GameObject[] = [];
-    items.push(pixelText(this, LIST_X, 102, known ? a.name : '? ? ?', { scale: 2, originY: 0.5, color: known ? a.theme.color : PALETTE.uiDim }));
+    const name = pixelText(this, LIST_X, 102, known ? a.name : '? ? ?', { scale: 2, originY: 0.5, color: known ? a.theme.color : PALETTE.uiDim });
+    items.push(name);
+    if (known && this.lost.has(a.id)) {
+      // A stamp beside the name: the slot on the dial has been dark since Mount Vesper.
+      const stamp = pixelText(this, LIST_X + name.width + 14, 102, 'DNA LOST', { originY: 0.5, color: PALETTE.enemy }).setAngle(-8);
+      const box = this.add.rectangle(stamp.x - 3, 102, stamp.width + 6, 12).setOrigin(0, 0.5).setStrokeStyle(1, PALETTE.enemy, 0.9).setAngle(-8);
+      items.push(box, stamp);
+    }
     if (known) {
       items.push(pixelText(this, LIST_X, 120, a.unlock?.tagline ?? '', { color: PALETTE.cream, maxWidth: LIST_W }));
       let y = 142;
