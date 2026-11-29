@@ -217,7 +217,7 @@ const entities: EntitySpawn[] = [
   { type: 'smoothy', x: 203, y: 38 },
 
   // ---- The great hall
-  { type: 'checkpoint', id: 'cp-hall', x: 210, y: 38, density: 'normal', label: 'THE GREAT HALL' },
+  { type: 'checkpoint', id: 'cp-hall', x: 207, y: 38, density: 'normal', label: 'THE GREAT HALL' },
   { type: 'ward', id: 'ward-hall', from: 208, to: 284, label: 'THE GREAT HALL', gates: [{ x: 284, y: 32, h: 6 }] },
   { type: 'torch', id: 't-h1', x: 212, y: 30, look: 'wall' },
   { type: 'hideSpot', id: 'tapestry-1', x: 214, y: 38, w: 2, look: 'tapestry' },
