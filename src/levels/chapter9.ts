@@ -281,6 +281,8 @@ export const CHAPTER_9: LevelData = {
     { x: 326, ambient: 'dome' },
   ],
   introSpawns: [],
+  // Grass and stones grow on the hill only (not on the house's boards, the cave's floor or the observatory's tiles).
+  wilds: VESPER_OUTDOORS,
   story: {
     vesper: {
       road: { rvX: 9, startX: 4, stopX: 16, floor: 40, exitX: 70 },

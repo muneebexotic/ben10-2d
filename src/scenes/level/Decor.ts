@@ -342,6 +342,7 @@ export class Decor {
     // The museum, downtown, Silver Spur, Karachi, the Plumber base and the circus are dressed by hand.
     if (level.theme === 'museum' || level.theme === 'city' || level.theme === 'western' || level.theme === 'karachi' || level.theme === 'plumber' || level.theme === 'circus') return;
     this.sprinkle(scene, level, world);
+    if (level.wilds) return;
 
     this.fireflies = scene.add.particles(0, 0, TEX.soft, {
       lifespan: { min: 2200, max: 4000 },
@@ -361,6 +362,7 @@ export class Decor {
     const grid = world.grid;
     const avoid = level.entities.filter((e): e is Extract<typeof e, { x: number }> => e.type !== 'drone' && 'x' in e).map((e) => e.x);
     for (let x = 2; x < level.width - 2; x++) {
+      if (level.wilds && !level.wilds.some((z) => x >= z.from && x < z.to)) continue;
       for (let y = 1; y < level.height; y++) {
         const c = cellAt(grid, x, y);
         if (c !== CELL.GROUND && c !== CELL.ROCK) continue;

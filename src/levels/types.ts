@@ -674,5 +674,10 @@ export interface LevelData {
    * panelling sits on (default 30). `top`: the first row it covers (default 0: the whole height).
    */
   interiors?: Array<{ x: number; w: number; wall: InteriorWall; floor?: number; top?: number }>;
+  /**
+   * Where the shared scatter of grass, bushes, rocks and mushrooms grows (tile x ranges); with it set, nothing grows
+   * anywhere else (indoors, underground) and there are no fireflies (a storm, a castle). Default: everywhere.
+   */
+  wilds?: ReadonlyArray<{ from: number; to: number }>;
   story?: StoryPlan;
 }
