@@ -188,9 +188,16 @@ Measured against how top games handle the same moments (the comparison is in `hi
 
 ### From Chapter 10
 
-- **A GHOST run of the keep:** a timed challenge from the causeway to the vault with no alarm allowed (one alarm ends the run), a leaderboard line ("RAVENSPIRE: GHOST 4:21, 9 TAKEDOWNS"). The stealth rules already count UNSEEN wards and takedowns.
-- **Bramble in older chapters' replays:** more rings in Chapters 2-6 (Chapter 2's canyon, Chapter 6's tower) with their own vine cards, so the new alien pays off in the old maps too.
-- **Thrown distractions:** a pebble or a seed bomb landing near a guard makes noise he walks over to check (`keepEnv.noise` is there, only torches use it now). A classic stealth tool that would deepen every guard post.
-- **IRONCROWN's oath (Act 4 arc):** he kneels at the end of Chapter 10; a later chapter could bring the Vigil back as reluctant allies against whatever comes for the Starglass. Story change: needs the owner's call.
+Approved by the owner ("apply the ideas") and built right after Chapter 10 (history/milestone-4-part-9-chapter-10.md, "The ideas applied"):
+
+- **The SHADOW RUN** (proposed as a GHOST run): the start to the Starglass with no alarm, timed, the best per difficulty on the chapter card. Built always-on in a normal run rather than as a separate mode (DECISIONS.md).
+- **Bramble in older chapters' replays:** rings and vine cards in Chapter 2 (the truck stop's neon sign) and Chapter 6 (the clock tower's clockwork).
+- **Thrown distractions:** anything Ben fires or throws that lands makes a noise calm guards walk over to check.
+- **IRONCROWN's oath:** in Chapter 10's ending he swears the Vigil to Ben's side. A later chapter can bring the knights back as reluctant allies.
+- **A takedown cam:** the last takedown as a three-panel strip in the pause menu, with SAVE PICTURE.
+
+Still open:
+
 - **The owner's recordings for Chapter 10** (a sneaking theme, the keep awake, IRONCROWN) and drawings for its cast (the knights and IRONCROWN are painted in code), if wanted.
-- **A takedown cam:** the takedown's zoom and freeze is the chapter's most clippable moment; a short replay of the last takedown in the pause menu (or a share card) would make it a social moment.
+- **A SHADOW RUN leaderboard** across players (needs a server; the run's line is in SHARE SCORE's text for now).
+- **Vine cards in Chapters 1, 3, 4 and 5** where a ring fits the place (Chapter 3's museum atrium, Chapter 5's mine shaft).
