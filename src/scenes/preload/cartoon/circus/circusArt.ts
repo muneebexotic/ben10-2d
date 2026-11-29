@@ -462,17 +462,98 @@ function shutter(p: Paint): void {
   p.shape(p.rrect(4, h / 2 - 3, 8, 6, 1), { fill: STRIPE.gold, ink: LINE * 0.8 });
 }
 
-/** The big top's canvas inside (4 tiles square): red and cream panels, a dark band at the top. */
-function canvas(p: Paint, frame: number): void {
-  const s = 4 * TILE;
-  p.fill(p.rrect(0, 0, s, s, 0), frame ? 0xb82a42 : 0xe8dcc4);
-  // Folds in the canvas: shading across the panel only (the same at every height), so panels stacked up the tent join
-  // without a seam (a top-to-bottom gradient here striped the whole big top every four tiles).
-  p.fill(p.rrect(0, 0, s, s, 0), { linear: [0, 0, s, 0], stops: [[0, 0x000000, 0.24], [0.3, 0x000000, 0.02], [0.62, 0xffffff, 0.07], [1, 0x000000, 0.16]] });
-  p.line([s * 0.62, 0, s * 0.62, s], 0.5, 0xffffff, false, 0.08);
-  p.line([0, 0, 0, s], 0.8, 0x4a1a2a, false, 0.5);
-  // Gold stitching down the seam.
-  for (let y = 2; y < s; y += 6) p.fill(p.circle(1.4, y, 0.45), 0xf2c24a, 0.5);
+/** The big top from inside, as one picture behind the whole tent (`TENT_INSIDE`): canvas stripes fanning down from
+ * the peak over the ring, the bale ring and its chains, strings of pennants, two spotlight cones and the stands round
+ * the ring full of drained folk. Darkest at the top and the edges, so the ring (where the fight is) reads first. */
+export const TENT_INSIDE = { fromX: 366, w: 58, h: 38, peakX: 30, peakY: 2.5 } as const;
+
+function tentInside(p: Paint): void {
+  const w = TENT_INSIDE.w * TILE;
+  const h = TENT_INSIDE.h * TILE;
+  const px = TENT_INSIDE.peakX * TILE;
+  const py = TENT_INSIDE.peakY * TILE;
+  const ctx = p.ctx;
+  p.fill(p.rrect(0, 0, w, h, 0), 0x1a0c1e);
+  // The canvas: wedges fanning from the peak, red and cream, out past both sides.
+  const n = 26;
+  const spanL = -w * 0.9;
+  const spanR = w * 1.9;
+  for (let i = 0; i < n; i++) {
+    const x0 = spanL + ((spanR - spanL) * i) / n;
+    const x1 = spanL + ((spanR - spanL) * (i + 1)) / n;
+    const wedge = p.poly([px, py, x0, h + 40, x1, h + 40]);
+    p.fill(wedge, i % 2 ? 0xa8243a : 0xd6c6a4);
+    // Each panel bellies out a little: lighter down its middle, a fold at its seam.
+    const mx = (x0 + x1) / 2;
+    p.within(wedge, () => {
+      p.fill(p.poly([px, py, mx - (x1 - x0) * 0.18, h + 40, mx + (x1 - x0) * 0.22, h + 40]), 0xffffff, 0.07);
+      p.line([px, py, x0, h + 40], 1.4, 0x2a0e1a, false, 0.35);
+    });
+  }
+  // Gold stitching rings round the canvas, sagging between the seams (the tent's perspective).
+  for (const [r, a] of [[90, 0.5], [210, 0.4], [350, 0.32]] as const) {
+    const pts: number[] = [];
+    for (let k = 0; k <= 48; k++) {
+      const t = k / 48;
+      const ang = Math.PI * (0.06 + 0.88 * t);
+      pts.push(px + Math.cos(ang) * r * 2.3 * -1, py + Math.sin(ang) * r + Math.sin(t * Math.PI * n * 0.5) * 2);
+    }
+    p.line(pts, 1.1, 0xf2c24a, true, a);
+  }
+  // Shade: the top of the tent and its sides in shadow, warm light pooled over the ring.
+  p.fill(p.rrect(0, 0, w, h, 0), { linear: [0, 0, 0, h], stops: [[0, 0x0a0410, 0.88], [0.32, 0x0a0410, 0.45], [0.62, 0x0a0410, 0.18], [1, 0x0a0410, 0.42]] });
+  p.fill(p.rrect(0, 0, w, h, 0), { radial: [px, h * 0.72, 40, px, h * 0.6, w * 0.62], stops: [[0, 0x000000, 0], [0.6, 0x000000, 0.25], [1, 0x000000, 0.7]] });
+  p.glow(px, h * 0.82, w * 0.34, 0xffcf8a, 0.16, 0.3);
+  // Two spotlight cones from the rigging down onto the ring.
+  for (const [sx, tx] of [[px - w * 0.36, px - 70], [px + w * 0.36, px + 90]] as const) {
+    const cone = p.poly([sx - 6, py + 40, sx + 6, py + 40, tx + 110, h, tx - 110, h]);
+    p.fill(cone, { linear: [sx, py + 40, tx, h], stops: [[0, 0xfff2c8, 0.2], [0.7, 0xfff2c8, 0.07], [1, 0xfff2c8, 0]] });
+    p.fill(p.ellipse(sx, py + 42, 9, 5), 0x2a2030).fill(p.ellipse(sx, py + 44, 6, 2.6), 0xfff2c8, 0.9);
+  }
+  // The bale ring at the peak and its chains.
+  for (const dx of [-60, -24, 24, 60]) p.line([px + dx * 0.4, py + 10, px + dx * 3.4, py + 120], 1, 0x6a5a5a, true, 0.6);
+  p.shape(p.ellipse(px, py + 8, 34, 9), { fill: { linear: [0, py, 0, py + 16], stops: [[0, 0x8a7a6a], [1, 0x3a2e2a]] }, ink: LINE * 1.2 });
+  p.fill(p.ellipse(px, py + 6, 26, 5), 0x120a14);
+  // Pennant strings, sagging from the peak down to the sides.
+  const flags = [0xd8324a, 0xf2c24a, 0x3ac8c0, 0xf4e8d0, 0x6a2a8a];
+  for (const [ex, ey, sag] of [[-w * 0.05, h * 0.36, 70], [w * 1.05, h * 0.34, 64], [-w * 0.02, h * 0.56, 52], [w * 1.02, h * 0.55, 56]] as const) {
+    const sx = px + (ex < px ? -20 : 20);
+    const sy = py + 26;
+    const pts: number[] = [];
+    let flag = 0;
+    for (let k = 0; k <= 30; k++) {
+      const t = k / 30;
+      const x = sx + (ex - sx) * t;
+      const y = sy + (ey - sy) * t + Math.sin(t * Math.PI) * sag;
+      pts.push(x, y);
+      if (k > 0 && k < 30) {
+        const c = flags[flag++ % flags.length];
+        p.fill(p.poly([x - 5, y, x + 5, y, x, y + 11]), c, 0.75);
+      }
+    }
+    p.line(pts, 0.9, 0x2a2024, true, 0.8);
+  }
+  // The stands round the ring, low and in shadow (the fight reads over them): three tiers of drained folk, a few
+  // pale eyes catching the light.
+  const top = h - 5 * TILE;
+  p.fill(p.rrect(0, top - 6, w, h - top + 6, 0), { linear: [0, top - 6, 0, h], stops: [[0, 0x0c0610, 0], [0.25, 0x0c0610, 0.7], [1, 0x0c0610, 0.85]] });
+  for (let r = 0; r < 3; r++) {
+    const y = top + r * 18;
+    const k = r / 2;
+    p.fill(p.rrect(0, y + 11, w, 7, 0), mix(0x1c1222, 0x2c1e32, k));
+    p.line([0, y + 11, w, y + 11], 0.8, 0x4a3450, false, 0.5);
+    for (let x = 7 + (r % 2) * 7; x < w; x += 14) {
+      const hx = x + Math.sin(x * 12.9 + r * 7.1) * 2.4;
+      const lean = Math.sin(x * 3.7 + r) * 1;
+      p.fill(p.smooth([hx - 5, y + 12, hx - 4, y + 5, hx + lean, y + 2, hx + 4, y + 5, hx + 5, y + 12]), mix(0x241a2e, 0x34283e, k));
+      p.fill(p.circle(hx + lean, y - 1, 3.4), mix(0x2c2236, 0x3c3046, k));
+      if (Math.sin(x * 7.3 + r * 2.1) > 0.55) p.fill(p.circle(hx + lean - 1.1, y - 1.3, 0.55), 0xc8d0f0, 0.45).fill(p.circle(hx + lean + 1.1, y - 1.3, 0.55), 0xc8d0f0, 0.45);
+    }
+  }
+  // The rail in front of the stands.
+  p.fill(p.rrect(0, h - 22, w, 5, 0), 0x7a1a2a).line([0, h - 22, w, h - 22], 1, 0xf2c24a, false, 0.6);
+  for (let x = 6; x < w; x += 30) p.fill(p.star(x, h - 19.5, 2, 0.8, 5), 0xf2c24a, 0.8);
+  void ctx;
 }
 
 /** The ring's curb (a long low wall, 40 tiles), drawn as one image. Origin at its foot, left edge. */
@@ -480,13 +561,6 @@ function ring(p: Paint): void {
   const w = 40 * TILE;
   p.shape(p.rrect(0, -6, w, 6, 2), { fill: STRIPE.red, ink: LINE });
   for (let x = 4; x < w; x += 12) p.fill(p.star(x, -3, 2.2, 0.9, 5), STRIPE.gold);
-}
-
-/** Empty stands round the ring (a band of grey benches with drained folk). 4 tiles wide. */
-function stands(p: Paint): void {
-  const s = 4 * TILE;
-  for (let r = 0; r < 4; r++) p.fill(p.rrect(0, r * 10, s, 8, 1), mix(0x3a2a4a, 0x5a4a6a, r / 3));
-  for (let i = 0; i < 5; i++) p.fill(p.circle(6 + i * 12, 4 + (i % 2) * 10, 3), 0x8a8698, 0.8);
 }
 
 function pole(p: Paint): void {
@@ -587,9 +661,8 @@ export function makeCircusArt(scene: Phaser.Scene, res: number): void {
   makeHdSheet(scene, A.wagon, 7 * TILE + 4, 3 * TILE + 4, 2, res, wagon, { x: (7 * TILE + 4) / 2, y: 3 * TILE + 2 });
   makeHdImage(scene, A.gallery, 8 * TILE, 5 * TILE + 2, res, gallery, { x: 0, y: 5 * TILE + 1 });
   makeHdImage(scene, A.shutter, TILE, 4 * TILE, res, shutter);
-  makeHdSheet(scene, A.canvas, 64, 64, 2, Math.min(res, 2), canvas);
+  makeHdImage(scene, A.tentInside, TENT_INSIDE.w * TILE, TENT_INSIDE.h * TILE, Math.min(res, 2), tentInside);
   makeHdImage(scene, A.ring, 40 * TILE, 8, res, ring, { x: 0, y: 7 });
-  makeHdImage(scene, A.stands, 64, 40, Math.min(res, 2), stands);
   makeHdImage(scene, A.pole, 10, 32 * TILE + 2, Math.min(res, 2), pole, { x: 5, y: 32 * TILE + 1 });
   makeHdImage(scene, A.trapeze, 24, 44, res, trapeze, { x: 12, y: 42 });
   makeHdImage(scene, A.net, 24 * TILE, 18, Math.min(res, 2), net, { x: 0, y: 2 });

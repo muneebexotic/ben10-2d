@@ -5,7 +5,7 @@ import { CIRCUS_OUTDOORS } from '../../../levels/chapter8';
 import type { LevelData } from '../../../levels/types';
 import { cellAt } from '../../../levels/buildLevel';
 import { CELL } from '../../../levels/tiles';
-import { CIRCUS_ART, CIRCUS_ORIGIN } from '../../preload/cartoon/circus/circusArt';
+import { CIRCUS_ART, CIRCUS_ORIGIN, TENT_INSIDE } from '../../preload/cartoon/circus/circusArt';
 import type { LevelWorld } from '../LevelWorld';
 import { StaticCuller } from '../StaticCuller';
 import type { Backdrop } from '../../../chapters/types';
@@ -20,8 +20,6 @@ function hash(x: number, y: number): number {
 
 /** Which back wall a stretch of the circus has (indoors), by tile x. */
 function wallAt(x: number, y: number): { key: string; frame: number } {
-  // The big top: red and cream canvas panels; empty stands low down.
-  if (x >= 366) return y >= 30 && y < 36 ? { key: CIRCUS_ART.stands, frame: 0 } : { key: CIRCUS_ART.canvas, frame: Math.floor(x / PANEL) % 2 };
   // The mirror maze: wallpaper hung with warped mirrors.
   if (x >= 206) return { key: CIRCUS_ART.wall, frame: hash(x, y) < 0.45 ? 3 : 1 };
   // The funhouse and the rolling course: stripes, diamonds, now and then a poster.
@@ -60,9 +58,12 @@ export class CircusBackdrop implements Backdrop {
     this.tent = scene.add.image(0, 0, CIRCUS_ART.tentFar).setOrigin(0.5, 1).setScrollFactor(0.35, 0.5).setDepth(DEPTH.pinesFar + 1).setScale(1.2);
     for (let i = 0; i < 4; i++) this.fog.push(scene.add.image(0, 0, CIRCUS_ART.fog).setOrigin(0, 0.5).setScrollFactor(0).setDepth(DEPTH.fog));
 
-    // Back walls wherever an indoor room is open behind them.
+    // The big top from inside: one picture (the canvas fanning up to the peak, the stands round the ring).
+    this.culler.add(scene.add.image(TENT_INSIDE.fromX * TILE, 0, CIRCUS_ART.tentInside).setOrigin(0, 0).setDepth(DEPTH.decorBack - 4));
+    // Back walls wherever an indoor room is open behind them (the big top has its own picture).
     for (let py = 0; py < level.height; py += PANEL) {
       for (let px = 0; px < level.width; px += PANEL) {
+        if (px >= TENT_INSIDE.fromX) continue;
         if (CIRCUS_OUTDOORS.some((o) => px + PANEL > o.from && px < o.to)) continue;
         if (!this.anyOpen(world, px, py)) continue;
         const w = wallAt(px, py);

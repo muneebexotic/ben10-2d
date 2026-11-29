@@ -758,7 +758,8 @@ export class LevelScene extends Phaser.Scene {
         return activeDifficulty().damageTakenMultiplier;
       },
     });
-    if (launchParams().god || launchParams().autobench) this.player.setInvulnerable(1e9);
+    // No hit flicker: screenshots and benches show Ben as he really looks.
+    if (launchParams().god || launchParams().autobench) this.player.setInvulnerable(1e9, false);
     this.crystals = new CrystalPlatforms(this, this.fx, this.player, (x, y) => this.world.isSolid(x, y));
     // A crystal platform shatters, a live rail kills: neither is ground to respawn on.
     // Never inside solid ground either: a respawn there would fall straight back out of the level.
