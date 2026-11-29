@@ -4,7 +4,7 @@ import { PALETTE } from '../../../config/palette';
 import { TELL } from '../../../config/tells';
 import { VESPER_GENERATOR, VESPER_LAMPS, VESPER_LIGHT, VESPER_PINE, VESPER_STORM } from '../../../config/vesper';
 import type { EntitySpawn } from '../../../levels/types';
-import { VESPER_OUTDOORS } from '../../../levels/chapter9';
+import { outdoorsAt } from '../../../levels/chapter9';
 import type { Damageable, Hit, HitResult, Rect } from '../../../entities/types';
 import { lightAt as envLight, resetVesperEnv, vesperEnv } from '../../../entities/enemies/vesper/kit';
 import { VESPER_SFX } from '../../../entities/enemies/vesper/sfx';
@@ -184,6 +184,15 @@ export class VesperSystems implements SetPiece {
   private lightsOnDone = false;
   /** HD faces over hidden doors (the shared disguise is pixel tiles): they fade once the door opens. */
   private readonly hiddenFaces: Array<{ img: Phaser.GameObjects.Image; x: number; y: number; open: boolean }> = [];
+  /** Player fire in flight this frame (x, y pairs), reused: no garbage in the light test. */
+  private readonly fires: number[] = [];
+  private fireCount = 0;
+  private readonly collectFire = (s: { hitKind: string; x: number; y: number }): void => {
+    if (s.hitKind !== 'fire') return;
+    const i = this.fireCount++ * 2;
+    this.fires[i] = s.x;
+    this.fires[i + 1] = s.y;
+  };
   /** The storm holds off (the boss takes the dome's sky over; a cutscene wants quiet). */
   stormOn = true;
   /** The generator started (the story listens). */
@@ -304,12 +313,9 @@ export class VesperSystems implements SetPiece {
       // Gwen's reveal (her circle round Ben) makes shades solid; Wildmutt's senses only show them.
       if (p.extraSense > 0 && Math.hypot(x - p.x, y - p.centerY) < p.extraSense) best = Math.max(best, VESPER_LIGHT.reveal);
     }
-    if (best < 1) {
-      this.kit.projectiles.forEachActive('player', (s) => {
-        if (s.hitKind !== 'fire') return;
-        if (Math.hypot(x - s.x, y - s.y) < VESPER_LIGHT.fireballRadius) best = 1;
-      });
-    }
+    // Heatblast's fire in flight (gathered once a frame: this runs for every shade, every frame).
+    const f = this.fires;
+    for (let i = 0; i < this.fireCount && best < 1; i++) if (Math.hypot(x - f[i * 2], y - f[i * 2 + 1]) < VESPER_LIGHT.fireballRadius) best = 1;
     return Math.min(1, best);
   }
 
@@ -323,7 +329,7 @@ export class VesperSystems implements SetPiece {
     if (vesperEnv.flash <= 0) return 0;
     const tx = x / TILE;
     const ty = y / TILE;
-    if (VESPER_OUTDOORS.some((o) => tx >= o.from && tx < o.to) || tx >= 342) return vesperEnv.flash;
+    if (outdoorsAt(tx) || tx >= 342) return vesperEnv.flash;
     if (tx >= 178 && tx < 251) return 0;
     if (tx >= 176 && ty > 28) return 0;
     return vesperEnv.flash * VESPER_STORM.indoorLight;
@@ -344,10 +350,12 @@ export class VesperSystems implements SetPiece {
   update(dtMs: number, _realDtMs: number, _controls: Controls): void {
     const kit = this.kit;
     this.now = kit.now();
+    this.fireCount = 0;
+    kit.projectiles.forEachActive('player', this.collectFire);
     const p = kit.player;
     const tx = p.x / TILE;
     // The storm: outdoors and in the dome a bolt every few seconds; through the windows indoors; never underground.
-    const out = VESPER_OUTDOORS.some((o) => tx >= o.from && tx < o.to);
+    const out = outdoorsAt(tx);
     const under = tx >= 178 && tx < 251;
     if (this.stormOn && !vesperEnv.stormOff && !under) {
       if (this.nextBolt === 0) this.nextBolt = this.now + 2000;

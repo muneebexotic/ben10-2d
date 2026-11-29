@@ -164,7 +164,7 @@ export class Parlour implements SetPiece {
         break;
       case 'fight': {
         // A lamp he's snuffing counts as dark already (it fades out; relit, it counts again).
-        const lit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0).length;
+        const lit = this.litCount();
         if (lit > this.lastLit) {
           // A lamp caught: UMBRA's grip slips. Max staggers, the shadow on him tears.
           this.staggerLeft = P.staggerMs;
@@ -238,8 +238,21 @@ export class Parlour implements SetPiece {
     this.body.on = true;
     this.nextMoveAt = kit.now() + 900;
     this.nextSnuffAt = kit.now() + this.span(CH9_BEATS.parlour.snuffEveryMs);
-    this.lastLit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0).length;
+    this.lastLit = this.litCount();
     this.max.pose('angry');
+  }
+
+  /** Lamps burning now (one he's snuffing counts as dark already). A loop: it's asked every frame. */
+  private litCount(): number {
+    let n = 0;
+    for (const l of this.lamps) if (l.lit && l.snuffLeft <= 0) n++;
+    return n;
+  }
+
+  /** The `i`th lamp burning now. */
+  private litLamp(i: number): Lamp | null {
+    for (const l of this.lamps) if (l.lit && l.snuffLeft <= 0 && i-- === 0) return l;
+    return null;
   }
 
   private span(r: readonly [number, number]): number {
@@ -283,9 +296,9 @@ export class Parlour implements SetPiece {
           this.max.place(x, this.max.feetY);
           if (this.max.posing !== 'walk') this.max.pose('walk');
         } else if (this.max.posing !== 'angry') this.max.pose('angry');
-        const lit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0);
-        if (now >= this.nextSnuffAt && lit.length > 0) {
-          this.target = lit[Math.floor(Math.random() * lit.length)];
+        const litNow = this.litCount();
+        if (now >= this.nextSnuffAt && litNow > 0) {
+          this.target = this.litLamp(Math.floor(Math.random() * litNow));
           this.begin('snuffTell', P.snuffTellMs);
           playSfx(VESPER_SFX.breath, 0.8, 1.2);
         } else if (now >= this.nextMoveAt) {

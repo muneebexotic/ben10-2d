@@ -71,6 +71,15 @@ function runs(): SolidRect[] {
 /** Where the storm's open sky is (the road and the hill); the rest is indoors or underground. */
 export const VESPER_OUTDOORS: ReadonlyArray<{ from: number; to: number }> = [{ from: 0, to: 112 }];
 
+/** Under the open sky at tile x (within `margin` tiles of it). A plain loop: it's asked every frame. */
+export function outdoorsAt(tx: number, margin = 0): boolean {
+  for (let i = 0; i < VESPER_OUTDOORS.length; i++) {
+    const o = VESPER_OUTDOORS[i];
+    if (tx >= o.from - margin && tx < o.to + margin) return true;
+  }
+  return false;
+}
+
 /** Which of the chapter's tile sets each stretch uses (the HD tiles: wet hillside, the house's boards, cave rock, the observatory's tiles). */
 export const VESPER_SETS: ReadonlyArray<{ from: number; to: number; set: 'hill' | 'house' | 'cave' | 'observatory' }> = [
   { from: 0, to: 112, set: 'hill' },

@@ -28,6 +28,8 @@ import { beamWidth, crankStep, damageMultiplier, moveAt, rayDirection, stageFor,
 type State = 'intro' | 'idle' | 'tell' | 'act' | 'recover' | 'spent' | 'fade' | 'hidden' | 'dive' | 'possess' | 'dazed' | 'cover' | 'transition' | 'dying' | 'dead';
 const STAGE_NAMES = ['NIGHTFALL', 'POSSESSION', 'FIRST LIGHT'] as const;
 const SLIT_TOP = 6 * TILE;
+/** What the furniture he's wearing is tinted with. */
+const POSSESSED_TINT = 0xb8a0ff;
 /** The telescope's tube: its length from the pivot, and its angle lying on the floor on the right (the pivot is 80 px up). */
 const TUBE_LEN = 156;
 const TUBE_DOWN = Math.asin(80 / TUBE_LEN);
@@ -931,11 +933,11 @@ export class UmbraBoss implements ArenaBoss {
     b.part.y = this.floorY - 38;
     this.bookcase.setRotation(this.bookAngle);
     // The possessed thing is tinted with him.
-    const tint = (id: PropId) => (this.state === 'possess' && this.inProp?.id === id ? 0xb8a0ff : 0xffffff);
-    this.tubeImg.setTint(tint('telescope'));
-    this.telescopeImg.setTint(tint('telescope'));
-    this.bookcase.setTint(tint('bookcase'));
-    this.orrery.setTint(tint('orrery') === 0xffffff ? -1 : 0xb8a0ff, Phaser.TintModes.MULTIPLY);
+    const worn = this.state === 'possess' ? (this.inProp?.id ?? null) : null;
+    this.tubeImg.setTint(worn === 'telescope' ? POSSESSED_TINT : 0xffffff);
+    this.telescopeImg.setTint(worn === 'telescope' ? POSSESSED_TINT : 0xffffff);
+    this.bookcase.setTint(worn === 'bookcase' ? POSSESSED_TINT : 0xffffff);
+    this.orrery.setTint(worn === 'orrery' ? POSSESSED_TINT : -1, Phaser.TintModes.MULTIPLY);
     this.orrery.update(dtMs);
     this.crankPart.on = this.stage === 2 && this.alive;
     this.crankPart.x = this.crankX;

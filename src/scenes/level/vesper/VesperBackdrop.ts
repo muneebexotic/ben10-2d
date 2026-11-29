@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH, GAME_HEIGHT, GAME_MAX_WIDTH, TILE } from '../../../config/constants';
 import { VESPER_DECOR } from '../../../levels/chapter9Decor';
-import { VESPER_OUTDOORS } from '../../../levels/chapter9';
+import { outdoorsAt, VESPER_OUTDOORS } from '../../../levels/chapter9';
 import type { LevelData } from '../../../levels/types';
 import { cellAt } from '../../../levels/buildLevel';
 import { CELL } from '../../../levels/tiles';
@@ -112,7 +112,7 @@ export class VesperBackdrop implements Backdrop {
     const cy = camera.height / 2;
     const tileX = view.centerX / TILE;
     // The dome's slit shows the sky too (the storm, then the dawn), so the sky stays up there.
-    const out = VESPER_OUTDOORS.some((o) => tileX > o.from - 8 && tileX < o.to + 8);
+    const out = outdoorsAt(tileX, 8);
     const dome = tileX > 342;
     this.outside = approach(this.outside, out ? 1 : 0, 0.05);
     const sky = Math.max(this.outside, dome ? 1 : 0);
