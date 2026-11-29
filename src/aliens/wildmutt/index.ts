@@ -47,6 +47,7 @@ export const WILDMUTT_FORM: FormDefinition = {
         greymatter: ['*GROWL* (THIS IS NOT A GENIUS.)', '*SNIFF* (SMELLS LIKE THE WRONG ALIEN.)'],
         ripjaws: ['WANTED A SHARK. GOT A WET DOG.', 'DOG-PADDLE MODE: ACTIVATED.'],
         ricochet: ['WANTED TO ROLL. GOT TO ROLL OVER.', 'GOOD BOY... BUT NOT A BALL.'],
+        bramble: ['WANTED A PLANT. GOT A PLANT SNIFFER.', 'NO THORNS. JUST TEETH. FINE.'],
       },
       any: ["GRRR... (WRONG ALIEN, I THINK.)"],
     },

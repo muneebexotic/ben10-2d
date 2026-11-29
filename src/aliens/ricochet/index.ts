@@ -52,6 +52,7 @@ export const RICOCHET_FORM: FormDefinition = {
         ghostfreak: ['NOT SPOOKY. JUST ROUND.', 'WANTED TO PHASE. GOT TO BONK.'],
         greymatter: ['BIG BRAIN? BIG SHELL INSTEAD.', 'I WANTED SMALL. THIS IS ROUND.'],
         ripjaws: ['WANTED FINS. GOT A SHELL. I SINK.', 'NO GILLS. I ROLL ALONG THE BOTTOM.'],
+        bramble: ['WANTED TO SWING. GOT TO ROLL.', 'NO VINES. A SHELL IS NOT A TREE.'],
       },
       any: ['A BALL?! WHERE AM I SUPPOSED TO ROLL?!'],
     },

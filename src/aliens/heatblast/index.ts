@@ -45,6 +45,7 @@ export const HEATBLAST_FORM: FormDefinition = {
         greymatter: ['I WANTED A BRAIN, NOT A BONFIRE.', 'TOO HOT TO THINK!'],
         ripjaws: ['WANTED GILLS. GOT A FLAMETHROWER.', 'FIRE AND WATER? THIS WILL GO GREAT.'],
         ricochet: ['WANTED A BALL. GOT A FIREBALL.', 'I CAN ROLL... INTO FLAMES.'],
+        bramble: ['WANTED VINES. GOT MATCHES. ON A PLANT?!', 'NO THORNS. JUST A VERY HOT HEAD.'],
       },
       any: ['HEATBLAST?! WELL, THIS IS AWKWARD.'],
     },

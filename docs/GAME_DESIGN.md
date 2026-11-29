@@ -55,7 +55,7 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 | Grey Matter | Weak bite | Tiny size, crawl through vents, find weak points | Ch 6 |
 | Ripjaws | Bite, tail whip | Fast underwater swimming (timer drains faster on land) | Ch 7 |
 | Ricochet | Shell bash, rolling charge | Roll with momentum, bounce, ricochet off walls and mirrors, smash barriers | Ch 8 |
-| Wildvine | Seed bombs | Vine grapple | Ch 10 |
+| Bramble (an original alien, Chapter 10) | Thorn lash, seed bombs | Vine swing on grapple rings, root into a shrub to hide | Ch 10 |
 | Way Big | Cosmic ray | Finale only | Ch 12 |
 
 ## Characters
@@ -83,7 +83,7 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 - **Ch 9, Umbra:** something that rode inside the ghost DNA escapes the Omnitrix in a thunderstorm, and the ghost alien's DNA goes with it: his slot is dark for good. *Boss: UMBRA, fighting with the moves you used to have.* (An original villain: see the Chapter 9 plan.)
 
 ### Act 4: The Omnitrix
-- **Ch 10, Forever Knights:** castle infiltration, stealth sections. Unlock Wildvine.
+- **Ch 10, The Iron Vigil:** castle infiltration, stealth sections. Unlock Bramble. (An original order of knights and an original alien: see the Chapter 10 plan.)
 - **Ch 11, Self-Destruct:** the Omnitrix starts a countdown that could destroy the universe. Race to find its creator, Azmuth. *Set piece: every transformation is random.*
 - **Ch 12, Vilgax:** multi-phase final boss. Kevin forced into an uneasy team-up. Way Big unlocks for the last phase. *Set piece: kaiju-scale fight.*
 
@@ -490,6 +490,84 @@ New for Act 3:
 
 **Achievements:** LIGHTS ON (light every lamp in the chapter), GRANDPA'S BACK (free Max without taking a hit), FIRST LIGHT (burn UMBRA with sunlight reflected off Diamondhead's shield), ACT 3 (finish Act 3, secret).
 
+## Act 4 plan: The Omnitrix
+
+Act 4 is about the watch itself. Act 3 ended with it counting down (SELF-DESTRUCT SEQUENCE: ARMED, 72 hours). Its maker is somewhere out in the stars, and the family needs a way to find him before the clock runs out. Act 1 taught the dial, Act 2 attacked habits, Act 3 changed the ground; Act 4 makes the watch the problem: what it is, who made it, who wants it.
+
+### Rules for all of Act 4
+
+- Act 3's rules hold (HD look, original new characters painted in code, the family and the older aliens playing the drawings the game already has, every new alien with its discovery, sounds, music layer and title slam, secrets for older aliens, checkpoints per set piece, the performance budget).
+- The countdown is on the watch's HUD from Chapter 10 on (story time, not a fail timer): each chapter's cold open says how long is left.
+
+### Chapter 10: The Iron Vigil
+
+**Original characters.** Chapter 10's order of knights, its villain, its enemies and its new alien are this game's own (as Chapters 7 to 9's were): **THE IRON VIGIL** (an order of knights who followed a falling star across the ocean four hundred years ago, found a crashed starship on a tidal island and built their keep over it; their armour and blades are forged from its hull), their Grand Marshal **IRONCROWN**, the squires, shieldbearers, arbalists and sentinels, and **BRAMBLE**, a plant creature whose seed the Vigil kept in a reliquary. The plan's beats (castle infiltration, stealth, the vine alien) stay; DECISIONS.md has the reasons. Chapter Select's title for Chapter 10 is THE IRON VIGIL.
+
+**Setting.** One night at low tide on the north coast: **Ravenspire Keep**, a castle on a sea stack reached by a causeway the sea covers twice a day. The cliff road (the Rustbucket), the causeway, the outer bailey and its sea wall, the cloister garden (overgrown by the reliquary's seed), the great hall, the vault in the wreck under the keep (the stone gives way to the starship's teal-lit hull), the escape through the wreck's spine, and **THE STARFORGE** at the ship's heart. Moonlight, torches and lanterns, the sea on the rocks. Music: existing tracks until the owner's recordings arrive (the manor's harpsichord outside and in the halls, the mine's echo in the wreck, the shared boss theme).
+
+**Why there.** The watch is counting down and its maker is not on Earth. Max knows one thing that can point the way home of anything built out there: **the Starglass**, a lens cut from the crashed ship's navigation crystal, kept in the Vigil's vault. The Plumbers tried for forty years to get into Ravenspire. The Vigil has heard the watch's countdown too (the watch broadcasts it) and wants the "weapon that can unmake a world" for itself.
+
+**The new movement: stealth.** The keep is guarded, and being seen costs.
+- **Sight.** Guards carry lanterns: each sees along a cone of warm light drawn on the world. Inside a cone and not hidden, a **suspicion meter** over the guard fills (a "?" that fills; faster up close and in torchlight, slower in shadow). Half full, he stops and turns to look (HUH?). Full: **"!"**, and he raises the **ALARM**.
+- **How loud each form is.** Heatblast glows (seen twice as fast), Four Arms is huge (half again as fast), Grey Matter is tiny (barely), XLR8 at full speed is a blur (half), Ricochet rolling is loud; human Ben is the baseline. Bramble rooted into a shrub isn't seen at all.
+- **ALARM.** The bell tolls, the ward's portcullises slam shut, its sentinels wake and reinforcements march in. The doors open again once every alerted foe in the ward is down (ALL CLEAR). Being seen is never a fail: it's a harder fight.
+- **TAKEDOWN.** Any attack on a guard who hasn't seen Ben, from behind (or out of a shrub), is a silent takedown: he drops (ZZZ) in one hit, with a short freeze and a camera punch.
+- **Hiding.** Hay carts, tapestries and barrels: stand in one and keep still and you're hidden. Shadows halve how fast a guard sees you. Torches go out when hit (the spot goes dark); a guard who notices walks over and relights it (WHO PUT THAT OUT?).
+- **UNSEEN.** Each ward crossed without an alarm pays a bonus; the results show ALARMS and TAKEDOWNS.
+
+**Story beats** (dialogue is the game's own).
+1. **Cold open: THE JOB.** The Rustbucket on the cliff road at night, the watch counting (61 hours left). Max lays the plan out on the table like a heist board: the causeway before the tide, over the sea wall, the vault, the Starglass, out by the sea gate. Gwen: "WE'RE ROBBING A CASTLE." Max: "WE'RE BORROWING A LENS." The split: Max and Gwen take the boat round to the sea gate to open it for the escape; Ben goes over the wall alone ("YOU'RE THE SMALLEST. AND THE WATCH IS WHAT THEY WANT, SO DON'T LET THEM SEE IT."). Max and Gwen talk to him on the radio from here.
+2. **The causeway.** Wet stones at low tide, rock pools, the first squires with lanterns. The stealth lessons: stay out of the light, hit from behind.
+3. **The bailey.** Over the sea wall into the outer bailey: hay carts, torches on posts, patrols, an arbalist on the wall walk, a shieldbearer at the inner gate, the watchtower.
+4. **Set piece: the reliquary (Bramble).** In the cloister garden, a stone reliquary holds a glass seed that has grown over the whole cloister. Ben is caught there, and the portcullises slam: three knights close in. The watch scans the seed (NEW DNA DETECTED): **Bramble** bursts out of the flagstones in a storm of thorns. Then his showcase: grapple rings on the cloister's arches, and a patrol that searches the garden while Ben stands rooted as a shrub among the real ones ("WAS THAT BUSH ALWAYS THERE?"). Checkpoint on every difficulty.
+5. **The great hall.** A feast hall: banners to hide behind, chandeliers to swing from, arbalists in the minstrels' gallery, empty suits of armour along the walls (sentinels: they wake on an alarm).
+6. **Set piece: the vault.** Down into the wreck: the stone becomes a starship's ribbed hull lit teal. The Starglass on its pedestal under the vault's **seeker lights** (alien beams that sweep on their own and see through hiding spots: only timing gets past them). Ben lifts the Starglass and the vault seals; every bell in the keep rings: **THE WHOLE CASTLE IS AWAKE.** Stealth in, loud out. Checkpoint on every difficulty.
+7. **The escape.** Up the wreck's spine with the castle after him: knights pour in, sentinels everywhere. Gwen on the radio: the sea gate is open.
+8. **Boss: IRONCROWN** in the Starforge.
+9. **Ending.** Dawn at the sea gate. IRONCROWN kneels; Ben holds the Starglass to the watch and it throws a line of light up into the sky, to one star. Max: "THAT'S WHERE THE WATCH WAS MADE." Gwen: "THAT'S... REALLY FAR." Max: "THEN WE'LL NEED A RIDE." IRONCROWN, from the battlements: "THE VIGIL WILL WAIT, BOY. WE ARE VERY GOOD AT WAITING." The watch: 48 hours left. (Act 4 continues: no act ending here.)
+
+**Level sections** (about 420 x 46 tiles, HD):
+
+| Section | What happens | Checkpoint (densities) |
+|---|---|---|
+| The cliff road (0-24) | The cold open: THE JOB | none |
+| The causeway (24-82) | Squires with lanterns, rocks to hide behind, the first takedowns, a rock pool (card) | THE CAUSEWAY (all) |
+| The bailey (82-150) | The sea wall, hay carts, torches, patrols, an arbalist on the wall walk, the watchtower (card) | THE BAILEY (Easy, Normal) |
+| The cloister (150-208) | The reliquary: Bramble. Grapple rings on the arches (card), the search | THE CLOISTER (all) |
+| The great hall (208-282) | Banners, chandeliers (card), the minstrels' gallery, sentinels, a hidden door behind a banner (card), the kitchen's mouse hole (card) | THE GREAT HALL (Easy, Normal) |
+| The vault (282-330) | The wreck's hull, seeker lights, the relic case (Upgrade, card), the Starglass: the alarm | THE VAULT (all) |
+| The escape (330-372) | The wreck's spine, everything awake | THE ESCAPE (Easy, Normal) |
+| The Starforge (372-416) | IRONCROWN in three stages in a 40-tile arena (each a hidden checkpoint) | THE STARFORGE (all), THE FORGE, STARFALL (hidden) |
+
+**Enemies** (all original).
+
+| Enemy | Behaviour | Best answer |
+|---|---|---|
+| Squire | The guard: patrols with a lantern (its cone is what sees), a short sword and a buckler. Blocks light hits from the front (CLANK!); the tell is a raised blade with a glint, then a lunge | From behind (a takedown if he hasn't seen you); heavies break his guard |
+| Shieldbearer | A tower shield that stops everything from the front, shots included (and turns fireballs aside). Plants the shield, then charges along a red lane | Jump him and hit his back; Four Arms or a rolling Ricochet breaks the shield; Bramble snatches it |
+| Arbalist | On the walls and galleries: a red line where his bolt will fly, then the bolt. His lantern sees along the line too | Shots from range; Diamondhead reflects; reach him and he's soft |
+| Sentinel | An empty suit of star-metal armour standing in an alcove. Dormant until an alarm (or until hit): then it marches, slow and heavy, with a long halberd sweep along a red zone | A smash; Upgrade takes it over (it's a machine) |
+
+**Alien unlock: Bramble** ("ROOTS IN. THORNS OUT."). An original plant creature: a stocky body of braided bark and moss, a head plated like a pinecone with two amber eyes, long thorny vine arms, root-toed feet, and clusters of violet berries on his back (the seed bombs).
+- **J: THORN LASH.** A long-reach whip (hold to chain); every third is a **SNAG** that yanks light foes to him and tears a knight's shield away (DISARMED!).
+- **K: SEED BOMB.** A berry lobbed in an arc: it sticks where it lands and bursts into thorns a beat later (damage, and foes are ROOTED for a moment). Up+K lobs higher.
+- **Jump in mid-air: VINE SWING.** The vine catches the nearest grapple ring in reach (iron rings, chandeliers, banners' poles, branches) and he swings; Jump again lets go with a fling. No ring in reach: nothing to grab.
+- **Down, standing still: ROOT.** He sinks his roots and becomes a shrub: no guard sees him, enemies lose track. Attacking out of a shrub is an AMBUSH (a takedown on any guard who hasn't seen him).
+- **Swap-in:** brambles burst out of the floor round him (everything near is rooted).
+- Discovery: the reliquary, forced (never a misfire), NEW DNA DETECTED card, a sprouting title slam, a woody sound set and a plucked-string music layer.
+- **Grapple rings** appear in older chapters once Bramble is on the dial (Chapter 7's pump hall shaft, Chapter 8's big top pole, Chapter 9's high gallery): their waiting cards open.
+
+**Boss: IRONCROWN** (an original villain): the Grand Marshal of the Iron Vigil, a towering knight in blackened plate with a jagged crown forged into his helm, a cape of chain, a kite shield with the Vigil's raven-and-star, and the **Starcleaver**, a greatsword whose edge glows teal with the wreck's core. He wants the watch ("A STAR THAT CAN UNMAKE A WORLD, IN THE HANDS OF A CHILD.").
+- **Stage 1: THE CHALLENGE** (a duel). His shield blocks every hit from the front (CLANG!) except heavy ones (Four Arms, a rolling Ricochet, a thrown thing: GUARD BREAK, he staggers). Hits from behind always land. Bramble's snag tears the shield away (DISARMED!: it lands across the arena and he walks to fetch it). Moves: STARCLEAVER THRUST (a lunge along a red lane), OVERHEAD (a leap; a red zone where he'll land, a shockwave each way), SHIELD CHARGE (across the arena along a red lane: jump him and hit his back).
+- **Stage 2: THE FORGE** (at 60%). He drives the Starcleaver into the forge and the Starforge wakes: the floor's molten channels flare one after another (a red glow, then fire), sentinels march in from the sides, and his blade throws **star arcs** (a teal wave along the floor; Diamondhead reflects it). Chains over the arena are grapple points.
+- **Stage 3: STARFALL** (at 25%). He tears the core out of the forge and into his breastplate: the shield is gone, he's bigger and faster. STARFALL (a huge leap; a red reticle where he'll land), the Starcleaver thrown like a boomerang along a drawn arc, and after every STARFALL the core in his chest is open (double damage).
+- Retrying starts at the stage you died in. Tells are the same length on every difficulty; rests and punish windows follow the difficulty. Any alien can win.
+- Defeat: THE VIGIL KNEELS!, then the ending.
+
+**Secrets** (7 cards, all reachable in Chapter 10 with the right alien): the rock pool under the causeway (swim; Ripjaws is quickest), the watchtower's top (flight, a rocket jump, a climb or a swing), the cloister's high arch (Bramble's swing), the chandelier over the great hall (Bramble), behind the great hall's banner (Wildmutt's senses), the kitchen's mouse hole (Grey Matter), the vault's relic case (Upgrade's shutter). **Bramble opens older secrets:** Chapter 7's pump hall shaft, Chapter 8's big top pole and Chapter 9's high gallery (each card already waiting there).
+
+**Achievements:** NOT EVEN A WHISPER (from the causeway to the vault without an alarm), NIGHTY NIGHT (10 takedowns in one run), WAS THAT BUSH ALWAYS THERE? (a guard walks right past Bramble rooted as a shrub), DISARMED (tear IRONCROWN's shield away).
+
 ## Difficulty
 
 | Setting | Easy | Normal | Hard |
@@ -506,7 +584,7 @@ All values live in one config file so they can be tuned without touching logic. 
 
 - Vilgax drones: flying, shoot lasers
 - Mutant animals (Dr. Animo): melee rushers
-- Forever Knights: shielded melee, need heavy or piercing attacks
+- The Iron Vigil's knights (Chapter 10): shielded melee, need heavy or piercing attacks, a hit from behind, or the shield snatched away
 - Bounty hunters: mini-bosses with unique patterns
 
 ## Viral Layer (later milestones)

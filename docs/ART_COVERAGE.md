@@ -26,6 +26,7 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | GREY MATTER | 19 | 19 | 0 | 0 | 0 |
 | RIPJAWS | 21 | 18 | 0 | 3 | 0 |
 | RICOCHET | 14 | 0 | 0 | 0 | 14 |
+| BRAMBLE | 16 | 0 | 0 | 0 | 16 |
 | PLUMBER SENTRY | 3 | 2 | 1 | 0 | 0 |
 | FISHBOWL GRUNT | 9 | 9 | 0 | 0 | 0 |
 | ZAPPER EEL | 4 | 4 | 0 | 0 | 0 |
@@ -425,6 +426,27 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | defeat | flat on his back, legs in the air | painted |  |
 | swim | rolling along the bottom (he sinks) | painted |  |
 | tread | standing on the bottom | painted |  |
+| drown | out of air | painted |  |
+
+## BRAMBLE (`bramble`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | planted on his root toes, swaying like a sapling in a breeze, the berries bobbing | painted |  |
+| run | a springy, loping run, the vine arms trailing | painted |  |
+| jump | a coiled spring up, arms thrown high | painted |  |
+| fall | arms out like branches, leaves fluttering | painted |  |
+| land | roots splay on the landing | painted |  |
+| lashA | the near vine arm cracks forward like a whip | painted |  |
+| lashB | the far vine arm cracks forward | painted |  |
+| snag | a wind-up overhead, then the whip hooks and yanks back | painted |  |
+| throw | plucks a berry off his back and lobs it | painted |  |
+| swing | hanging by one vine arm, legs swinging | painted |  |
+| root | sunk into a round shrub, eyes peeking out between the leaves | painted |  |
+| hurt | knocked back, leaves shaking loose | painted |  |
+| defeat | wilted flat | painted |  |
+| swim | floating like a log, paddling | painted |  |
+| tread | bobbing upright | painted |  |
 | drown | out of air | painted |  |
 
 ## PLUMBER SENTRY (`warden`)

@@ -15,7 +15,7 @@ export const ROSTER: Readonly<Record<string, { name: string; chapter: number }>>
   greymatter: { name: 'GREY MATTER', chapter: 6 },
   ripjaws: { name: 'RIPJAWS', chapter: 7 },
   ricochet: { name: 'RICOCHET', chapter: 8 },
-  wildvine: { name: 'WILDVINE', chapter: 10 },
+  bramble: { name: 'BRAMBLE', chapter: 10 },
   waybig: { name: 'WAY BIG', chapter: 12 },
 };
 

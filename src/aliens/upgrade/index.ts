@@ -49,6 +49,7 @@ export const UPGRADE_FORM: FormDefinition = {
         greymatter: ['SMART MACHINE, WRONG KIND OF SMART.', 'I WANTED A BRAIN. GOT A HARD DRIVE.'],
         ripjaws: ['WANTED GILLS. GOT A SHORT CIRCUIT.', 'IS LIQUID METAL WATERPROOF?'],
         ricochet: ['WANTED A SHELL. GOT A SCREENSAVER.', 'I COULD BE A BALL... IF A BALL WERE GOO.'],
+        bramble: ['WANTED A VINE. GOT A CABLE.', 'I COULD SWING... ON A POWER LINE?'],
       },
       any: ['ERROR 404: RIGHT ALIEN NOT FOUND.'],
     },

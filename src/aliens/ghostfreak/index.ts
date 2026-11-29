@@ -50,6 +50,7 @@ export const GHOSTFREAK_FORM: FormDefinition = {
         greymatter: ['WANTED BRAINS. GOT CREEPY.', 'SMALL? NO. SPOOKY? YES.'],
         ripjaws: ['WANTED A FISH. GOT A GHOST.', 'NO GILLS... NO LUNGS EITHER?'],
         ricochet: ['WANTED A SHELL. GOT A SHEET.', 'I CANNOT ROLL. I CAN FLOAT. CLOSE ENOUGH?'],
+        bramble: ['WANTED A SHRUB. GOT A SPOOK.', 'HIDING? I CAN DO THAT. SORT OF.'],
       },
       any: ['DID THE WATCH... PICK THIS ONE ON PURPOSE?'],
     },

@@ -50,6 +50,7 @@ export const GREYMATTER_FORM: FormDefinition = {
         ghostfreak: ['NOT SPOOKY. JUST SMALL.', 'I CAN EXPLAIN GHOSTS. I CANNOT BE ONE.'],
         ripjaws: ['I WANTED JAWS. I GOT A GOLDFISH.', 'TINY, WET AND VERY SMART.'],
         ricochet: ['I WANTED TO ROLL. I AM A MARBLE.', 'ROUND, YES. ARMORED, NO.'],
+        bramble: ['WANTED A VINE. I AM SMALLER THAN A LEAF.', 'I CAN HIDE IN A FLOWERPOT. TECHNICALLY.'],
       },
       any: ['WELL, AT LEAST I KNOW WHY THIS HAPPENED.'],
     },

@@ -34,6 +34,10 @@ export interface Hit {
   shot?: string;
   /** A rolling ball landed it (Ricochet curled up): ball gates only open to these. */
   roll?: boolean;
+  /** Out of hiding (Bramble rooted as a shrub): a guard who hasn't seen him goes down in one (a takedown). */
+  ambush?: boolean;
+  /** A snag (Bramble's lash): tears a knight's shield away. */
+  snag?: boolean;
 }
 
 export type HitResult = 'none' | 'hit' | 'killed' | 'blocked';

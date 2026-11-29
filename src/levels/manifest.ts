@@ -198,7 +198,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch7-card-pipe' },
       { id: 'ch7-card-catwalk' },
       { id: 'ch7-card-cave' },
-      { id: 'ch7-card-vine', requires: 'wildvine' },
+      { id: 'ch7-card-vine', requires: 'bramble' },
       { id: 'ch7-card-tank' },
       { id: 'ch7-card-chute', requires: 'ricochet' },
     ],
@@ -229,7 +229,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch8-card-mirror' },
       { id: 'ch8-card-heart' },
       { id: 'ch8-card-gallery' },
-      { id: 'ch8-card-tent', requires: 'wildvine' },
+      { id: 'ch8-card-tent', requires: 'bramble' },
     ],
     checkpoints: [
       { id: 'cp-midway', label: 'THE MIDWAY' },
@@ -258,7 +258,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch9-card-pool' },
       { id: 'ch9-card-ghost' },
       { id: 'ch9-card-case' },
-      { id: 'ch9-card-gallery', requires: 'wildvine' },
+      { id: 'ch9-card-gallery', requires: 'bramble' },
     ],
     checkpoints: [
       { id: 'cp-hill', label: 'THE HILL PATH' },

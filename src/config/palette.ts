@@ -183,6 +183,10 @@ export const PALETTE = {
   ricochet: 0xe8884a,
   ricochetGlow: 0xffe0c0,
   ricochetDark: 0x6a2e14,
+  // Bramble (Chapter 10): moss green, violet berries.
+  bramble: 0x6ad84a,
+  brambleGlow: 0xd8ffc0,
+  brambleDark: 0x2a5a1e,
   mana: 0xff7ad8,
   manaGlow: 0xffd2f2,
   manaDark: 0x8a2a78,

@@ -751,6 +751,7 @@ export class LevelScene extends Phaser.Scene {
         merge: (area, facing) => this.tech?.merge(area, facing) ?? null,
         growPlatform: (x, topY, width, lifeMs, warnMs) => this.crystals.grow(x, topY, width, lifeMs, warnMs),
         breakPlatform: (id) => this.crystals.shatter(id),
+        grapple: (x, y, reach, facing) => this.terrain?.nearestGrapple(x, y, reach, facing) ?? null,
       },
       notify: (a) => this.onAbility(a),
       // Read live: changing difficulty in Settings applies to the very next hit.

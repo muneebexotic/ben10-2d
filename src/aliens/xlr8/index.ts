@@ -43,6 +43,7 @@ export const XLR8_FORM: FormDefinition = {
         greymatter: ['FAST, BUT NOT SMART FAST.', 'I WANTED TO THINK, NOT RUN.'],
         ripjaws: ['WANTED A FISH. GOT A SPEEDBOAT.', 'NO GILLS, BUT I CAN RUN ON IT.'],
         ricochet: ['WANTED TO ROLL. GOT TO RUN. FINE!', 'NO SHELL. ALL SPEED.'],
+        bramble: ['WANTED TO SWING. GOT TO SPRINT.', 'NO ROOTS. I DO NOT STAY STILL.'],
       },
       any: ['WRONG GUY! ...AT LEAST I GOT HERE FAST.'],
     },

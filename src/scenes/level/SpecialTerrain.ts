@@ -1,5 +1,7 @@
 import type Phaser from 'phaser';
 import { RollGate } from '../../entities/props/RollGate';
+import { GrappleRing } from '../../entities/props/GrappleRing';
+import { BRAMBLE } from '../../config/aliens/bramble';
 import { playSfx } from '../../systems/audio/Sfx';
 import { damp } from '../../systems/Pacing';
 import { TILE } from '../../config/constants';
@@ -66,6 +68,7 @@ export class SpecialTerrain {
   readonly vines: Vines[] = [];
   readonly glass: GlassFloor[] = [];
   readonly gates: RollGate[] = [];
+  readonly rings: GrappleRing[] = [];
   /** The ball's speed a moment ago (a bounce into a ceiling gate stops dead before the gate is checked). */
   private recentSpeed = 0;
   readonly puddles: Puddles;
@@ -91,6 +94,10 @@ export class SpecialTerrain {
         // Until the alien it waits for is on the dial, the rock stays plain rock.
         if (e.requires && !d.aliens.includes(e.requires)) continue;
         this.gates.push(new RollGate(scene, e.id, e.x, e.y, e.w, e.h));
+      } else if (e.type === 'grapple') {
+        // Like a ball gate: a ring waiting for an alien not on the dial yet isn't there.
+        if (e.requires && !d.aliens.includes(e.requires)) continue;
+        this.rings.push(new GrappleRing(scene, e.id, e.x, e.y, e.look));
       } else if (e.type === 'glassFloor') {
         const g = new GlassFloor(scene, e.id, e.x, e.y, e.w, fx);
         world.addSolid(g.rect);
@@ -131,9 +138,34 @@ export class SpecialTerrain {
     }
   }
 
+  /** The ring Bramble's vine would catch from (x, y) (see `WorldApi.grapple`). */
+  nearestGrapple(x: number, y: number, reach: number, facing: 1 | -1): { x: number; y: number } | null {
+    let best: GrappleRing | null = null;
+    let bestScore = Infinity;
+    for (const r of this.rings) {
+      const dx = r.x - x;
+      const dy = r.y - y;
+      const d = Math.hypot(dx, dy);
+      // Above the hand, within reach, and not far behind him.
+      if (d > reach || dy > -BRAMBLE.swing.minAbove || dx * facing < -BRAMBLE.swing.behind) continue;
+      // Prefer rings ahead and close.
+      const score = d - dx * facing * 0.35;
+      if (score < bestScore) {
+        bestScore = score;
+        best = r;
+      }
+    }
+    return best ? { x: best.x, y: best.y } : null;
+  }
+
   update(dtMs: number): void {
     if (this.gates.length > 0) this.updateGates();
     const p = this.d.player;
+    if (this.rings.length > 0) {
+      const vine = p.form.id === 'bramble';
+      const target = vine ? this.nearestGrapple(p.x, p.y - BRAMBLE.swing.handY, BRAMBLE.swing.reach, p.facing) : null;
+      for (const r of this.rings) r.update(dtMs, target !== null && r.x === target.x && r.y === target.y);
+    }
     for (const door of this.doors) door.update(dtMs, p.x, p.centerY, p.senseRadius);
     for (const v of this.vines) v.update(dtMs);
     this.puddles.update(dtMs, this.d.lighting);

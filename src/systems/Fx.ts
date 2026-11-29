@@ -182,12 +182,17 @@ export class Fx {
   private readonly pool: Pooled[] = [];
   private readonly cracks: Pooled[] = [];
   private readonly texts: Phaser.GameObjects.BitmapText[] = [];
+  /** Ropes drawn this frame (Bramble's vine): cleared before every update. */
+  private ropes: Phaser.GameObjects.Graphics | null = null;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly lighting: Lighting,
     private readonly time: TimeController,
   ) {
+    const clearRopes = () => this.ropes?.clear();
+    scene.events.on(Phaser.Scenes.Events.PRE_UPDATE, clearRopes);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.PRE_UPDATE, clearRopes));
     for (const kind of Object.keys(PRESETS) as BurstKind[]) {
       const preset = PRESETS[kind];
       const emitter = scene.add.particles(0, 0, preset.texture, { ...preset.config, emitting: false });
@@ -347,6 +352,27 @@ export class Fx {
           this.release(img);
         },
       });
+    }
+  }
+
+  /**
+   * A rope for this frame only (Bramble's vine): a dark outline, a coloured core and a few leaves along a slight
+   * sag. Call it every frame the rope should show.
+   */
+  rope(x0: number, y0: number, x1: number, y1: number, color: number, width: number): void {
+    if (!this.ropes) this.ropes = this.scene.add.graphics().setDepth(DEPTH.player - 1);
+    const g = this.ropes;
+    const mx = (x0 + x1) / 2;
+    const my = (y0 + y1) / 2 + Math.min(6, Math.hypot(x1 - x0, y1 - y0) * 0.04);
+    for (const [w, c] of [[width + 2, 0x1a1422], [width, color]] as const) {
+      g.lineStyle(w, c, 1).beginPath().moveTo(x0, y0);
+      g.lineTo(mx, my).lineTo(x1, y1).strokePath();
+    }
+    g.fillStyle(0x8ae86a, 1);
+    for (const t of [0.3, 0.55, 0.8]) {
+      const lx = t < 0.5 ? x0 + (mx - x0) * t * 2 : mx + (x1 - mx) * (t - 0.5) * 2;
+      const ly = t < 0.5 ? y0 + (my - y0) * t * 2 : my + (y1 - my) * (t - 0.5) * 2;
+      g.fillEllipse(lx + 1.5, ly, 3, 1.6);
     }
   }
 

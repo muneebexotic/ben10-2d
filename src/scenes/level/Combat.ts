@@ -84,7 +84,9 @@ export class Combat implements CombatApi {
     private readonly projectiles: Projectiles,
     private readonly hooks: CombatHooks,
     private readonly world: CombatWorld,
-  ) {}
+  ) {
+    projectiles.onBurst = (p) => this.seedBurst(p);
+  }
 
   setPlayer(player: Player): void {
     this.player = player;
@@ -180,6 +182,7 @@ export class Combat implements CombatApi {
       knockback: spec.knockback,
       gravity: spec.gravity,
       slowMs: spec.slowMs,
+      fuse: spec.fuse,
     });
   }
 
@@ -498,10 +501,24 @@ export class Combat implements CombatApi {
     return ok;
   }
 
+  /** A seed bomb bursts: thorns hit everything round it. */
+  private seedBurst(p: Projectile): void {
+    const f = p.fuse;
+    if (!f) return;
+    this.blastExcept(p.x, p.y, f.radius, { damage: f.damage, kind: f.kind, x: p.x, y: p.y + 6, knockback: f.knockback, stunMs: f.stunMs || undefined, shot: p.kind }, []);
+  }
+
   private resolvePlayerShot(p: Projectile): void {
+    // A stuck seed bomb waits for its fuse; one still flying bursts on the first thing it touches.
+    if (p.fuseLeft > 0) return;
     for (const t of this.targets) {
       if (!p.active) return;
       if (!t.alive || !t.hurtbox(this.b) || !circleRect(p.x, p.y, p.radius, this.b)) continue;
+      if (p.fuse) {
+        if (!t.countsAsEnemy) continue;
+        this.projectiles.burst(p);
+        return;
+      }
       if (p.pierce && p.hits.includes(t)) continue;
       if (t.accepts && !t.accepts(p.hitKind)) {
         this.projectiles.kill(p, true);

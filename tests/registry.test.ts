@@ -11,8 +11,9 @@ import { formatControls } from '../src/systems/controlLabels';
 const REQUIRED_ANIMS = ['idle', 'run', 'jump', 'fall', 'hurt'];
 
 describe('alien registry', () => {
-  it('has Heatblast for Chapter 1, Four Arms and XLR8 for Chapter 2, Wildmutt and Stinkfly for Chapter 3, Upgrade for Chapter 4, Diamondhead and Ghostfreak for Chapter 5, Grey Matter for Chapter 6, Ripjaws for Chapter 7, Ricochet for Chapter 8, in dial order', () => {
-    expect(allAliens().map((a) => a.id)).toEqual(['heatblast', 'fourarms', 'xlr8', 'wildmutt', 'stinkfly', 'upgrade', 'diamondhead', 'ghostfreak', 'greymatter', 'ripjaws', 'ricochet']);
+  it('has Heatblast for Chapter 1, Four Arms and XLR8 for Chapter 2, Wildmutt and Stinkfly for Chapter 3, Upgrade for Chapter 4, Diamondhead and Ghostfreak for Chapter 5, Grey Matter for Chapter 6, Ripjaws for Chapter 7, Ricochet for Chapter 8, Bramble for Chapter 10, in dial order', () => {
+    expect(allAliens().map((a) => a.id)).toEqual(['heatblast', 'fourarms', 'xlr8', 'wildmutt', 'stinkfly', 'upgrade', 'diamondhead', 'ghostfreak', 'greymatter', 'ripjaws', 'ricochet', 'bramble']);
+    expect(getAlien('bramble').unlockChapter).toBe(10);
     expect(getAlien('ricochet').unlockChapter).toBe(8);
     expect(getAlien('ripjaws').unlockChapter).toBe(7);
     expect(getAlien('diamondhead').unlockChapter).toBe(5);

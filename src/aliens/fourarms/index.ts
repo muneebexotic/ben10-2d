@@ -43,6 +43,7 @@ export const FOURARMS_FORM: FormDefinition = {
         greymatter: ['I WANTED SMART. I GOT FOUR FISTS.', 'BIG MUSCLES, SMALL VENTS. PROBLEM.'],
         ripjaws: ['I WANTED FINS, NOT FOUR FISTS!', 'TOO HEAVY TO SWIM. WAY TOO HEAVY.'],
         ricochet: ['I WANTED TO ROLL, NOT PUNCH!', 'FOUR ARMS. ZERO CURL.'],
+        bramble: ['I WANTED A VINE, NOT FOUR FISTS!', 'NO SWINGING. JUST SMASHING.'],
       },
       any: ['WRONG ALIEN! BIG, BUT WRONG!'],
     },

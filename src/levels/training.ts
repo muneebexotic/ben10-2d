@@ -48,6 +48,9 @@ export const TRAINING_ARENA: LevelData = {
     { type: 'boulder', x: 73, y: 24 },
     { type: 'boulder', x: 87, y: 24 },
     { type: 'boulder', x: 100, y: 20 },
+    // Bramble's rings: one over the trench, one up by the ledge (only there once he's on the dial).
+    { type: 'grapple', id: 'tr-ring-trench', x: 65, y: 19, requires: 'bramble' },
+    { type: 'grapple', id: 'tr-ring-ledge', x: 90, y: 14, requires: 'bramble' },
   ],
 
   prompts: [

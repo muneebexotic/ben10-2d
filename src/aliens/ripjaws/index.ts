@@ -51,6 +51,7 @@ export const RIPJAWS_FORM: FormDefinition = {
         ghostfreak: ['NOT A GHOST. A VERY DRY FISH.', 'SPOOKY? NO. SLIMY? YES.'],
         greymatter: ['BIG BRAIN? BIG MOUTH INSTEAD.', 'I WANTED SMART. I GOT HUNGRY.'],
         ricochet: ['WANTED A SHELL. GOT SCALES.', 'I CAN ROLL... OVER AND FLOP.'],
+        bramble: ['WANTED SEAWEED? NO, I WANTED A VINE!', 'NO ROOTS. JUST FINS. ON LAND. GREAT.'],
       },
       any: ['A FISH?! WHERE IS THE WATER?!'],
     },

@@ -43,6 +43,7 @@ export const STINKFLY_FORM: FormDefinition = {
         greymatter: ['TINY AND SMART? GOT TINY AND SMELLY.', 'WRONG BUG BRAIN!'],
         ripjaws: ['WANTED TO SWIM. GOT SOGGY WINGS.', 'BUGS AND WATER DO NOT MIX!'],
         ricochet: ['I WANTED TO BOUNCE. I BUZZ INSTEAD.', 'NO SHELL. JUST SMELL.'],
+        bramble: ['WANTED A VINE. GOT A FLY. A STINKY ONE.', 'I WANTED TO SMELL LIKE FLOWERS. NOPE.'],
       },
       any: ['A BUG?! I WANTED A HERO, NOT A PEST!'],
     },

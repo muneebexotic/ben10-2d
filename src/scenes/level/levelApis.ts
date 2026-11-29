@@ -29,6 +29,7 @@ export function createFxApi(fx: Fx, lighting: Lighting, hooks?: FxHooks): FxApi 
     popText: (x, y, text, color) => fx.popText(x, y, text, color),
     speedLine: (x, y, dir, color) => fx.speedLine(x, y, dir, color),
     beam: (x0, y0, x1, y1, color, width, ms) => fx.beam(x0, y0, x1, y1, color, width, ms),
+    rope: (x0, y0, x1, y1, color, width) => fx.rope(x0, y0, x1, y1, color, width),
     crack: (x, y, size) => fx.crack(x, y, size),
     spikes: (x, y, r, c) => fx.spikes(x, y, r, c),
     glitch: (ms) => fx.glitch(ms),

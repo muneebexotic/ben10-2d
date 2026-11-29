@@ -11,9 +11,10 @@ import type { Fx, BurstKind } from '../systems/Fx';
 import type { Lighting } from '../systems/Lighting';
 import { playSfx } from '../systems/audio/Sfx';
 import type { Damageable, HitKind } from './types';
+import { BRAMBLE_TEX } from '../aliens/bramble/keys';
 import { chance } from '../systems/Pacing';
 
-export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet';
+export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet' | 'seed';
 export type Team = 'player' | 'enemy';
 
 interface KindStyle {
@@ -50,7 +51,21 @@ const STYLE: Record<ProjectileKind, KindStyle> = {
   kettlebell: { texture: CIRCUS_ART.kettlebell, trail: 'dust', trailChance: 0.3, light: 0, lightColor: 0xffffff, impact: 'debris', rotate: true, additive: false },
   // Chapter 9: the orreries' brass planets (their art comes with the chapter).
   planet: { texture: VESPER_ART.planet, trail: 'spark', trailChance: 0.25, light: 20, lightColor: 0xff8a5a, impact: 'spark', rotate: true, additive: false },
+  // Bramble's seed bombs: a violet berry that sticks where it lands, then bursts into thorns.
+  seed: { texture: BRAMBLE_TEX.seed, trail: 'leaf', trailChance: 0.25, light: 16, lightColor: 0xc88aff, impact: 'leaf', rotate: true, additive: false },
 };
+
+/** A shot that sticks where it lands and bursts a beat later (Bramble's seed bombs), or bursts at once on a target. */
+export interface ShotFuse {
+  ms: number;
+  radius: number;
+  damage: number;
+  knockback: number;
+  stunMs: number;
+  kind: HitKind;
+  /** The thorns' colour (the burst's spikes and ring). */
+  color: number;
+}
 
 /** Extra behaviour for a shot. Defaults match the original fireballs and lasers. */
 export interface ShotOptions {
@@ -67,6 +82,8 @@ export interface ShotOptions {
   /** Gums up whatever it hits for this long (Stinkfly's slime). */
   slowMs?: number;
   tint?: number;
+  /** Sticks and bursts instead of ending on a wall (Bramble's seed bombs). */
+  fuse?: ShotFuse;
 }
 
 export interface Projectile {
@@ -89,6 +106,10 @@ export interface Projectile {
   hugGround: boolean;
   stunMs: number;
   slowMs: number;
+  /** Sticks and bursts (null: an ordinary shot). */
+  fuse: ShotFuse | null;
+  /** Stuck where it landed, counting down to its burst (ms left; 0: flying). */
+  fuseLeft: number;
   /** Targets a piercing shot already hit. */
   readonly hits: Damageable[];
 }
@@ -120,7 +141,7 @@ export class Projectiles {
       const sprite = this.scene.add.sprite(0, 0, STYLE[kind].texture);
       p = {
         sprite, active: false, kind, team, x: 0, y: 0, vx: 0, vy: 0, radius: 0, damage: 0, life: 0, reflected: false,
-        hitKind: 'fire', knockback: 0, gravity: 0, pierce: false, hugGround: false, stunMs: 0, slowMs: 0, hits: [],
+        hitKind: 'fire', knockback: 0, gravity: 0, pierce: false, hugGround: false, stunMs: 0, slowMs: 0, fuse: null, fuseLeft: 0, hits: [],
       };
       this.items.push(p);
     }
@@ -134,6 +155,8 @@ export class Projectiles {
       hugGround: opts.hugGround ?? false,
       stunMs: opts.stunMs ?? 0,
       slowMs: opts.slowMs ?? 0,
+      fuse: opts.fuse ?? null,
+      fuseLeft: 0,
     });
     p.hits.length = 0;
     const s = p.sprite;
@@ -157,6 +180,14 @@ export class Projectiles {
     const dt = dtMs / 1000;
     for (const p of this.items) {
       if (!p.active) continue;
+      if (p.fuseLeft > 0) {
+        // Stuck where it landed: it swells, then bursts.
+        p.fuseLeft -= dtMs;
+        const k = 1 - Math.max(0, p.fuseLeft) / (p.fuse?.ms ?? 1);
+        p.sprite.setScale(1 + k * 0.5 + Math.sin(k * 40) * 0.08);
+        if (p.fuseLeft <= 0) this.burst(p, groundBelow);
+        continue;
+      }
       p.vy += p.gravity * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
@@ -176,7 +207,8 @@ export class Projectiles {
       if (p.life <= 0 || far) {
         this.kill(p, false);
       } else if (!p.hugGround && isSolid(p.x, p.y)) {
-        this.kill(p, true);
+        if (p.fuse) this.stick(p, dt, isSolid);
+        else this.kill(p, true);
       }
     }
   }
@@ -210,6 +242,38 @@ export class Projectiles {
 
   /** Called whenever a shot ends on something (the level makes puddles from mutagen spit). */
   onImpact: ((p: Projectile) => void) | null = null;
+
+  /** A fused shot bursts (Combat deals its blast). */
+  onBurst: ((p: Projectile) => void) | null = null;
+
+  /** A fused shot hit a wall or the floor: it backs out of the surface and sticks there. */
+  private stick(p: Projectile, dt: number, isSolid: (x: number, y: number) => boolean): void {
+    for (let i = 0; i < 6 && isSolid(p.x, p.y); i++) {
+      p.x -= p.vx * dt * 0.25;
+      p.y -= p.vy * dt * 0.25;
+    }
+    p.vx = 0;
+    p.vy = 0;
+    p.gravity = 0;
+    p.fuseLeft = p.fuse?.ms ?? 1;
+    p.life = Math.max(p.life, p.fuseLeft + 100);
+    p.sprite.setPosition(p.x, p.y);
+    this.fx.burst('leaf', p.x, p.y, 3);
+    playSfx('splat', 0.35, 1.5);
+  }
+
+  /** A fused shot goes off now (its fuse ran out, or it landed on a target): thorns burst out round it. */
+  burst(p: Projectile, groundBelow?: (x: number, y: number) => number): void {
+    if (!p.active || !p.fuse) return;
+    const f = p.fuse;
+    this.onBurst?.(p);
+    this.fx.ring(p.x, p.y, f.color, f.radius, 260);
+    this.fx.burst('leaf', p.x, p.y, 10);
+    const ground = groundBelow ? groundBelow(p.x, p.y - 4) : p.y;
+    if (ground - p.y < f.radius) this.fx.spikes(p.x, ground, f.radius * 0.8, f.color);
+    playSfx('rockBreak', 0.45, 1.5);
+    this.kill(p, false);
+  }
 
   /** Punch-parry: an enemy shot turns green and flies back, faster and stronger. */
   reflect(p: Projectile, facing: 1 | -1, speedMultiplier: number, damage: number): void {

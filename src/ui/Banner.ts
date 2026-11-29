@@ -81,6 +81,7 @@ export class Banner {
     else if (opts.style === 'equation') this.equationSlam(text, color, scale, hold, y);
     else if (opts.style === 'splash') this.splashSlam(text, color, scale, hold, y);
     else if (opts.style === 'bounce') this.bounceSlam(text, color, scale, hold, y);
+    else if (opts.style === 'sprout') this.sproutSlam(text, color, scale, hold, y);
     else this.blazeSlam(text, color, scale, hold, y, opts.first);
   }
 
@@ -610,6 +611,48 @@ export class Banner {
       scene.tweens.add({ targets: t, y: -90, alpha: 0, delay: hold + 420 + i * 30, duration: 300, ease: 'Back.easeIn' });
     });
     scene.tweens.add({ targets: floor, scaleX: 0, alpha: 0, delay: hold + 520, duration: 260, onComplete: () => this.finish(c) });
+  }
+
+  /**
+   * The name grows (Bramble): a vine runs out along the floor of the slam,
+   * then each letter sprouts up out of it from the bottom, overshooting and
+   * swaying like a stalk, leaves popping along the vine; at the end the
+   * letters wilt back down into it and the vine pulls away.
+   */
+  private sproutSlam(text: string, color: number, scale: number, hold: number, y: number): void {
+    const scene = this.scene;
+    const measure = pixelText(scene, 0, 0, text, { scale });
+    const total = measure.width;
+    measure.destroy();
+    const letters: Phaser.GameObjects.BitmapText[] = [];
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === ' ') continue;
+      const before = i === 0 ? 0 : pixelText(scene, 0, 0, text.slice(0, i), { scale });
+      const x = (before === 0 ? 0 : before.width) - total / 2;
+      if (before !== 0) before.destroy();
+      const t = pixelText(scene, x, 0, ch, { scale, originX: 0, originY: 1, color: PALETTE.white });
+      t.setTint(PALETTE.white, PALETTE.white, color, color);
+      t.setScale(scale, 0);
+      letters.push(t);
+    }
+    const vine = scene.add.rectangle(-total / 2 - 12, 2, total + 24, 3, 0x3a7a2a, 1).setOrigin(0, 0.5).setScale(0, 1);
+    const leaves: Phaser.GameObjects.Ellipse[] = [];
+    for (let x = -total / 2; x < total / 2 + 8; x += 18) leaves.push(scene.add.ellipse(x, 0, 6, 3, 0x8ae86a, 1).setAngle(-30).setScale(0));
+    const c = scene.add.container(GAME_WIDTH / 2, y, [vine, ...leaves, ...letters]).setDepth(450);
+    this.current = c;
+    scene.tweens.add({ targets: vine, scaleX: 1, duration: 260, ease: 'Quad.easeOut' });
+    leaves.forEach((l, i) => scene.tweens.add({ targets: l, scale: 1, delay: 120 + i * 40, duration: 180, ease: 'Back.easeOut' }));
+    letters.forEach((t, i) => {
+      const delay = 200 + i * 55;
+      scene.tweens.add({ targets: t, scaleY: scale, delay, duration: 420, ease: 'Back.easeOut' });
+      // A stalk's sway after it shoots up.
+      scene.tweens.add({ targets: t, angle: { from: i % 2 ? -7 : 7, to: 0 }, delay: delay + 200, duration: 500, ease: 'Sine.easeOut' });
+    });
+    letters.forEach((t, i) => {
+      scene.tweens.add({ targets: t, scaleY: 0, delay: hold + 420 + i * 25, duration: 240, ease: 'Quad.easeIn' });
+    });
+    scene.tweens.add({ targets: [vine, ...leaves], scaleX: 0, alpha: 0, delay: hold + 560, duration: 260, onComplete: () => this.finish(c) });
   }
 
   /**

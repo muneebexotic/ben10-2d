@@ -67,6 +67,8 @@ export interface ShotSpec {
   gravity?: number;
   /** Gums up whatever it hits for this long. */
   slowMs?: number;
+  /** Sticks where it lands and bursts a beat later; bursts at once on a target (Bramble's seed bombs). */
+  fuse?: { ms: number; radius: number; damage: number; knockback: number; stunMs: number; kind: HitKind; color: number };
 }
 
 /** A shockwave that runs along the ground, hitting each target once. */
@@ -159,6 +161,8 @@ export interface FxApi {
   speedLine(x: number, y: number, dir: 1 | -1, color: number): void;
   /** A straight beam from (x0, y0) to (x1, y1) that flares and fades (lasers). */
   beam(x0: number, y0: number, x1: number, y1: number, color: number, width: number, ms: number): void;
+  /** A rope drawn for this frame only (Bramble's vine): call it every frame it should show. */
+  rope(x0: number, y0: number, x1: number, y1: number, color: number, width: number): void;
   /** A crack decal on the ground that fades out. `size` 0..1. */
   crack(x: number, feetY: number, size: number): void;
   /** Crystal spikes burst out of the ground across `radius` either side of `x`, then crumble. */
@@ -210,6 +214,11 @@ export interface WorldApi {
   growPlatform(x: number, topY: number, width: number, lifeMs: number, warnMs: number): number | null;
   /** Shatters a platform grown earlier (the oldest goes when a third grows). */
   breakPlatform(id: number): void;
+  /**
+   * The grapple point Bramble's vine would catch from (x, y): the nearest within `reach` px, ahead (in `facing`)
+   * or overhead and above the hand, or null when there's none.
+   */
+  grapple(x: number, y: number, reach: number, facing: 1 | -1): { x: number; y: number } | null;
 }
 
 export interface AbilityContext {
@@ -312,7 +321,7 @@ export interface FormFeel {
 }
 
 /** How the alien's name slams onto the screen when it transforms. */
-export type SlamStyle = 'blaze' | 'blur' | 'quake' | 'howl' | 'buzz' | 'glitch' | 'shatter' | 'haunt' | 'equation' | 'splash' | 'bounce' | 'plain';
+export type SlamStyle = 'blaze' | 'blur' | 'quake' | 'howl' | 'buzz' | 'glitch' | 'shatter' | 'haunt' | 'equation' | 'splash' | 'bounce' | 'sprout' | 'plain';
 
 export interface FormTheme {
   /** Main colour: name slam, transform ring, shield bar, dial while active. */

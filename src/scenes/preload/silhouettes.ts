@@ -18,7 +18,7 @@ export const SILHOUETTE_KEYS = {
   greymatter: 'sil-greymatter',
   ripjaws: 'sil-ripjaws',
   ricochet: 'sil-ricochet',
-  wildvine: 'sil-wildvine',
+  bramble: 'sil-bramble',
   waybig: 'sil-waybig',
   kevin: 'sil-kevin',
 } as const;
@@ -107,14 +107,16 @@ function ricochet(pc: PixelCanvas): void {
   pc.rect(9, 29, 4, 3, W).rect(19, 29, 4, 3, W);
 }
 
-/** A walking plant: seed-pod head, one eye, trailing vines. */
-function wildvine(pc: PixelCanvas): void {
-  pc.ellipse(11, 6, 5, 6, W);
-  pc.poly([[11, 0], [16, -1], [13, 3]], W);
-  pc.rect(9, 12, 4, 14, W);
-  pc.line(9, 14, 2, 22, W, 2).line(2, 22, 1, 32, W, 2);
-  pc.line(13, 14, 19, 20, W, 2).line(19, 20, 21, 30, W, 2).line(21, 30, 18, 35, W, 1);
-  pc.rect(8, 26, 2, 12, W).rect(12, 26, 2, 12, W);
+/** A stocky hedge of a creature: a pinecone head, berries on its back, long vine arms trailing. */
+function bramble(pc: PixelCanvas): void {
+  pc.ellipse(16, 6, 5, 6, W);
+  pc.px(16, -1, W).px(15, 0, W);
+  pc.ellipse(14, 20, 8, 9, W);
+  for (const [x, y] of [[5, 15], [4, 20], [6, 24]] as const) pc.circle(x, y, 2, W);
+  pc.line(20, 15, 27, 22, W, 2).line(27, 22, 26, 31, W, 2).line(26, 31, 29, 33, W, 1);
+  pc.line(9, 16, 4, 27, W, 2);
+  pc.rect(9, 28, 3, 7, W).rect(16, 28, 3, 7, W);
+  pc.line(6, 35, 13, 35, W).line(14, 35, 21, 35, W);
 }
 
 /** Head and shoulders of a giant: towering crest, too big for the card. */
@@ -143,7 +145,7 @@ const DRAW: Record<SilhouetteId, { w: number; h: number; draw: (pc: PixelCanvas)
   greymatter: { w: 10, h: 11, draw: greymatter },
   ripjaws: { w: 29, h: 35, draw: ripjaws },
   ricochet: { w: 33, h: 33, draw: ricochet },
-  wildvine: { w: 23, h: 39, draw: wildvine },
+  bramble: { w: 30, h: 36, draw: bramble },
   waybig: { w: 49, h: 64, draw: waybig },
   kevin: { w: 17, h: 30, draw: kevin },
 };

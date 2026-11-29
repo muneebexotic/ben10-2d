@@ -227,7 +227,12 @@ export type EntitySpawn =
   /** A spot the storm keeps hitting (Chapter 9's lone pine): a crackle at `top`, then a bolt down to row `floor` at column `x`. */
   | { type: 'strikeRod'; id: string; x: number; top: number; floor: number }
   /** The observatory's generator under the hill (Chapter 9), standing on row `y`: its starter takes hits until it runs. */
-  | { type: 'generator'; id: string; x: number; y: number };
+  | { type: 'generator'; id: string; x: number; y: number }
+  /**
+   * A grapple point Bramble's vine catches (an iron ring, a chain, a bough), centred on tile (x, y). With
+   * `requires` it's only there once that alien is on the dial (older chapters' waiting secrets).
+   */
+  | { type: 'grapple'; id: string; x: number; y: number; look?: 'ring' | 'chain' | 'branch'; requires?: string };
 
 /** Chapter 9's lamps: a trail lantern on a post, a house lamp, a cave work light, the observatory's brass lamps. */
 export type LampLook = 'trail' | 'house' | 'cave' | 'brass';

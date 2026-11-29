@@ -42,7 +42,7 @@ export const CHAPTERS: readonly ChapterInfo[] = [
   { number: 7, act: 3, title: 'THE PLUMBERS', levelId: 'ch7', tease: 'GRANDPA MAX HAS BEEN KEEPING SECRETS.', cast: ['ripjaws'] },
   { number: 8, act: 3, title: 'CACKLEJACK', levelId: 'ch8', tease: 'NEVER TRUST A CLOWN WHO LAUGHS LAST.', cast: ['ricochet'] },
   { number: 9, act: 3, title: 'UMBRA', levelId: 'ch9', tease: 'SOMETHING IN THE WATCH WANTS OUT.', cast: ['umbra'] },
-  { number: 10, act: 4, title: 'FOREVER KNIGHTS', levelId: null, tease: 'KNIGHTS. CASTLES. VERY SHARP THINGS.', cast: ['wildvine'] },
+  { number: 10, act: 4, title: 'THE IRON VIGIL', levelId: null, tease: 'KNIGHTS. CASTLES. VERY SHARP THINGS.', cast: ['bramble'] },
   { number: 11, act: 4, title: 'SELF-DESTRUCT', levelId: null, tease: 'THE OMNITRIX IS COUNTING DOWN.', cast: ['omnitrix'] },
   { number: 12, act: 4, title: 'VILGAX', levelId: null, tease: "HE'S COMING FOR THE WATCH.", cast: ['vilgax', 'waybig'] },
 ];

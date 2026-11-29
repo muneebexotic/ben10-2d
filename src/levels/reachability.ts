@@ -27,7 +27,14 @@ export interface Capabilities {
   canSwim?: boolean;
   /** Curls into a ball and rolls (Ricochet): ball gates open to him, kickers and loops carry him. */
   canRoll?: boolean;
+  /** Swings from grapple rings (Bramble): a ring in reach above him carries him to a ledge near it, or to the next ring. */
+  canSwing?: boolean;
 }
+
+/** A vine reaches a ring this many tiles away (BRAMBLE.swing.reach in tiles, rounded down). */
+export const SWING_REACH_TILES = 7;
+/** From a ring, a fling lands this far either side, and this high above to this far below the ring's row. */
+const SWING_LAND = { across: 7, above: 3, below: 8 } as const;
 
 /** Each alien declares its own envelope in its definition (`reach`). */
 export const HUMAN_CAPS: Capabilities = { jumpUp: 3, jumpAcross: 4, canBurn: false, canSmash: false, canRunWater: false };
@@ -224,9 +231,27 @@ export function reachableFrom(level: LevelData, baseGrid: TileGrid, start: Pos, 
     queue.push(p);
   };
 
+  // Bramble's vine: every ring that can be reached from a ring reached before (a chain of swings).
+  const rings = caps.canSwing ? level.entities.filter((e): e is Extract<typeof e, { type: 'grapple' }> => e.type === 'grapple') : [];
+  const swung = new Set<number>();
+  const inReach = (ax: number, ay: number, bx: number, by: number) => by < ay && Math.hypot(bx - ax, by - ay) <= SWING_REACH_TILES;
+  const swing = (i: number) => {
+    if (swung.has(i)) return;
+    swung.add(i);
+    const r = rings[i];
+    for (let dy = -SWING_LAND.above; dy <= SWING_LAND.below; dy++) {
+      for (let dx = -SWING_LAND.across; dx <= SWING_LAND.across; dx++) {
+        if (isStandable(level, grid, blocked, r.x + dx, r.y + dy, caps)) visit({ x: r.x + dx, y: r.y + dy });
+      }
+    }
+    for (let j = 0; j < rings.length; j++) if (j !== i && Math.hypot(rings[j].x - r.x, rings[j].y - r.y) <= SWING_REACH_TILES) swing(j);
+  };
+
   while (queue.length > 0) {
     const { x, y } = queue.shift()!;
     for (const r of machineRides) if (r.from({ x, y })) visit(r.to);
+    // A jump's height (the vine leaves from his hand, two rows over his feet) plus the vine's reach.
+    for (let i = 0; i < rings.length; i++) if (!swung.has(i) && inReach(x, y - 2 - Math.min(2, caps.jumpUp), rings[i].x, rings[i].y)) swing(i);
     // Climbers go up any wall beside them, can jump off it at any height, and pull up onto the top.
     if (caps.canClimb) {
       for (const d of [-1, 1]) {

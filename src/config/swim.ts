@@ -53,6 +53,8 @@ export const SWIM = {
   ripjaws: { speed: 260, accel: 900, drag: 360, sink: 0, stroke: 160, strokeMs: 160, jumpOut: 400, breathMs: Infinity, currentScale: 0.35, anyWater: true },
   /** A shell full of alien: sinks, and rolls along the bottom. */
   ricochet: { speed: 0, accel: 0, drag: 0, sink: 0, stroke: 0, strokeMs: 0, jumpOut: 340, breathMs: 13_000, currentScale: 0.3, heavy: { gravityScale: 0.45, runScale: 0.7, maxFall: 140 } },
+  /** Wood floats: a buoyant, steady paddle. */
+  bramble: { speed: 96, accel: 420, drag: 280, sink: -10, stroke: 150, strokeMs: 300, jumpOut: 380, breathMs: 14_000, currentScale: 0.9 },
 } as const satisfies Record<string, SwimStats>;
 
 export const SWIM_FEEL = {
