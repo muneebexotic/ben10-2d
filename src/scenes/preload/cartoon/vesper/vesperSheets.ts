@@ -31,10 +31,13 @@ const Or = VESPER_TEX.orrery;
 
 export const VESPER_ANIMS: readonly AnimDef[] = [
   anim(Sh, 'shade', 'drift', [0, 1, 2, 3], 3),
+  // Every enemy plays its idle as it spawns (a boss's adds too): the rigs alias it to their resting clip.
+  anim(Sh, 'shade', 'idle', [0, 1, 2, 3], 3),
   anim(Sh, 'shade', 'tell', [4, 5], 3, 0),
   anim(Sh, 'shade', 'claw', [6, 7], 6, 0),
   anim(Sh, 'shade', 'burn', [8, 9], 5),
   anim(Cr, 'crow', 'perch', [0, 1, 2], 2),
+  anim(Cr, 'crow', 'idle', [0, 1, 2], 2),
   anim(Cr, 'crow', 'rear', [3, 4], 4, 0),
   anim(Cr, 'crow', 'dive', [5, 6], 6),
   anim(Cr, 'crow', 'fly', [7, 8], 6),
