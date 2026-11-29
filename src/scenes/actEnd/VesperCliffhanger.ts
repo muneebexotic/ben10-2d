@@ -61,9 +61,10 @@ export class VesperCliffhanger implements Cliffhanger {
     const bandH = HORIZON / bands.length;
     bands.forEach((c, i) => g.fillStyle(c, 1).fillRect(COVER_X, i * bandH, COVER_W, bandH + 1));
     items.push(g);
-    const glow = scene.add.image(GAME_WIDTH * 0.62, HORIZON, TEX.light).setScale(4, 2).setTint(0xffd890).setAlpha(0.6).setBlendMode(Phaser.BlendModes.ADD);
+    // The sun comes up over the hill's lower slope, right of the summit, so it's in view as it rises.
+    const glow = scene.add.image(GAME_WIDTH * 0.8, HORIZON - 20, TEX.light).setScale(4, 2).setTint(0xffd890).setAlpha(0.6).setBlendMode(Phaser.BlendModes.ADD);
     items.push(glow);
-    const sun = scene.add.circle(GAME_WIDTH * 0.62, HORIZON + 20 - sunUp, 26, 0xffe8a0, 1);
+    const sun = scene.add.circle(GAME_WIDTH * 0.8, HORIZON - 14 - sunUp, 26, 0xffe8a0, 1);
     items.push(sun);
     // The storm's last clouds, drifting away.
     const clouds = scene.add.graphics();
@@ -142,7 +143,7 @@ export class VesperCliffhanger implements Cliffhanger {
 
   private updateDawn(dtMs: number): void {
     // The sun climbs, the clouds drift off.
-    this.sun.y -= dtMs * 0.004;
+    this.sun.y -= dtMs * 0.0035;
     this.clouds.x += dtMs * 0.01;
     const next = V.lines[this.said + 1];
     if (next && this.t >= next.at) {
@@ -209,7 +210,7 @@ export class VesperCliffhanger implements Cliffhanger {
     const motes = Array.from({ length: 24 }, () => scene.add.image(0, 0, TEX.px).setScale(2).setTint(0xffe8a0).setBlendMode(Phaser.BlendModes.ADD).setVisible(false).setDepth(1));
     let next = 200;
     return (dtMs: number) => {
-      sun.y = Math.max(HORIZON - 70, sun.y - dtMs * 0.003);
+      sun.y = Math.max(HORIZON - 110, sun.y - dtMs * 0.003);
       clouds.x += dtMs * 0.006;
       next -= dtMs;
       if (next <= 0) {
