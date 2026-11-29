@@ -116,6 +116,9 @@ export function openedCells(level: LevelData, caps: Capabilities): Set<string> {
   // Chapter 9: the generator under the hill opens its door into the observatory (anyone can start it).
   const vesper = level.story?.vesper;
   if (vesper) open(vesper.generator.gate);
+  // Chapter 10: taking the Starglass blows the vault's breach open (anyone can take it).
+  const keep = level.story?.keep;
+  if (keep) open(keep.vault.breach);
   return opened;
 }
 

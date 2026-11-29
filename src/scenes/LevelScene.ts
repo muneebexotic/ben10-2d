@@ -182,6 +182,14 @@ const AMBIENT: Record<AmbientKind, number> = {
   cave: LIGHTING.ambientCave,
   observatory: LIGHTING.ambientObservatory,
   dome: LIGHTING.ambientDome,
+  cliff: LIGHTING.ambientCliff,
+  causeway: LIGHTING.ambientCauseway,
+  bailey: LIGHTING.ambientBailey,
+  cloister: LIGHTING.ambientCloister,
+  hall: LIGHTING.ambientHall,
+  vault: LIGHTING.ambientVault,
+  spine: LIGHTING.ambientSpine,
+  forge: LIGHTING.ambientForge,
 };
 
 

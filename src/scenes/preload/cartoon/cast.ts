@@ -23,6 +23,7 @@ import { JELLY_CARTOON } from '../../../config/cartoon/jelly';
 import { GNASHER_CARTOON } from '../../../config/cartoon/gnasher';
 import { DEEPMAW_CARTOON } from '../../../config/cartoon/deepmaw';
 import { CROW_CARTOON, ORRERY_CARTOON, ROCKER_CARTOON, SHADE_CARTOON, UMBRA_CARTOON } from '../../../config/cartoon/vesper';
+import { ARBALIST_CARTOON, IRONCROWN_CARTOON, SENTINEL_CARTOON, SHIELDBEARER_CARTOON, SQUIRE_CARTOON } from '../../../config/cartoon/keep';
 import { BIGHEAD_CARTOON, CACKLEJACK_CARTOON, GRINNER_CARTOON, HOUND_CARTOON, IRONJAW_CARTOON, JACKBOX_CARTOON, STILTS_CARTOON, TANGLE_CARTOON } from '../../../config/cartoon/circus';
 import type { AnimDef } from '../assetTypes';
 import { makeHdTexture } from './hdTexture';
@@ -53,6 +54,8 @@ import { grinnerRig, houndRig, jackboxRig, stiltsRig } from './characters/circus
 import { bigHeadRig, cacklejackRig, ironjawRig, tangleRig } from './characters/circus/stars';
 import { crowRig, orreryRig, rockerRig, shadeRig } from './characters/vesper/cast';
 import { umbraRig } from './characters/vesper/umbra';
+import { arbalistRig, sentinelRig, shieldbearerRig, squireRig } from './characters/keep/cast';
+import { ironcrownRig } from './characters/keep/ironcrown';
 import { mirrorSpec, type MirrorSpec } from '../../../systems/hd/HdMirror';
 
 /** A character the HD chapters can draw: its manifest and its rig. */
@@ -108,6 +111,12 @@ export const CARTOON_CAST: readonly CastRig[] = [
   { manifest: ORRERY_CARTOON, rig: orreryRig, chapter: 9 },
   // Chapter 9's boss (drawn by its own actor).
   { manifest: UMBRA_CARTOON, rig: umbraRig, chapter: 9 },
+  // Chapter 10's knights and their Grand Marshal (original designs, painted in code).
+  { manifest: SQUIRE_CARTOON, rig: squireRig, chapter: 10 },
+  { manifest: SHIELDBEARER_CARTOON, rig: shieldbearerRig, chapter: 10 },
+  { manifest: ARBALIST_CARTOON, rig: arbalistRig, chapter: 10 },
+  { manifest: SENTINEL_CARTOON, rig: sentinelRig, chapter: 10 },
+  { manifest: IRONCROWN_CARTOON, rig: ironcrownRig, chapter: 10 },
 ];
 
 const built = new Map<string, RigDef>();

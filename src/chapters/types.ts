@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import type { BossKindDef } from '../entities/bosses/bossKinds';
 import type { BossKind, EnemyKind, LevelData } from '../levels/types';
 import type { DroneBrain } from '../entities/enemies/Drone';
+import type { BrainOpts } from '../entities/enemies/brains';
 import type { AnimDef, AssetDef } from '../scenes/preload/assetTypes';
 import type { Track } from '../systems/audio/musicKit';
 import type { TrackName } from '../systems/audio/Music';
@@ -77,7 +78,7 @@ export interface ChapterModule {
   story?(kit: StoryKit, resumeX: number, unlockBeats: ReadonlyMap<string, UnlockBeat>): ChapterStory;
   bosses?: Partial<Record<BossKind, BossKindDef>>;
   /** Enemies only this chapter has (their brains join `createBrain` when it loads). */
-  brains?: Partial<Record<EnemyKind, (opts: { ceiling?: boolean }) => DroneBrain>>;
+  brains?: Partial<Record<EnemyKind, (opts: BrainOpts) => DroneBrain>>;
   tracks?: Partial<Record<TrackName, Track>>;
   /** The level's music when play starts at tile `resumeTileX` (null: from the start). */
   track?(resumeTileX: number | null): TrackName;

@@ -145,6 +145,15 @@ export const LIGHTING = {
   ambientCave: 0x56607e,
   ambientObservatory: 0x747aa0,
   ambientDome: 0x6e74a0,
+  // Chapter 10: moonlight over Ravenspire Keep (dark enough that torchlight matters), its halls, the wreck's teal glow, the forge.
+  ambientCliff: 0x7880b0,
+  ambientCauseway: 0x6a78a8,
+  ambientBailey: 0x6c74a2,
+  ambientCloister: 0x6a7ca0,
+  ambientHall: 0x6e6888,
+  ambientVault: 0x4e7488,
+  ambientSpine: 0x56708a,
+  ambientForge: 0x8a6a6a,
   ambientBlendMs: 900,
 } as const;
 

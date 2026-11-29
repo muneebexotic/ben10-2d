@@ -11,7 +11,8 @@ export type CastId =
   | 'hex' | 'charmcaster' | 'rauf' | 'rafiq' | 'zain'
   | 'deepmaw' | 'korr'
   | 'cacklejack' | 'ironjaw' | 'tangle'
-  | 'umbra';
+  | 'umbra'
+  | 'ironcrown' | 'squire';
 
 export interface CastMember {
   name: string;
@@ -55,6 +56,9 @@ export const CAST: Record<CastId, CastMember> = {
   tangle: { name: 'THE TANGLE', color: 0x3ac8c0, portrait: HD_PORTRAITS.tangle, voicePitch: 1.5 },
   // Chapter 9: UMBRA, the thing that rode in the watch (his portrait painted from his rig).
   umbra: { name: 'UMBRA', color: PALETTE.umbra, portrait: HD_PORTRAITS.umbra, voicePitch: 0.4 },
+  // Chapter 10: the Iron Vigil's Grand Marshal and one of his squires (portraits painted from their rigs).
+  ironcrown: { name: 'IRONCROWN', color: PALETTE.vigil, portrait: HD_PORTRAITS.ironcrown, voicePitch: 0.45 },
+  squire: { name: 'SQUIRE', color: 0xd04a58, portrait: HD_PORTRAITS.squire, voicePitch: 1 },
 };
 
 export function isCastId(id: string): id is CastId {

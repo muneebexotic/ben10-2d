@@ -54,7 +54,7 @@ export type GearKind = 'crabbot' | 'sentry';
  * the palace's enchanted armor, Hex's illusions (ground), stone gargoyles and bewitched kites (flying).
  */
 export type MagicKind = 'rockling' | 'golem' | 'armor' | 'illusion' | 'gargoyle' | 'kite';
-export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind;
+export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind | KeepKind;
 export type Density = 'sparse' | 'normal' | 'frequent';
 export type FormFilter = 'any' | 'human' | 'alien';
 
@@ -232,7 +232,26 @@ export type EntitySpawn =
    * A grapple point Bramble's vine catches (an iron ring, a chain, a bough), centred on tile (x, y). With
    * `requires` it's only there once that alien is on the dial (older chapters' waiting secrets).
    */
-  | { type: 'grapple'; id: string; x: number; y: number; look?: 'ring' | 'chain' | 'branch'; requires?: string };
+  | { type: 'grapple'; id: string; x: number; y: number; look?: 'ring' | 'chain' | 'branch'; requires?: string }
+  /**
+   * Chapter 10's knights (the Iron Vigil), standing on row y. `facing`: which way a guard looks at first; `patrol`:
+   * how far (tiles) he walks each way from his post (0: he stands his post).
+   */
+  | { type: 'keep'; kind: KeepKind; x: number; y: number; facing?: 1 | -1; patrol?: number }
+  /** A torch (Chapter 10): on a wall bracket at row y, or on a post standing on row y. Any hit snuffs it; guards relight it. */
+  | { type: 'torch'; id: string; x: number; y: number; look: 'wall' | 'post' }
+  /** Somewhere to hide (Chapter 10): standing still in it, guards can't see Ben. `w` tiles wide from x, its foot on row y. */
+  | { type: 'hideSpot'; id: string; x: number; y: number; w: number; look: 'hay' | 'tapestry' | 'barrels' | 'rocks' | 'shrubs' }
+  /**
+   * A ward of the keep (Chapter 10): the stretch an alarm rings in (tiles `from`-`to`). Its `gates` (portcullises, a column
+   * `h` rows tall from row y) slam while the alarm is on.
+   */
+  | { type: 'ward'; id: string; from: number; to: number; label: string; gates: ReadonlyArray<{ x: number; y: number; h: number }> }
+  /** A seeker light in the vault (Chapter 10): mounted at (x, y), its beam sweeps the floor from tile `from` to `to` and back every `periodMs`. */
+  | { type: 'seeker'; id: string; x: number; y: number; from: number; to: number; periodMs: number };
+
+/** Chapter 10's knights: the guards, the shieldbearers, the arbalists on the walls, the empty armour in the alcoves (all original). */
+export type KeepKind = 'squire' | 'shieldbearer' | 'arbalist' | 'sentinel';
 
 /** Chapter 9's lamps: a trail lantern on a post, a house lamp, a cave work light, the observatory's brass lamps. */
 export type LampLook = 'trail' | 'house' | 'cave' | 'brass';
@@ -424,7 +443,8 @@ export type AmbientKind =
   | 'seafront' | 'palace' | 'library' | 'cellar' | 'oldTunnel' | 'clockwork' | 'towerTop'
   | 'jetty' | 'descent' | 'docking' | 'flooded' | 'reactor' | 'blackout7' | 'opensea' | 'pumphall' | 'containment' | 'moonpool'
   | 'boardwalk' | 'midway' | 'funhouse' | 'mirrors' | 'backstage' | 'bigtop'
-  | 'coastroad' | 'hillpath' | 'house' | 'parlour' | 'rootcellar' | 'cave' | 'observatory' | 'dome';
+  | 'coastroad' | 'hillpath' | 'house' | 'parlour' | 'rootcellar' | 'cave' | 'observatory' | 'dome'
+  | 'cliff' | 'causeway' | 'bailey' | 'cloister' | 'hall' | 'vault' | 'spine' | 'forge';
 
 export interface AmbientZone {
   x: number;
@@ -434,9 +454,9 @@ export interface AmbientZone {
 }
 
 /** Visual set: the night forest, the Omnitrix's training simulation, the desert highway at sundown, the museum at night, downtown and under it, or a ghost town and its mine. */
-export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory';
+export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory' | 'keep';
 
-export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra';
+export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra' | 'ironcrown';
 
 /** Interior back walls (museum halls and lab; the arcade, the laser tag arena, the subway, its tunnels and the substation; Silver Spur's saloon, jail and hotel, the mine, its crystal cavern and shafts). */
 export type InteriorWall =
@@ -534,6 +554,23 @@ export interface StoryPlan {
   circus?: CircusPlan;
   /** Chapter 9: Mount Vesper's set pieces. */
   vesper?: VesperPlan;
+  /** Chapter 10: Ravenspire Keep's set pieces. */
+  keep?: KeepPlan;
+}
+
+/** Chapter 10's set pieces, in the order they play. Positions are tiles. */
+export interface KeepPlan {
+  /** THE JOB: the Rustbucket parked on the cliff road at `rvX` (row `floor`); Ben starts at `benX`; the boat pulls away below. */
+  job: { rvX: number; benX: number; floor: number; boatX: number; seaRow: number };
+  /**
+   * The reliquary: walking past `triggerX` springs the trap. The cloister's `gates` slam, `knights` (tiles) close in, the
+   * watch scans the seed in the reliquary at `x` (row `floor`) and Bramble bursts out. The search walks `searchFrom`-`searchTo`.
+   */
+  reliquary: { triggerX: number; x: number; floor: number; gates: ReadonlyArray<{ x: number; y: number; h: number }>; knights: readonly number[]; searchFrom: number; searchTo: number };
+  /** The vault: the Starglass on its pedestal at `glassX` (row `floor`). Taking it shuts `seal` behind Ben and opens `breach` ahead. */
+  vault: { glassX: number; floor: number; seal: { x: number; y: number; h: number }; breach: { x: number; y: number; w: number; h: number } };
+  /** The Starforge: the arena's floor row, the forge's middle, its molten channels (tile x of each) and the chains (grapple rings). */
+  forge: { floor: number; forgeX: number; channels: readonly number[] };
 }
 
 /** Chapter 9's set pieces, in the order they play. Positions are tiles. */

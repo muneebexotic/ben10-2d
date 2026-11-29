@@ -252,13 +252,20 @@ export class GunnerBrain implements DroneBrain {
 
 /** A fresh brain for any enemy kind (`ceiling`: a roach that starts clinging to the ceiling). */
 /** Brains a chapter's chunk brings for enemies only it has (Chapter 5's hunters' gear): added when it loads. */
-const chapterBrains: Partial<Record<EnemyKind, (opts: { ceiling?: boolean }) => DroneBrain>> = {};
+/** How a spawn wants its enemy set up: a roach on the ceiling, a guard's first facing and how far he patrols (tiles). */
+export interface BrainOpts {
+  ceiling?: boolean;
+  facing?: 1 | -1;
+  patrol?: number;
+}
 
-export function registerBrains(brains: Partial<Record<EnemyKind, (opts: { ceiling?: boolean }) => DroneBrain>>): void {
+const chapterBrains: Partial<Record<EnemyKind, (opts: BrainOpts) => DroneBrain>> = {};
+
+export function registerBrains(brains: Partial<Record<EnemyKind, (opts: BrainOpts) => DroneBrain>>): void {
   Object.assign(chapterBrains, brains);
 }
 
-export function createBrain(kind: EnemyKind, opts: { ceiling?: boolean } = {}): DroneBrain {
+export function createBrain(kind: EnemyKind, opts: BrainOpts = {}): DroneBrain {
   switch (kind) {
     case 'scout':
       return new ScoutBrain();

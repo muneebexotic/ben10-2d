@@ -46,6 +46,11 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | ROCKER | 4 | 0 | 0 | 0 | 4 |
 | ORRERY | 4 | 0 | 0 | 0 | 4 |
 | UMBRA | 10 | 0 | 0 | 0 | 10 |
+| SQUIRE | 10 | 0 | 0 | 0 | 10 |
+| SHIELDBEARER | 10 | 0 | 0 | 0 | 10 |
+| ARBALIST | 5 | 0 | 0 | 0 | 5 |
+| SENTINEL | 6 | 0 | 0 | 0 | 6 |
+| IRONCROWN | 23 | 0 | 0 | 0 | 23 |
 
 ## BEN TENNYSON (`ben`)
 
@@ -650,3 +655,82 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | cover | spread wide over the slit, arms out | painted |  |
 | defeat | burnt down to a wisp | painted |  |
 | talk | leaning in close | painted |  |
+
+## SQUIRE (`squire`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | standing his post, shifting his weight, the lantern swinging | painted |  |
+| walk | a patrol march | painted |  |
+| run | running at the alarm | painted |  |
+| look | stopped, peering ahead, a hand at his brim (HUH?) | painted |  |
+| alert | jolted upright, pointing (!) | painted |  |
+| tell | sword raised high with a glint (the tell) | painted |  |
+| lunge | a thrust forward | painted |  |
+| block | buckler up | painted |  |
+| stagger | guard broken, reeling | painted |  |
+| ko | knocked out, slumped (a takedown) | painted |  |
+
+## SHIELDBEARER (`shieldbearer`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | behind his tower shield | painted |  |
+| walk | a heavy step behind the shield | painted |  |
+| plant | shield planted, braced (the tell) | painted |  |
+| charge | charging behind the shield | painted |  |
+| dazed | reeling from a wall | painted |  |
+| ko | knocked out | painted |  |
+| bareIdle | shield gone, mace up | painted |  |
+| bareWalk | stomping without his shield | painted |  |
+| bareTell | mace raised (the tell) | painted |  |
+| bareSwing | a mace swing | painted |  |
+
+## ARBALIST (`arbalist`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | crossbow at his shoulder, watching | painted |  |
+| aim | sighting down the bolt (the tell) | painted |  |
+| shoot | the kick of the shot | painted |  |
+| reload | cranking the string back | painted |  |
+| ko | knocked out | painted |  |
+
+## SENTINEL (`sentinel`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| dormant | standing in its alcove, visor dark | painted |  |
+| wake | a shudder, the visor lights teal | painted |  |
+| walk | a slow heavy march | painted |  |
+| tell | halberd drawn back (the tell) | painted |  |
+| sweep | a long sweep | painted |  |
+| ko | falls apart into empty plates | painted |  |
+
+## IRONCROWN (`ironcrown`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | the Starcleaver point down, both hands on the hilt | painted |  |
+| walk | a measured, heavy stride | painted |  |
+| talk | a gauntlet raised as he speaks | painted |  |
+| thrustTell | drawn back for a thrust (the tell) | painted |  |
+| thrust | a lunge, the blade straight out | painted |  |
+| leap | up for the overhead | painted |  |
+| slam | the overhead lands | painted |  |
+| chargeTell | shoulder down behind the shield (the tell) | painted |  |
+| charge | charging | painted |  |
+| block | shield raised | painted |  |
+| stagger | guard broken, reeling | painted |  |
+| pickup | stooping for his shield | painted |  |
+| arcTell | blade drawn back glowing (the tell) | painted |  |
+| arc | a sweep throwing a star arc | painted |  |
+| plant | driving the blade into the forge | painted |  |
+| fuse | the core flooding into his armour | painted |  |
+| starfallTell | crouched, glowing (the tell) | painted |  |
+| starfall | up into the air | painted |  |
+| throwTell | the blade wound back to throw | painted |  |
+| throw | the throw | painted |  |
+| catch | catching the blade | painted |  |
+| hurt | knocked back | painted |  |
+| defeat | down on one knee | painted |  |

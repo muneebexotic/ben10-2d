@@ -12,9 +12,10 @@ import type { Lighting } from '../systems/Lighting';
 import { playSfx } from '../systems/audio/Sfx';
 import type { Damageable, HitKind } from './types';
 import { BRAMBLE_TEX } from '../aliens/bramble/keys';
+import { KEEP_ART } from '../scenes/preload/cartoon/keep/keys';
 import { chance } from '../systems/Pacing';
 
-export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet' | 'seed';
+export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet' | 'seed' | 'keepBolt';
 export type Team = 'player' | 'enemy';
 
 interface KindStyle {
@@ -52,6 +53,8 @@ const STYLE: Record<ProjectileKind, KindStyle> = {
   // Chapter 9: the orreries' brass planets (their art comes with the chapter).
   planet: { texture: VESPER_ART.planet, trail: 'spark', trailChance: 0.25, light: 20, lightColor: 0xff8a5a, impact: 'spark', rotate: true, additive: false },
   // Bramble's seed bombs: a violet berry that sticks where it lands, then bursts into thorns.
+  // Chapter 10: the arbalists' bolts (their art comes with the chapter).
+  keepBolt: { texture: KEEP_ART.bolt, trail: undefined, trailChance: 0, light: 18, lightColor: 0x4ae8d8, impact: 'spark', rotate: true, additive: false },
   seed: { texture: BRAMBLE_TEX.seed, trail: 'leaf', trailChance: 0.25, light: 16, lightColor: 0xc88aff, impact: 'leaf', rotate: true, additive: false },
 };
 
