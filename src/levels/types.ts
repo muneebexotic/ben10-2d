@@ -54,7 +54,7 @@ export type GearKind = 'crabbot' | 'sentry';
  * the palace's enchanted armor, Hex's illusions (ground), stone gargoyles and bewitched kites (flying).
  */
 export type MagicKind = 'rockling' | 'golem' | 'armor' | 'illusion' | 'gargoyle' | 'kite';
-export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind;
+export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind;
 export type Density = 'sparse' | 'normal' | 'frequent';
 export type FormFilter = 'any' | 'human' | 'alien';
 
@@ -216,7 +216,24 @@ export type EntitySpawn =
    * A seal only a rolling ball breaks (shell plates over a chute), `w` x `h` tiles from (x, y). `requires`: it is
    * only there (cut into the rock) once that alien is on the dial; until then the rock stays whole.
    */
-  | { type: 'rollGate'; id: string; x: number; y: number; w: number; h: number; requires?: string };
+  | { type: 'rollGate'; id: string; x: number; y: number; w: number; h: number; requires?: string }
+  /** Chapter 9's enemies: UMBRA's shades, the gloom crows, possessed rocking chairs and orreries. Walkers stand on row y; shades and crows hang in it. */
+  | { type: 'vesper'; kind: VesperKind; x: number; y: number }
+  /**
+   * Chapter 9's lamps (light against UMBRA's shades): standing on row `y`, lit by any hit (fire from range).
+   * `powered` lamps come on with the generator instead.
+   */
+  | { type: 'lamp'; id: string; x: number; y: number; look: LampLook; powered?: boolean }
+  /** A spot the storm keeps hitting (Chapter 9's lone pine): a crackle at `top`, then a bolt down to row `floor` at column `x`. */
+  | { type: 'strikeRod'; id: string; x: number; top: number; floor: number }
+  /** The observatory's generator under the hill (Chapter 9), standing on row `y`: its starter takes hits until it runs. */
+  | { type: 'generator'; id: string; x: number; y: number };
+
+/** Chapter 9's lamps: a trail lantern on a post, a house lamp, a cave work light, the observatory's brass lamps. */
+export type LampLook = 'trail' | 'house' | 'cave' | 'brass';
+
+/** Chapter 9's enemies: UMBRA's shades, the gloom crows, possessed rocking chairs and orreries (all original). */
+export type VesperKind = 'shade' | 'crow' | 'rocker' | 'orrery';
 
 /** Chapter 8's enemies: Cacklejack's grinners, jack-in-the-boxes, balloon hounds and stilt walkers, and the maze's reflections. */
 export type CircusKind = 'grinner' | 'jackbox' | 'hound' | 'stilts' | 'reflection';
@@ -401,7 +418,8 @@ export type AmbientKind =
   | 'ghosttown' | 'saloon' | 'jail' | 'hotel' | 'minehead' | 'mine' | 'cavern' | 'shaft'
   | 'seafront' | 'palace' | 'library' | 'cellar' | 'oldTunnel' | 'clockwork' | 'towerTop'
   | 'jetty' | 'descent' | 'docking' | 'flooded' | 'reactor' | 'blackout7' | 'opensea' | 'pumphall' | 'containment' | 'moonpool'
-  | 'boardwalk' | 'midway' | 'funhouse' | 'mirrors' | 'backstage' | 'bigtop';
+  | 'boardwalk' | 'midway' | 'funhouse' | 'mirrors' | 'backstage' | 'bigtop'
+  | 'coastroad' | 'hillpath' | 'house' | 'parlour' | 'rootcellar' | 'cave' | 'observatory' | 'dome';
 
 export interface AmbientZone {
   x: number;
@@ -411,9 +429,9 @@ export interface AmbientZone {
 }
 
 /** Visual set: the night forest, the Omnitrix's training simulation, the desert highway at sundown, the museum at night, downtown and under it, or a ghost town and its mine. */
-export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus';
+export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory';
 
-export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack';
+export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra';
 
 /** Interior back walls (museum halls and lab; the arcade, the laser tag arena, the subway, its tunnels and the substation; Silver Spur's saloon, jail and hotel, the mine, its crystal cavern and shafts). */
 export type InteriorWall =
@@ -509,6 +527,26 @@ export interface StoryPlan {
   plumber?: PlumberPlan;
   /** Chapter 8: the circus's set pieces. */
   circus?: CircusPlan;
+  /** Chapter 9: Mount Vesper's set pieces. */
+  vesper?: VesperPlan;
+}
+
+/** Chapter 9's set pieces, in the order they play. Positions are tiles. */
+export interface VesperPlan {
+  /**
+   * The cold open on the coast road: the Rustbucket broken down at `rvX`, the family walking from `startX` to `stopX`
+   * on row `floor`; the watch tears open there, and UMBRA flies off up the hill toward `exitX`.
+   */
+  road: { rvX: number; startX: number; stopX: number; floor: number; exitX: number };
+  /**
+   * GRANDPA?: the parlour's doors (columns `fromX` and `toX`, rows `top`..`floor`-1) slam as Ben passes `triggerX`;
+   * Max is at `maxX`; lighting every one of `lamps` drives UMBRA out of him.
+   */
+  parlour: { triggerX: number; fromX: number; toX: number; top: number; floor: number; maxX: number; lamps: readonly string[] };
+  /** The generator (`id`): running, it opens `gate` (tiles) and lights its `powered` lamps. */
+  generator: { id: string; gate: { x: number; y: number; w: number; h: number } };
+  /** The dome: its floor, the slit's middle column, the crank, the big mirror and the telescope. */
+  dome: { floor: number; slitX: number; crankX: number; mirrorX: number; telescopeX: number };
 }
 
 /** Chapter 8's set pieces, in the order they play. Positions are tiles. */

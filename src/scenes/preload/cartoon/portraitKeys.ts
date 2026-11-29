@@ -5,4 +5,5 @@ export const HD_PORTRAITS = {
   cacklejack: 'hd-portrait-cacklejack',
   ironjaw: 'hd-portrait-ironjaw',
   tangle: 'hd-portrait-tangle',
+  umbra: 'hd-portrait-umbra',
 } as const;

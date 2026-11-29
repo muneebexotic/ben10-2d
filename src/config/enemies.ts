@@ -1,6 +1,8 @@
 export const DRONE_SHARED = {
   /** Drones sleep until the camera gets this close, and never fire from off-screen. */
   wakeDistance: 420,
+  /** A hit something shrugs off (a shade in the dark) shows its word at most this often. */
+  immunePopMs: 650,
   /** Grace period after a drone notices Ben before it may attack. */
   wakeDelayMs: [1100, 1700] as const,
   /** Drones never chase farther than this from where they spawned. */

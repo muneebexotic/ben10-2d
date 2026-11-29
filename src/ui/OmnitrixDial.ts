@@ -148,8 +148,9 @@ export class OmnitrixDial {
       const img = this.carouselIcons[i];
       const selected = id === selectedId;
       img.setPosition(i * DIAL_UI.carouselSpacing - span / 2, 0);
-      // Stolen DNA: a dark purple ghost of the icon.
-      if (stolen.includes(id)) tintIcon(img.setScale(0.8), PALETTE.kevinDark).setAlpha(0.45);
+      // Lost DNA: a dark grey husk of the icon. Stolen DNA: a dark purple ghost of it.
+      if (this.tick?.lost.includes(id)) tintIcon(img.setScale(0.8), PALETTE.inkSoft).setAlpha(0.35);
+      else if (stolen.includes(id)) tintIcon(img.setScale(0.8), PALETTE.kevinDark).setAlpha(0.45);
       else tintIcon(img.setScale(selected ? 1.25 : 0.8), selected ? colorFor(id) : PALETTE.uiDim).setAlpha(selected ? 1 : 0.55);
     });
     const name = hasAlien(selectedId) ? getAlien(selectedId).name : '';
@@ -282,6 +283,12 @@ export class OmnitrixDial {
     this.pips.draw((g) => {
       for (let i = 0; i < n; i++) {
         const x = (i - (n - 1) / 2) * 5;
+        if (t.lost.includes(t.unlocked[i])) {
+          // A lost alien's pip is a dark crack.
+          g.fillStyle(PALETTE.inkSoft, 1);
+          g.fillRect(x - 1, y, 1, 1).fillRect(x, y + 1, 1, 1).fillRect(x + 1, y + 2, 1, 1);
+          continue;
+        }
         if (t.blocked.includes(t.unlocked[i])) {
           // A stolen alien's pip is a small purple cross.
           g.fillStyle(PALETTE.kevin, 1);

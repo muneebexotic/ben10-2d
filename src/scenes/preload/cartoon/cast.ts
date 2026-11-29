@@ -21,6 +21,7 @@ import { EEL_CARTOON } from '../../../config/cartoon/eel';
 import { JELLY_CARTOON } from '../../../config/cartoon/jelly';
 import { GNASHER_CARTOON } from '../../../config/cartoon/gnasher';
 import { DEEPMAW_CARTOON } from '../../../config/cartoon/deepmaw';
+import { CROW_CARTOON, ORRERY_CARTOON, ROCKER_CARTOON, SHADE_CARTOON, UMBRA_CARTOON } from '../../../config/cartoon/vesper';
 import { BIGHEAD_CARTOON, CACKLEJACK_CARTOON, GRINNER_CARTOON, HOUND_CARTOON, IRONJAW_CARTOON, JACKBOX_CARTOON, STILTS_CARTOON, TANGLE_CARTOON } from '../../../config/cartoon/circus';
 import type { AnimDef } from '../assetTypes';
 import { makeHdTexture } from './hdTexture';
@@ -48,6 +49,8 @@ import { gnasherRig } from './characters/deep/gnasher';
 import { deepmawRig } from './characters/deepmaw';
 import { grinnerRig, houndRig, jackboxRig, stiltsRig } from './characters/circus/goons';
 import { bigHeadRig, cacklejackRig, ironjawRig, tangleRig } from './characters/circus/stars';
+import { crowRig, orreryRig, rockerRig, shadeRig } from './characters/vesper/cast';
+import { umbraRig } from './characters/vesper/umbra';
 import { mirrorSpec, type MirrorSpec } from '../../../systems/hd/HdMirror';
 
 /** A character the HD chapters can draw: its manifest and its rig. */
@@ -92,6 +95,13 @@ export const CARTOON_CAST: readonly CastRig[] = [
   { manifest: IRONJAW_CARTOON, rig: ironjawRig },
   { manifest: TANGLE_CARTOON, rig: tangleRig },
   { manifest: BIGHEAD_CARTOON, rig: bigHeadRig },
+  // Chapter 9's enemies (original designs, painted in code).
+  { manifest: SHADE_CARTOON, rig: shadeRig },
+  { manifest: CROW_CARTOON, rig: crowRig },
+  { manifest: ROCKER_CARTOON, rig: rockerRig },
+  { manifest: ORRERY_CARTOON, rig: orreryRig },
+  // Chapter 9's boss (drawn by its own actor).
+  { manifest: UMBRA_CARTOON, rig: umbraRig },
 ];
 
 const built = new Map<string, RigDef>();

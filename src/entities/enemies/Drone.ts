@@ -78,6 +78,11 @@ export interface DroneBrain {
   readonly hackable?: boolean;
   /** Its own death effect instead of an explosion or a splat. */
   deathFx?(d: Drone, w: DroneWorld): void;
+  /**
+   * Hits pass through it right now (a shade in the dark): the word to pop over it (IN THE DARK!), or null when it
+   * can be hit. A hit it ignores does nothing at all.
+   */
+  immuneTo?(d: Drone, hit: Hit): string | null;
 }
 
 type Carry = 'none' | 'held' | 'thrown';
@@ -203,6 +208,15 @@ export class Drone implements Damageable, Hazard, Liftable {
 
   takeHit(hit: Hit): HitResult {
     if (!this.alive || this.carryState !== 'none') return 'none';
+    const immune = this.brain.immuneTo?.(this, hit) ?? null;
+    if (immune !== null) {
+      // Throttled, so a held attack doesn't stack the word up.
+      if (this.world.now >= (this.memo.immunePopAt ?? 0)) {
+        this.memo.immunePopAt = this.world.now + DRONE_SHARED.immunePopMs;
+        this.world.fx.popText(this.x, this.y - 16, immune, PALETTE.uiDim);
+      }
+      return 'none';
+    }
     this.awake = true;
     const machine = this.machine;
     if (hit.hack && machine) {

@@ -14,7 +14,7 @@ import type { PerfectWindow } from '../../systems/PerfectTransform';
 import { playSfx } from '../../systems/audio/Sfx';
 import type { TransformSequence } from './TransformSequence';
 
-type DenyReason = 'cooldown' | 'jammed' | 'lowTime' | 'stolen' | 'cramped';
+type DenyReason = 'cooldown' | 'jammed' | 'lowTime' | 'stolen' | 'lost' | 'cramped';
 
 /**
  * Glue between the pure Omnitrix and the game: reads dial/transform input,
@@ -99,7 +99,7 @@ export class OmnitrixController {
       // Straight to a slot: number keys or the radial picker.
       const from = this.omnitrix.unlockedAliens.indexOf(this.omnitrix.selectedAlien ?? '');
       const id = this.omnitrix.unlockedAliens[c.dialPick];
-      if (id !== undefined && this.omnitrix.isBlocked(id)) this.deny('stolen', now);
+      if (id !== undefined && this.omnitrix.isBlocked(id)) this.deny(this.lostIds.has(id) ? 'lost' : 'stolen', now);
       else if (id !== undefined && c.dialPick !== from) {
         const dir: 1 | -1 = c.dialPick > from ? 1 : -1;
         for (const e of this.omnitrix.select(id)) {
@@ -126,7 +126,7 @@ export class OmnitrixController {
     const state = this.omnitrix.state;
     const lead = Math.min(c.transformLeadMs, PERFECT_TRANSFORM.touchLeadCapMs);
     if (state === 'cooldown') this.deny('cooldown', now);
-    else if (state === 'ready' && !this.omnitrix.canTransform()) this.deny('stolen', now);
+    else if (state === 'ready' && !this.omnitrix.canTransform()) this.deny(this.lostIds.has(this.omnitrix.selectedAlien ?? '') ? 'lost' : 'stolen', now);
     else if (state === 'ready') {
       // The very first transform is the tutorial moment; perfects start after it.
       this.pendingPerfect = this.transformations > 0 && this.perfect.check(now - lead, this.player.x, this.player.centerY) !== null;
@@ -144,7 +144,7 @@ export class OmnitrixController {
         this.handle(this.omnitrix.swap({ allowMisfire: this.misfireAllowed() }));
         this.pendingPerfect = false;
       } else if (denial === 'lowTime' || denial === 'stolen' || denial === 'cramped') {
-        this.deny(denial, now);
+        this.deny(denial === 'stolen' && this.lostIds.has(this.omnitrix.selectedAlien ?? '') ? 'lost' : denial, now);
       }
     }
   }
@@ -173,6 +173,7 @@ export class OmnitrixController {
       frozen: o.timerFrozen,
       fixOwed: !hide && o.fixSwapOwed,
       blocked: o.blockedAliens,
+      lost: this.lostList,
       drain: o.timerDrainRate,
     });
   }
@@ -217,6 +218,20 @@ export class OmnitrixController {
   /** Time left (ms) before the forced misfire's fix swap comes back, 0 when it's free. */
   fixHeldFor(now: number): number {
     return Math.max(0, this.fixHeldUntil - now);
+  }
+
+  /** Aliens whose DNA is gone for good (Chapter 9 on: the ghost alien's). The dial keeps their slot, dark. */
+  private readonly lostIds = new Set<string>();
+  private lostList: readonly string[] = [];
+
+  /** An alien's DNA is lost for good: its slot goes dark and cracked (DNA LOST!), nothing can pick it. */
+  lose(alienId: string): void {
+    if (this.lostIds.has(alienId)) return;
+    this.lostIds.add(alienId);
+    this.lostList = [...this.lostIds];
+    for (const e of this.omnitrix.setBlocked(alienId, true)) {
+      if (e.type === 'dial') EventBus.emit('omnitrix:dial', { selectedId: e.selectedId, index: e.index, count: e.count, direction: 1 });
+    }
   }
 
   /** Kevin stole an alien's DNA (it can't be used until he gives it back), or gave it back. */

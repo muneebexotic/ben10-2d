@@ -173,6 +173,8 @@ export const PALETTE = {
   plumber: 0x7dffb0,
   /** Cacklejack's acid green (his tells' edge; red stays the danger core). */
   cacklejack: 0x9aff3a,
+  /** UMBRA's corona violet (Chapter 9: his tells' edge; red stays the danger core). */
+  umbra: 0xb8a0ff,
   deepmaw: 0xd8ff4a,
   ripjaws: 0x5ae0d0,
   ripjawsGlow: 0xd8fff8,

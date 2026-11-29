@@ -174,6 +174,14 @@ const AMBIENT: Record<AmbientKind, number> = {
   mirrors: LIGHTING.ambientMirrors,
   backstage: LIGHTING.ambientBackstage,
   bigtop: LIGHTING.ambientBigTop,
+  coastroad: LIGHTING.ambientCoastRoad,
+  hillpath: LIGHTING.ambientHillPath,
+  house: LIGHTING.ambientHouse,
+  parlour: LIGHTING.ambientParlour,
+  rootcellar: LIGHTING.ambientRootCellar,
+  cave: LIGHTING.ambientCave,
+  observatory: LIGHTING.ambientObservatory,
+  dome: LIGHTING.ambientDome,
 };
 
 

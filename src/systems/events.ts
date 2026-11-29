@@ -28,6 +28,8 @@ export interface OmnitrixTick {
   fixOwed: boolean;
   /** Aliens on the dial whose DNA was stolen (unusable for now). */
   blocked: readonly string[];
+  /** Of those, the ones lost for good (Chapter 9 on: the ghost alien's DNA). */
+  lost: readonly string[];
   /** The alien timer runs this many times faster right now (Ripjaws on dry land), 1 normally. */
   drain: number;
 }
@@ -58,7 +60,7 @@ export interface GameEvents {
   'omnitrix:dial': { selectedId: string; index: number; count: number; direction: 1 | -1 };
   'omnitrix:warning': { secondsLeft: number };
   'omnitrix:ready': undefined;
-  'omnitrix:denied': { reason: 'cooldown' | 'jammed' | 'busy' | 'lowTime' | 'stolen' | 'cramped' };
+  'omnitrix:denied': { reason: 'cooldown' | 'jammed' | 'busy' | 'lowTime' | 'stolen' | 'lost' | 'cramped' };
   /** Kevin absorbed an alien's DNA (its dial slot goes dark), or it came back. */
   'omnitrix:stolen': { alienId: string; stolen: boolean };
   /** Kevin's copy meter: every alien he has data on, its copy level (0-3), and the one he's copying now. */

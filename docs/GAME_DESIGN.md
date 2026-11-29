@@ -80,7 +80,7 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 ### Act 3: Secrets
 - **Ch 7, The Plumbers:** Max revealed as a secret alien cop. Unlock Ripjaws. *Set piece: underwater Plumber base.*
 - **Ch 8, Cacklejack:** haunted circus. Unlock Ricochet. *Set piece: funhouse mirror maze.*
-- **Ch 9, Ghostfreak Out:** Ghostfreak escapes the Omnitrix. Ghostfreak is permanently removed from the dial. *Boss: fight the alien you used to be.*
+- **Ch 9, Umbra:** something that rode inside the ghost DNA escapes the Omnitrix in a thunderstorm, and the ghost alien's DNA goes with it: his slot is dark for good. *Boss: UMBRA, fighting with the moves you used to have.* (An original villain: see the Chapter 9 plan.)
 
 ### Act 4: The Omnitrix
 - **Ch 10, Forever Knights:** castle infiltration, stealth sections. Unlock Wildvine.
@@ -437,11 +437,58 @@ New for Act 3:
 
 **Achievements:** PINBALL WIZARD (ring 20 bumpers as Ricochet), PERFECT BOUNCE (three perfect bounces in a row), THROUGH THE LOOKING GLASS (find every lying mirror in the maze), STANDING OVATION (pop the big head from inside).
 
-### Chapter 9: Ghostfreak Out (plan only)
+### Chapter 9: Umbra
 
-**Setting.** The Rustbucket breaks down by an abandoned observatory in the hills during a thunderstorm. The observatory, its dome and telescope, the old caretaker's house, the woods and a cave under the hill. Music: `storm`, `observatory`, `ghostfreak` (boss).
+**Original characters.** Chapter 9's villain and enemies are this game's own (as DEEPMAW and CACKLEJACK were): the thing that breaks out of the watch is **UMBRA**, a living eclipse who rode inside the ghost DNA all summer, and its shades, gloom crows, rockers and orreries are the game's own. The plan's beats (the watch losing an alien for good, the possession, the dome at dawn, "the alien you used to be") stay; DECISIONS.md has the reasons.
 
-**Story beats.** Lightning hits the Omnitrix while Ben is Ghostfreak, and Ghostfreak tears himself free: the dial's Ghostfreak slot goes dark for good (DNA LOST), and the alien who whispered for two acts finally speaks in full ("THANK YOU, BEN. I'LL TAKE IT FROM HERE."). He possesses the observatory, then Max. A chapter of managing without the alien that walked through walls: phase walls become puzzles solved another way, invisible enemies need Wildmutt's senses or Gwen's reveal. The set piece is the telescope: Ghostfreak can't stand sunlight, so the dome has to be cranked open at dawn and the telescope's mirror turned on him (Diamondhead reflects the first light, Upgrade drives the dome's motor). **Boss: GHOSTFREAK**, the alien you used to be: every one of his attacks is a move the player used as him (the tentacle lash, the phase, the scream, invisibility), now aimed at Ben; phase 1 in the observatory, phase 2 possessing objects in the caretaker's house, phase 3 in the dawn light under the dome. He escapes at the end (Act 4 carries the thread), and Ghostfreak's diary gets its last, locked line. **Act 3 ending:** ACT 3 COMPLETE as an event like Act 2's, and the hook into Act 4: the Omnitrix has started counting something down.
+**Setting.** The Plumber transport's coast road, a thunderstorm, an hour before dawn. The Rustbucket breaks down at the foot of a hill under the abandoned **Mount Vesper Observatory**: the coast road, the hill path up through the pines, the old caretaker's house, its cellar and the cave under the hill (the observatory's generator), the observatory's instrument hall, and the dome with its great telescope. Rain, wind, lightning that turns the whole world white for a heartbeat, and, at the end, the first sun of the morning. Music: the existing tracks until the owner's recordings arrive (the manor's harpsichord on the hill and in the house, the mine's echo in the cave, the shared boss theme).
+
+**Why there.** Korr warned of something on the roads; Chapter 8's last laugh woke something in the watch. The watch has been glitching since the circus. The storm finishes the job.
+
+**The new movement: managing without.** Act 3 gave Ben a new way to move per chapter; Chapter 9 takes one away. **The ghost alien's DNA is lost for good** at the start of the chapter: his slot on the dial goes dark (DNA LOST) for every chapter from 9 on. Replays of Chapters 1 to 8 keep him (the summer as it was), so no older secret is ever locked out. What he did, the chapter makes the player do another way: walls he walked through hide crawlspaces, cracks and ball gates; enemies that can't be seen need **light**.
+
+**Light (the chapter's mechanic).** UMBRA's shades are only solid in light. Light comes from lightning (every few seconds a flash lights the whole world for a moment; Reduce Flashing softens it), **lamps** (trail lamps, house lamps: light them with fire, or hit their switch; Upgrade powers a fuse box; a lit lamp stays lit and its circle is safe), Heatblast (he is a walking lamp, and his fireballs light what they pass), Gwen's REVEAL, and at the end the sun. Wildmutt's senses show shades in the dark but can't make them solid. In the dark a hit passes through a shade (IN THE DARK!).
+
+**Story beats** (dialogue is the game's own).
+1. **Cold open (the coast road).** Rain, the Rustbucket steaming with its hood up. Max: the alternator, again. Gwen spots the observatory up the hill (a phone). The watch's dial spins on its own and stops on the ghost alien's slot ("NOW."); lightning hits the watch; something tears out of the watch face and unfolds: UMBRA, a tall shadow with an eclipse for a head and the night sky inside it. Ben is thrown flat; the dial's ghost slot cracks and goes dark: **DNA LOST**. UMBRA: "ALL SUMMER IN THAT WATCH, BEN. LISTENING. THANK YOU FOR THE STORM." / "I'LL TAKE IT FROM HERE." He drifts up the hill and the observatory's windows go dark one by one. Max: "STAY TOGETHER. AND STAY IN THE LIGHT."
+2. **The hill path.** The family climbs through the storm. Shades in the dark, gloom crows in the trees, trail lamps to light, a lone pine the lightning keeps hitting. Gwen walks with Ben (her spells work as in Chapters 6 to 8).
+3. **The caretaker's house.** Dark rooms, rocking chairs that charge, the attic, the parlour.
+4. **Set piece: GRANDPA?** In the parlour UMBRA slips into Max ("THE OLD MAN HAS SUCH A LOUD MIND."). The doors seal; Max's eyes go white-green and shadow smokes off him; he throws the furniture at Ben and lunges. Ben can't hurt him (every hit: NOT GRANDPA!). The parlour's three lamps are the way: each one lit loosens UMBRA's grip (Max staggers); all three lit and UMBRA is burned out of him and flees through the floor. Gwen's REVEAL pins the shadow for a moment. Max comes round ("...WHY IS EVERYBODY STARING AT ME?") and knows what UMBRA wants (the watch, every alien in it) and what it fears: the sun. Dawn is an hour off, and the dome has the biggest mirror in the state; the observatory's power comes from a generator in the old mine under the hill. Checkpoint on every difficulty.
+5. **The cellar and the cave.** Through the cellar into the mine under the hill: glow-worm ceilings, a flooded pool, a wall the ghost alien could have walked through ("A WALL I COULD HAVE WALKED THROUGH. ONCE."). The generator: hit its starter (Upgrade merges in and starts it at once); the lamps come on up the shaft and the observatory's door opens.
+6. **The observatory.** The instrument hall: possessed brass orreries flinging planets, shades between the lamps, the climb to the dome.
+7. **Boss: UMBRA** under the dome.
+8. **Ending.** The sun burns UMBRA down to a wisp that slips into a crack in the floor and is gone (Act 4 carries the thread); the ghost DNA does not come back. Max: "SOME THINGS DON'T COME BACK, BEN." The diary's last page opens ("I AM NOT A PART OF YOU, BEN. I NEVER WAS."). Then the watch turns red and starts counting. **Act 3 ending:** the cliffhanger (the watch face, counting down: SELF-DESTRUCT ARMED) and ACT 3 COMPLETE as an event like Act 2's (every alien so far slams onto the dial, the ghost alien's slot dark; every chapter's best counts up; a share line), then ACT 4: THE OMNITRIX.
+
+**Level sections** (about 400 x 50 tiles, HD):
+
+| Section | What happens | Checkpoint (densities) |
+|---|---|---|
+| The coast road (0-36) | The cold open, the lightning, DNA LOST | none |
+| The hill path (36-112) | Lamps, shades, gloom crows, the lightning pine (card), the weather station ruin | THE HILL PATH (all) |
+| The caretaker's house (112-182) | The hall and its rockers, the attic crawlspace (card), the parlour: GRANDPA? | THE HOUSE (Easy, Normal), THE PARLOUR (all) |
+| The cellar and the cave (182-252) | The hidden door (card), glow-worms, the flooded pool (card), the old ghost wall (card), the generator | THE CAVE (Easy, Normal) |
+| The observatory (252-326) | The instrument hall, orreries, the display case (Upgrade, card), the high gallery (Wildvine, card) | THE OBSERVATORY (all) |
+| The dome (326-400) | UMBRA in three stages (each a hidden checkpoint) | THE DOME (all), POSSESSION, FIRST LIGHT (hidden) |
+
+**Enemies** (all original).
+
+| Enemy | Behaviour | Best answer |
+|---|---|---|
+| Shade | A living shadow with two pale eyes. In the dark it drifts close, untouchable; its eyes flare red (the tell) and it claws. In light it's solid and slow, and a lit lamp's circle burns it | Light: Heatblast, lamps, lightning; Gwen's reveal |
+| Gloom crow | A crow with smoke for wings. Perches, then rears and dives along a red line | Shots from range, Stinkfly |
+| Rocker | A possessed rocking chair: rocks faster and faster (the tell), then charges across the floor and tumbles; stunned against a wall | Jump it, hit it from behind; Four Arms throws it |
+| Orrery | A possessed brass orrery: one planet glows red and spins up (the tell: its throw drawn as a red arc), then it's flung and bounces | A smash; Diamondhead's shield bats the planet back |
+
+**Boss: UMBRA** (an original villain): a tall shadow with no legs, its cloak fraying into smoke, the night sky moving inside it, an eclipse for a head (a black disc in a white-violet corona) with one crescent eye of Omnitrix green, and in its chest a cracked green shard: the ghost DNA it stole. It fights with the moves the player used to have, aimed at Ben. Gwen fights beside Ben; Max calls from the radio.
+- **Stage 1: NIGHTFALL** (the dark dome, lightning through the slit). SHADOW LASH (an arm stretches across the floor along a red line, then snaps), PHASE RUSH (it goes see-through and dashes through Ben along a red line), THE SCREAM (its corona flares red, then a ring of sound; a shield blocks it), VANISH (gone, only the eye glinting now and then; lightning, Wildmutt's senses and Gwen's reveal find it). It's only solid in light: in the dark hits do little (IN THE DARK!); after the scream it's spent and open.
+- **Stage 2: POSSESSION.** It sinks into the dome's furniture: the great telescope swings its tube across the floor (a red sweep first), the orrery flings planets, a bookcase topples (a red zone). Its eye shows which one it's in; hit that one to throw it out (it's dazed: double damage). Shades join.
+- **Stage 3: FIRST LIGHT.** Dawn. Max on the radio: open the dome. Hit the crank (Four Arms turns it fastest; Upgrade merges in and runs the motor) and the slit opens wider and a beam of sun falls into the dome. UMBRA burns in it. The big mirror on its stand throws the beam along the floor when hit (it sweeps the way it was hit); Diamondhead's shield reflects the beam where he faces (FIRST LIGHT achievement). UMBRA tries to cover the slit with its own body (the beam narrows, the dome dims): its shard is open underneath.
+- Retrying starts at the stage you died in. Tells are the same length on every difficulty; rests and punish windows follow the difficulty. Any alien can win; switching is faster.
+- Defeat: SUNRISE!, then the ending.
+
+**Secrets** (7 cards: 6 reachable in Chapter 9, 1 for a later alien). Reachable now: the top of the lightning pine (flight, a rocket jump or a wall climb), the attic crawlspace (Grey Matter), behind the cellar's hidden door (Wildmutt's senses or Gwen's reveal), the bottom of the flooded pool (Ripjaws, or a deep breath), the old ghost wall (a ball through its gate), the observatory's display case (Upgrade's shutter). For a later alien: the high gallery (Wildvine: "WAY UP THERE... I'D NEED A VINE").
+
+**Achievements:** LIGHTS ON (light every lamp in the chapter), GRANDPA'S BACK (free Max without taking a hit), FIRST LIGHT (burn UMBRA with sunlight reflected off Diamondhead's shield), ACT 3 (finish Act 3, secret).
 
 ## Difficulty
 
