@@ -78,6 +78,9 @@ describe('grapple rings', () => {
   const swingCaps = getAlien('bramble').reach;
 
   /** Rings the vine catches in a level from its start with every alien of `chapter` plus Bramble. */
+  /** Where the search starts: the level's start, or a checkpoint past a scripted ride (Chapter 2's chase ends at the truck stop). */
+  const STARTS: Record<string, Pos> = { ch2: { x: 318, y: 23 } };
+
   function swungIn(levelId: string, chapter: number): Set<string> {
     let level = STORY_LEVELS.find((l) => l.id === levelId) ?? TRAINING_ARENA;
     const grid = buildCells(level);
@@ -98,14 +101,14 @@ describe('grapple rings', () => {
       },
       { jumpUp: 3, jumpAcross: 4, canBurn: false, canSmash: false, canRunWater: false, canSwim: levelId === 'ch7' },
     );
-    const start: Pos = { x: level.playerStart.x, y: level.playerStart.y - 1 };
+    const start: Pos = STARTS[levelId] ?? { x: level.playerStart.x, y: level.playerStart.y - 1 };
     const swung = new Set<string>();
     reachableFrom(level, grid, start, caps, swung);
     return swung;
   }
 
   it('Bramble reaches the older chapters\' waiting vine cards (a ring by each)', () => {
-    for (const [levelId, chapter, card] of [['ch7', 7, 'ch7-card-vine'], ['ch8', 8, 'ch8-card-tent'], ['ch9', 9, 'ch9-card-gallery']] as const) {
+    for (const [levelId, chapter, card] of [['ch2', 2, 'ch2-card-vine'], ['ch6', 6, 'ch6-card-clockwork'], ['ch7', 7, 'ch7-card-vine'], ['ch8', 8, 'ch8-card-tent'], ['ch9', 9, 'ch9-card-gallery']] as const) {
       const level = STORY_LEVELS.find((l) => l.id === levelId)!;
       const c = level.entities.find((e) => e.type === 'card' && e.id === card);
       expect(c && c.type === 'card' && c.requires, card).toBe('bramble');

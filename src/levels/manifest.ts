@@ -58,6 +58,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch2-card-river' },
       { id: 'ch2-card-garage', requires: 'upgrade' },
       { id: 'ch2-card-sign', requires: 'stinkfly' },
+      { id: 'ch2-card-vine', requires: 'bramble' },
       { id: 'ch2-card-vault', requires: 'fourarms' },
     ],
     checkpoints: [
@@ -173,6 +174,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch6-card-trapdoor' },
       { id: 'ch6-card-cistern', requires: 'ripjaws' },
       { id: 'ch6-card-vent', requires: 'greymatter' },
+      { id: 'ch6-card-clockwork', requires: 'bramble' },
     ],
     checkpoints: [
       { id: 'cp-fair', label: 'SEA VIEW FAIR' },

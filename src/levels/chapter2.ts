@@ -187,6 +187,9 @@ export const CHAPTER_2: LevelData = {
     { type: 'decor', kind: 'poleSign', x: 336, y: 24 },
     { type: 'card', id: 'ch2-card-sign', x: 336, y: 12, requires: 'stinkfly' },
     { type: 'alienHint', id: 'ch2-sign-hint', alien: 'stinkfly', x: 333, y: 18, w: 7, h: 7, line: "I'D NEED WINGS TO GET UP THERE..." },
+    // Bramble (after Chapter 10): a ring on a chain under the sign's board; a fling off it reaches the card past the sign.
+    { type: 'grapple', id: 'ch2-ring-sign', x: 337, y: 15, look: 'chain', requires: 'bramble' },
+    { type: 'card', id: 'ch2-card-vine', x: 340, y: 17, requires: 'bramble' },
     { type: 'decor', kind: 'garage', x: 346, y: 24 },
     { type: 'decor', kind: 'barrel', x: 340, y: 24 },
     { type: 'decor', kind: 'barrel', x: 359, y: 24 },

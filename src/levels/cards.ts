@@ -87,6 +87,9 @@ export const CARDS: readonly CardInfo[] = [
   { id: 'ch10-card-banner', number: 71, name: 'SIR BANNERMAN', flavour: 'HIDES BEHIND HIS OWN FLAG. SOMEHOW THIS WORKS.', color: 0xd04a58 },
   { id: 'ch10-card-mousehole', number: 72, name: 'SQUEAKY SAOIRSE', flavour: 'GETS IN THROUGH THE KITCHEN. EVERY ARENA HAS A KITCHEN.', color: 0xc8b89a },
   { id: 'ch10-card-relic', number: 73, name: 'STARGLASS SELENE', flavour: 'HER CARD GLOWS IN THE DARK. THE PRINTERS SWEAR THEY DID NOTHING.', color: 0x4ae8d8, holo: true },
+  // Bramble's vine cards in the older chapters (after Chapter 10).
+  { id: 'ch2-card-vine', number: 74, name: 'HIGH WIRE HIDEKI', flavour: 'WARMS UP HANGING FROM NEON SIGNS. THE SIGN COMPANY WOULD LIKE A WORD.', color: 0x5ac84a, holo: true },
+  { id: 'ch6-card-clockwork', number: 75, name: 'CLOCKWORK KHALID', flavour: 'WINDS THE TOWER CLOCK BY HAND EVERY HOUR. NOBODY ASKED HIM TO.', color: 0xc89a3a, holo: true },
 ];
 
 export function cardInfo(id: string): CardInfo | undefined {

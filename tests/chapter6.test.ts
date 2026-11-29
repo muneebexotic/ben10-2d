@@ -78,11 +78,11 @@ describe('chapter 6 layout', () => {
     for (const l of locals) expect(l.x).toBeLessThan(magic.gate.triggerX);
   });
 
-  it('counts seven cards: six this chapter, one waiting for gills (with a hint)', () => {
-    expect(countedCards(level)).toHaveLength(7);
+  it('counts eight cards: six this chapter, one waiting for gills (with a hint), one for Bramble\'s vine', () => {
+    expect(countedCards(level)).toHaveLength(8);
     const now = [...BEFORE_IDS, 'greymatter'];
     expect(availableCards(level, now)).toHaveLength(6);
-    expect(lockedCards(level, now).map((c) => c.id)).toEqual(['ch6-card-cistern']);
+    expect(lockedCards(level, now).map((c) => c.id)).toEqual(['ch6-card-cistern', 'ch6-card-clockwork']);
     expect(entity('alienHint').some((h) => h.alien === card('ch6-card-cistern').requires)).toBe(true);
     // The vent card is one only Grey Matter fits in to.
     expect(card('ch6-card-vent').requires).toBe('greymatter');

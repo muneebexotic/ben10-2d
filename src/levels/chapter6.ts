@@ -290,6 +290,10 @@ export const CHAPTER_6: LevelData = {
     { type: 'decor', kind: 'clockFace', x: 456, y: 26 },
     { type: 'decor', kind: 'pendulum', x: 463, y: 22 },
     { type: 'decor', kind: 'gears', x: 468, y: 18, flip: true },
+    // Bramble (after Chapter 10): chains down from the clockwork; swing up them to the card in the gears by the clock face.
+    { type: 'grapple', id: 'ch6-ring-clock-1', x: 442, y: 22, look: 'chain', requires: 'bramble' },
+    { type: 'grapple', id: 'ch6-ring-clock-2', x: 446, y: 17, look: 'chain', requires: 'bramble' },
+    { type: 'card', id: 'ch6-card-clockwork', x: 449, y: 19, requires: 'bramble' },
     { type: 'checkpoint', id: 'cp-engine', x: 440, y: 30, density: 'sparse', label: 'SPELL ENGINE' },
     // The puzzle's halfway point (Easy only): a restart there goes back in at its last stage.
     { type: 'checkpoint', id: 'cp-engine-2', x: 449, y: 30, density: 'frequent', label: 'ENGINE: PENDULUM', hidden: true },
