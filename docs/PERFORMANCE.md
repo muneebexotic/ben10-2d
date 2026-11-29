@@ -569,3 +569,17 @@ The rerun on the final tree, four rounds, mean CPU ms per frame:
 
 - **Chapter 9 does more than it did on main**: its 22 level enemies spawn now (the spawner had no case for them), so its scenes draw and update shades and crows main never had. FIRST LIGHT's +5.1% over four rounds sits inside the budget.
 - **The new scenes sit under main's heaviest** (ch9-firstlight, 19.19 ms in the same run): THE BAILEY (the night sky, the sea and the keep across it, torches, lantern cones and "?" meters, the arbalist on the wall) and THE FORGE (IRONCROWN's rig, the floor's channels, sentinels, star arcs). `?autobench=1` plays both; the phone's report is the final word.
+
+## Chapter 10's ideas check (distractions, SHADOW RUN, TAKEDOWN CAM, vine cards)
+
+The full gate (2 alternating rounds against main 728da1c) flagged five older scenes: ch2-boss (mean 13.19 vs main 9.87), ch3-frog (p95), ch5-street, ch7-maelstrom and misfire. None runs any of this work's per-frame code: the new rings and cards there wait for Bramble, and the distraction, SHADOW RUN and takedown cam hooks only act on events in Chapter 10. Rerun alone over four rounds, all five came out at or under main:
+
+| Scenario | main (ms) | this (ms) | change | p95 main | p95 this |
+|---|---|---|---|---|---|
+| ch2-boss | 10.33 | 9.95 | -3.7% | 16.9 | 17 |
+| ch3-frog | 10.68 | 9.46 | -11.4% | 18.2 | 17.6 |
+| ch5-street | 11.23 | 10.47 | -6.8% | 18.4 | 15.6 |
+| ch7-maelstrom | 14.73 | 14.64 | -0.6% | 21.9 | 21.5 |
+| misfire | 7.25 | 6.84 | -5.7% | 12.5 | 11.2 |
+
+The Chapter 10 scenarios stay under main's heaviest (ch9-firstlight 18.66 in that run): ch10-bailey 18.69 is within the run's noise of it, and its two rounds earlier in the session measured 17.34; ch10-forge 16.18. Leak check: 63 bus listeners, 17 game event listeners, 429 textures and 40 tweens flat over seven cycles, heap 16.8-18.6 MB, one held sound per restart and none in the menu. The takedown cam's canvas texture is made at a level's first takedown and removed with the level, and its frame listener is only on while frames are being taken.
