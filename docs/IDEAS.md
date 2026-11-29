@@ -177,3 +177,11 @@ Measured against how top games handle the same moments (the comparison is in `hi
 - **THE RING OF FIRE:** a Ricochet score attack in the rolling course (bumpers worth points, the loop a multiplier, a time limit), with a ghost and a share line: the funhouse is already a pinball table.
 - **The owner's drawings for Chapter 8's cast:** CACKLEJACK, IRONJAW, THE TANGLE, RICOCHET and the goons are painted in code; model and animation sheets from the prompt pack would let them play frame by frame like Chapter 7's cast (`docs/ART_COVERAGE.md` lists every clip they need).
 - **Cacklejack's fear meter:** the townsfolk he drained (grey all over) get their colour back one by one as Ben beats his goons near them, and a full set before the big top unlocks an encore (a harder fourth stage).
+
+### From Chapter 9
+
+- **UMBRA's return (Act 4):** he slipped into a crack in the dome's floor with the ghost DNA. A late Act 4 chapter (or the post-game) could bring him back wearing a second stolen alien, the dial's dark slot finally refilled when he's beaten for good. Story change: needs the owner's call.
+- **LIGHTS OUT, a challenge run:** the hill path and the house at night with no lightning: only the lamps you light and the light you carry. A timed run with a ghost and a share line ("LIT 21/21 IN 3:12").
+- **Light in older chapters' replays:** Chapter 3's blackout and Chapter 7's dark reactor could use the same "solid only in light" shades as an optional HARD REMIX, reusing `vesperEnv` and the shade brain.
+- **The owner's recordings for Chapter 9** (`storm`, `observatory`, `umbra`) and drawings for its cast (UMBRA and the shades are painted in code), if wanted.
+- **A photo mode at dawn:** the dome's ending (the sun pouring through the slit) is the chapter's most clippable frame; a pause-menu photo mode (hide the HUD, nudge the camera, a filter or two) would make it shareable.
