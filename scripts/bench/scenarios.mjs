@@ -257,6 +257,26 @@ export const SCENARIOS = [
     play: (page, ms) => brawl(page, ms),
   },
   {
+    id: 'ch10-bailey',
+    title: 'Ch10 THE BAILEY (night: the moon and sea, torches, lantern cones and suspicion meters, the watchtower, hay carts, an arbalist on the wall)',
+    query: 'level=ch10&start=cp-bailey',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 2);
+    },
+    play: (page, ms) => brawl(page, ms),
+  },
+  {
+    id: 'ch10-forge',
+    title: 'Ch10 IRONCROWN, THE FORGE (IRONCROWN\'s rig, the floor\'s channels flaring, sentinels, star arcs, the Starforge\'s hull)',
+    query: 'level=ch10&start=cp-forge',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+    },
+    play: (page, ms) => brawl(page, ms),
+  },
+  {
     id: 'ch6-hex',
     title: 'Ch6 HEX AND CHARMCASTER, phase 3 (illusions, ward threads, cataclysm, Max, rocklings)',
     query: 'level=ch6&start=cp-towertop',

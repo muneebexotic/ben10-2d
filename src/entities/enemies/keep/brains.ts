@@ -13,7 +13,7 @@ import { show } from '../magic/kit';
 import { faceOf, setFace, walkPhysics } from '../mutants/kit';
 import { keepEnv } from './kit';
 import { KEEP_SFX } from './sfx';
-import { fillRate, fromFront, inSight, isTakedown, lightFactor, stepSuspicion, type Eye } from './sight';
+import { fillRate, fromFront, inSight, isTakedown, lightFactor, stepSuspicion, type Eye, type Seen } from './sight';
 
 /** The dead torch each guard is on his way to relight. */
 const torchFor = new WeakMap<Drone, string>();
@@ -26,6 +26,11 @@ export interface GuardView {
 }
 
 const eyeScratch: Eye = { x: 0, y: 0, facing: 1, range: KEEP_SIGHT.range, halfAngle: KEEP_SIGHT.halfAngle };
+/** Reused every frame (no allocations in the guards' update): Ben's point, the cone handed to the drawing. */
+const benScratch: Seen = { x: 0, y: 0 };
+const viewScratch: GuardView = { eye: eyeScratch, mood: 0 };
+/** No line-of-sight test wired (outside the keep's systems): nothing blocks. */
+export const ALWAYS_CLEAR = (): boolean => true;
 
 /**
  * What every Vigil guard shares: his lantern's sight, a suspicion meter that
@@ -55,7 +60,10 @@ abstract class GuardBrain implements DroneBrain {
   /** The cone he sees along this frame (the systems draw it). */
   view(d: Drone): GuardView | null {
     if (!d.alive || d.memo.alert === 1 || d.downed) return null;
-    return { eye: this.eyeAt(d), mood: (d.memo.sus ?? 0) >= KEEP_SIGHT.suspicious ? 1 : 0 };
+    // One shared view (the caller reads it before asking the next guard).
+    viewScratch.eye = this.eyeAt(d);
+    viewScratch.mood = (d.memo.sus ?? 0) >= KEEP_SIGHT.suspicious ? 1 : 0;
+    return viewScratch;
   }
 
   protected alerted(d: Drone): boolean {
@@ -98,7 +106,9 @@ abstract class GuardBrain implements DroneBrain {
       if (keepEnv.awake || (keepEnv.alarmAt?.(d.x) ?? false)) this.alert(d, w, false);
       else if (w.aggressive && !p.dead) {
         const eye = this.eyeAt(d);
-        const seen = inSight(eye, { x: p.x, y: p.centerY }, keepEnv.clear ?? (() => true));
+        benScratch.x = p.x;
+        benScratch.y = p.centerY;
+        const seen = inSight(eye, benScratch, keepEnv.clear ?? ALWAYS_CLEAR);
         const dist = Math.hypot(p.x - eye.x, p.centerY - eye.y);
         const lit = keepEnv.torchlitAt?.(p.x, p.centerY) ?? false;
         const before = d.memo.sus ?? 0;

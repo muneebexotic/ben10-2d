@@ -185,3 +185,12 @@ Measured against how top games handle the same moments (the comparison is in `hi
 - **Light in older chapters' replays:** Chapter 3's blackout and Chapter 7's dark reactor could use the same "solid only in light" shades as an optional HARD REMIX, reusing `vesperEnv` and the shade brain.
 - **The owner's recordings for Chapter 9** (`storm`, `observatory`, `umbra`) and drawings for its cast (UMBRA and the shades are painted in code), if wanted.
 - **A photo mode at dawn:** the dome's ending (the sun pouring through the slit) is the chapter's most clippable frame; a pause-menu photo mode (hide the HUD, nudge the camera, a filter or two) would make it shareable.
+
+### From Chapter 10
+
+- **A GHOST run of the keep:** a timed challenge from the causeway to the vault with no alarm allowed (one alarm ends the run), a leaderboard line ("RAVENSPIRE: GHOST 4:21, 9 TAKEDOWNS"). The stealth rules already count UNSEEN wards and takedowns.
+- **Bramble in older chapters' replays:** more rings in Chapters 2-6 (Chapter 2's canyon, Chapter 6's tower) with their own vine cards, so the new alien pays off in the old maps too.
+- **Thrown distractions:** a pebble or a seed bomb landing near a guard makes noise he walks over to check (`keepEnv.noise` is there, only torches use it now). A classic stealth tool that would deepen every guard post.
+- **IRONCROWN's oath (Act 4 arc):** he kneels at the end of Chapter 10; a later chapter could bring the Vigil back as reluctant allies against whatever comes for the Starglass. Story change: needs the owner's call.
+- **The owner's recordings for Chapter 10** (a sneaking theme, the keep awake, IRONCROWN) and drawings for its cast (the knights and IRONCROWN are painted in code), if wanted.
+- **A takedown cam:** the takedown's zoom and freeze is the chapter's most clippable moment; a short replay of the last takedown in the pause menu (or a share card) would make it a social moment.

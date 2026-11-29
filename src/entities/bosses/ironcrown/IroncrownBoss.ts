@@ -663,11 +663,16 @@ export class IroncrownBoss implements ArenaBoss {
     }
   }
 
+  private allCold(): boolean {
+    for (const c of this.channels) if (c.state !== 'cold') return false;
+    return true;
+  }
+
   private updateForge(dtMs: number): void {
     const F = I.forge;
     const now = this.w.now;
     // The channels flare one after another, nearest Ben first.
-    if (now >= this.channelAt && this.channels.every((c) => c.state === 'cold')) {
+    if (now >= this.channelAt && this.allCold()) {
       const order = channelOrder(this.channels.map((c) => c.x0 / TILE), this.w.player.x / TILE);
       const take = this.stage === 2 ? 2 : 1;
       for (let i = 0; i < take && i < order.length; i++) {

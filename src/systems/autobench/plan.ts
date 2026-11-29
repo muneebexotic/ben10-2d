@@ -41,6 +41,9 @@ export const BENCH_SCENARIOS: readonly BenchScenario[] = [
   { id: 'ch8-bighead', title: 'Ch8 CACKLEJACK: THE BIG HEAD', levelId: 'ch8', checkpoint: 'cp-bighead', driver: 'brawl' },
   { id: 'ch9-hill', title: 'Ch9 THE HILL PATH (THE STORM)', levelId: 'ch9', checkpoint: 'cp-hill', driver: 'brawl' },
   { id: 'ch9-firstlight', title: 'Ch9 UMBRA: FIRST LIGHT', levelId: 'ch9', checkpoint: 'cp-firstlight', driver: 'brawl' },
+  // Chapter 10's heaviest moments: the bailey at night (torches, lantern cones, meters) and IRONCROWN's forge (channels, sentinels).
+  { id: 'ch10-bailey', title: 'Ch10 THE BAILEY (STEALTH)', levelId: 'ch10', checkpoint: 'cp-bailey', driver: 'brawl' },
+  { id: 'ch10-forge', title: 'Ch10 IRONCROWN: THE FORGE', levelId: 'ch10', checkpoint: 'cp-forge', driver: 'brawl' },
 ];
 
 export interface BenchVariant {

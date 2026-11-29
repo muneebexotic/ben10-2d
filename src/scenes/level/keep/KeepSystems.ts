@@ -6,7 +6,7 @@ import { activeDifficultyId } from '../../../systems/Difficulty';
 import { cameraZoom } from '../../../systems/CameraZoom';
 import { keepEnv, resetKeepEnv } from '../../../entities/enemies/keep/kit';
 import { KEEP_SFX } from '../../../entities/enemies/keep/sfx';
-import { fillRate, inSight, visibilityOf } from '../../../entities/enemies/keep/sight';
+import { visibilityOf } from '../../../entities/enemies/keep/sight';
 import type { GuardView } from '../../../entities/enemies/keep/brains';
 import type { Drone } from '../../../entities/enemies/Drone';
 import type { Damageable, Hit, HitResult, Rect } from '../../../entities/types';
@@ -373,7 +373,8 @@ export class KeepSystems implements SetPiece {
     // How Ben looks to a guard: his form, hidden or not.
     keepEnv.visibility = visibilityOf(p.form.id, p.vx, p.rolling);
     this.stillMs = p.grounded && Math.abs(p.vx) < KEEP_HIDE.stillSpeed ? this.stillMs + dtMs : 0;
-    const inSpot = this.spots.some((s) => p.x > s.x0 + 2 && p.x < s.x1 - 2 && Math.abs(p.y - s.floor) < 6);
+    let inSpot = false;
+    for (const s of this.spots) if (p.x > s.x0 + 2 && p.x < s.x1 - 2 && Math.abs(p.y - s.floor) < 6) inSpot = true;
     keepEnv.hidden = p.cloaked || (inSpot && this.stillMs >= KEEP_HIDE.settleMs);
     this.hiddenIcon.setVisible(keepEnv.hidden && !keepEnv.awake).setPosition(p.x, p.y - 34);
     // Torches flicker light round them.
@@ -409,7 +410,11 @@ export class KeepSystems implements SetPiece {
       }
       if (!w.alarm) continue;
       // Gates that waited for Ben to step out of them.
-      if (w.gates.some((g) => !g.shut)) this.shutGates(w, true);
+      for (const g of w.gates) {
+        if (g.shut) continue;
+        this.shutGates(w, true);
+        break;
+      }
       w.bellAt -= dtMs;
       if (w.bellAt <= 0) {
         w.bellAt = KEEP_ALARM.bellEveryMs;
@@ -445,12 +450,12 @@ export class KeepSystems implements SetPiece {
       const angle = Math.atan2(s.aimX - s.x, len);
       s.beam.setRotation(-angle).setScale(1, len / 200).setVisible(!keepEnv.awake);
       if (keepEnv.awake) continue;
-      // In the beam: a narrow cone from the lamp to the floor. It sees through cover (only timing gets past).
-      const eye = { x: s.x, y: s.y, facing: 1 as const, range: KEEP_SIGHT.seeker.range * 1.6, halfAngle: KEEP_SIGHT.seeker.halfAngle, tilt: Math.PI / 2 - angle };
+      // In the beam: a narrow cone from the lamp to the floor (only timing gets past), with nothing solid in the way.
       const pdx = p.x - s.x;
       const pdy = p.centerY - s.y;
       const off = Math.abs(Math.atan2(pdx, pdy) - angle);
-      const seen = !p.dead && pdy > 0 && off < KEEP_SIGHT.seeker.halfAngle && Math.hypot(pdx, pdy) < len + 20 && inSight({ ...eye, tilt: undefined, halfAngle: Math.PI, range: len + 20 }, { x: p.x, y: p.centerY }, keepEnv.clear ?? (() => true), 0);
+      const clear = keepEnv.clear;
+      const seen = !p.dead && pdy > 0 && off < KEEP_SIGHT.seeker.halfAngle && Math.hypot(pdx, pdy) < len + 20 && (clear === null || clear(s.x, s.y, p.x, p.centerY));
       s.meter = seen ? Math.min(1, s.meter + dtMs / KEEP_SIGHT.seeker.fillMs) : Math.max(0, s.meter - dtMs / 1200);
       s.beam.setTint(s.meter > 0 ? 0xff6a5a : 0xffffff).setAlpha(0.55 + s.meter * 0.4);
       if (s.meter >= 1) {
@@ -459,7 +464,6 @@ export class KeepSystems implements SetPiece {
         playSfx(KEEP_SFX.spotted, 0.9);
         this.raise(p.x);
       }
-      void fillRate;
     }
   }
 
