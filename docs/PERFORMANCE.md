@@ -548,3 +548,24 @@ The rest passed the full run, from ch4-arcade -9% to ch6-fair +13.5% (inside the
 
 - **The new scenes sit under main's heaviest** (ch8-maze, ch7-maelstrom, about 17.5-18 ms): THE HILL PATH (rain sheets, lightning that lights the whole lightmap, lamps, shades, gloom crows, the lightning pine) and FIRST LIGHT (UMBRA's rig, the dawn, the sunbeam and the mirror's ray, shades). `?autobench=1` plays both; the phone's report is the final word.
 - **Chapter 9's per-frame code allocates nothing**: the light test runs for every shade every frame, so player fire in flight is gathered once a frame into a reused array, and the outdoors test, the parlour's lamp count and the possessed tint are plain loops and constants.
+
+## Chapter 10 check (Milestone 4 part 9)
+
+**The gate** (`npm run bench`, this build against main 728da1c, 4x on the emulated wide phone; Chapter 10 plays in bench builds only, so its two scenes are held to main's heaviest scenario). The first full run (two rounds) passed every mean but flagged two tails in chapters this session touched: ch8-maze p95 (47.2 against a 46.35 limit; its mean +2.3%) and ch9-firstlight p99 (76.1 against 67.7; its mean +8.7%). It also showed Chapter 10's scenes collecting garbage 2.5 times as often as the other HD chapters (3.96 and 3.88 GC/s, 21.4 and 21.6 ms).
+
+- **The grapple rings were vector Graphics.** Phaser re-tessellates a Graphics object every frame it renders, unchanged or off-screen, and Chapter 10 has a dozen rings (chains of four ellipses on the chandeliers). A heap-sampling run in headless Chromium (allocations including those already collected, 8 seconds of the bailey) put Phaser's Graphics renderer at 180 of 212 MB. Each look is now painted once at 4x into a texture and drawn as an image (`entities/props/GrappleRing.ts`): 29 MB in the same run (Chapter 9's hill: 56). The guards' sight, the seeker lights and IRONCROWN's forge loop were also made allocation-free (scratch objects, no closures per frame).
+
+The rerun on the final tree, four rounds, mean CPU ms per frame:
+
+| Scenario | main | this | change | p95 main | p95 this | GC/s this |
+|---|---|---|---|---|---|---|
+| ch7-maelstrom | 17.34 | 17.72 | +2.2% | 30.7 | 26.7 | 1.58 |
+| ch8-maze | 18.19 | 17.54 | -3.6% | 31.5 | 25.8 | 1.19 |
+| ch9-firstlight | 19.19 | 20.16 | +5.1% | 31.3 | 33.9 | 1.35 |
+| ch10-bailey (new) | - | 17.34 | | | 35 | 1.13 |
+| ch10-forge (new) | - | 18.51 | | | 27.2 | 1.67 |
+
+"No regression against main at 4x, and no leaks." The rest of the first full run ranged from ch3-frog -17% to ch5-dive +14.1% (4.1 to 4.68 ms, the lightest scene) and ch4-arcade +13.9%, all inside the gate. **No leaks:** flat over seven chapter cycles (62 EventBus listeners, 429 textures, 7-8 audio sources with none held, heap 16.9 to 18.8 MB).
+
+- **Chapter 9 does more than it did on main**: its 22 level enemies spawn now (the spawner had no case for them), so its scenes draw and update shades and crows main never had. FIRST LIGHT's +5.1% over four rounds sits inside the budget.
+- **The new scenes sit under main's heaviest** (ch9-firstlight, 19.19 ms in the same run): THE BAILEY (the night sky, the sea and the keep across it, torches, lantern cones and "?" meters, the arbalist on the wall) and THE FORGE (IRONCROWN's rig, the floor's channels, sentinels, star arcs). `?autobench=1` plays both; the phone's report is the final word.
