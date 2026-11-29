@@ -137,14 +137,14 @@ export const LIGHTING = {
   ambientBigTop: 0xa8907e,
   // Chapter 9: a storm on Mount Vesper an hour before dawn (dark: light is the chapter's weapon), the caretaker's house,
   // its parlour, the root cellar, the cave under the hill, the observatory's hall and its dome.
-  ambientCoastRoad: 0x5a5e84,
-  ambientHillPath: 0x50567c,
-  ambientHouse: 0x5a5070,
-  ambientParlour: 0x60566e,
-  ambientRootCellar: 0x4a4660,
-  ambientCave: 0x3e4660,
-  ambientObservatory: 0x5c6080,
-  ambientDome: 0x585c82,
+  ambientCoastRoad: 0x767ca8,
+  ambientHillPath: 0x6c74a0,
+  ambientHouse: 0x766a8e,
+  ambientParlour: 0x7a6e8a,
+  ambientRootCellar: 0x625e7e,
+  ambientCave: 0x56607e,
+  ambientObservatory: 0x747aa0,
+  ambientDome: 0x6e74a0,
   ambientBlendMs: 900,
 } as const;
 

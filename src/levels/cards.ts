@@ -72,6 +72,13 @@ export const CARDS: readonly CardInfo[] = [
   { id: 'ch8-card-heart', number: 57, name: 'GLASS JAW JASPER', flavour: 'NEVER BEEN HIT. NOBODY WANTS TO FIND OUT WHAT HAPPENS.', color: 0xff7ad8 },
   { id: 'ch8-card-gallery', number: 58, name: 'SHARPSHOOTER SADIE', flavour: 'KNOCKED DOWN EVERY TIN DUCK AT THE FAIR. THE DUCKS FILED A COMPLAINT.', color: 0x6a2a8a, holo: true },
   { id: 'ch8-card-tent', number: 59, name: 'BIG TOP BARNABY', flavour: 'LIVES AT THE TOP OF THE TENT POLE. COMES DOWN FOR THE MAIN EVENT.', color: 0x9aff3a, holo: true },
+  { id: 'ch9-card-pine', number: 60, name: 'LIGHTNING ROD RORY', flavour: 'GOT STRUCK BY LIGHTNING NINE TIMES. ASKED FOR A TENTH.', color: 0xc8d8ff, holo: true },
+  { id: 'ch9-card-attic', number: 61, name: 'ATTIC ANGUS', flavour: 'TRAINS IN A CRAWLSPACE. HAS NEVER ONCE STOOD UP STRAIGHT.', color: 0x8a5a3a },
+  { id: 'ch9-card-cellar', number: 62, name: 'CELLAR DWELLER DOT', flavour: 'HIDES BEHIND THE WINE RACKS UNTIL THE BELL. THEN POUNCES.', color: 0x4a2a3a },
+  { id: 'ch9-card-pool', number: 63, name: 'DEEP END DESMOND', flavour: 'HOLDS HIS BREATH FOR A WHOLE ROUND. HIS FACE GOES PURPLE.', color: 0x3a6aa8, holo: true },
+  { id: 'ch9-card-ghost', number: 64, name: 'PHANTOM PHIL', flavour: 'NOBODY HAS EVER PINNED HIM. NOBODY HAS EVER SEEN HIM, EITHER.', color: 0xb8a0ff, holo: true },
+  { id: 'ch9-card-case', number: 65, name: 'STARGAZER STELLA', flavour: 'READS HER OPPONENTS LIKE A STAR CHART. CLOUDY NIGHTS ARE BAD.', color: 0xf2c24a },
+  { id: 'ch9-card-gallery', number: 66, name: 'HIGH GALLERY HUGO', flavour: 'WATCHES EVERY MATCH FROM THE RAFTERS. REFUSES TO COME DOWN.', color: 0x4ab84a, holo: true },
 ];
 
 export function cardInfo(id: string): CardInfo | undefined {

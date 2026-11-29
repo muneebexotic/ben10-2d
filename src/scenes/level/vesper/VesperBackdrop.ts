@@ -22,10 +22,16 @@ function hash(x: number, y: number): number {
 
 /** Which back wall a stretch of Mount Vesper has (indoors), by tile x and the panel's top row. */
 function wallAt(x: number, y: number): { key: string; frame: number } {
-  if (x >= 326) return { key: VESPER_ART.wallDome, frame: hash(x, y) < 0.25 ? 1 : 0 };
-  if (x >= 251) return { key: VESPER_ART.wallObs, frame: y >= 40 ? 3 : hash(x, y) < 0.3 ? 1 : hash(x, y) < 0.45 ? 2 : 0 };
-  if (x >= 184 && y >= 36) return { key: VESPER_ART.wallCave, frame: hash(x, y) < 0.35 ? 2 : hash(x, y) < 0.6 ? 1 : 0 };
-  if (x >= 176) return { key: VESPER_ART.wallCave, frame: 3 };
+  if (x >= 342) return { key: VESPER_ART.wallDome, frame: hash(x, y) < 0.12 ? 1 : 0 };
+  // The observatory: brass panels, shelves built in along the bottom, a tall window or a star chart now and then up high.
+  if (x >= 251) {
+    if (y >= 40) return { key: VESPER_ART.wallObs, frame: 3 };
+    const r = hash(x, y);
+    return { key: VESPER_ART.wallObs, frame: y < 32 && r < 0.18 ? 1 : r > 0.9 ? 2 : 0 };
+  }
+  // The root cellar is brick (176-204, above the crack); everything under the hill is rock.
+  if (x >= 176 && x < 204 && y < 36) return { key: VESPER_ART.wallCave, frame: 3 };
+  if (x >= 176) return { key: VESPER_ART.wallCave, frame: hash(x, y) < 0.35 ? 2 : hash(x, y) < 0.6 ? 1 : 0 };
   // The house: wainscot along the bottom of each room, wallpaper above, a window on the storm now and then.
   if (y === 24) return { key: VESPER_ART.wallHouse, frame: 3 };
   const r = hash(x, y);
@@ -107,7 +113,7 @@ export class VesperBackdrop implements Backdrop {
     const tileX = view.centerX / TILE;
     // The dome's slit shows the sky too (the storm, then the dawn), so the sky stays up there.
     const out = VESPER_OUTDOORS.some((o) => tileX > o.from - 8 && tileX < o.to + 8);
-    const dome = tileX > 326;
+    const dome = tileX > 342;
     this.outside = approach(this.outside, out ? 1 : 0, 0.05);
     const sky = Math.max(this.outside, dome ? 1 : 0);
     const flash = vesperEnv.flash;

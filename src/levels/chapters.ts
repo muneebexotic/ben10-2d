@@ -30,7 +30,7 @@ export const ACTS: Record<number, string> = {
  * Select whatever the save says, so it can be tried without finishing the one before (a preview pane can't always
  * add `?level=`).
  */
-const DEV_OPEN: readonly string[] = import.meta.env.DEV && import.meta.env.MODE === 'development' ? ['ch8'] : [];
+const DEV_OPEN: readonly string[] = import.meta.env.DEV && import.meta.env.MODE === 'development' ? ['ch9'] : [];
 
 export const CHAPTERS: readonly ChapterInfo[] = [
   { number: 1, act: 1, title: 'CAMP CRASH', levelId: 'ch1', tease: 'A METEOR. A WATCH. A VERY WEIRD SUMMER.', cast: ['heatblast'] },
@@ -41,7 +41,7 @@ export const CHAPTERS: readonly ChapterInfo[] = [
   { number: 6, act: 2, title: 'MAGIC', levelId: 'ch6', tease: "MAGIC ISN'T REAL. RIGHT, GWEN?", cast: ['greymatter'] },
   { number: 7, act: 3, title: 'THE PLUMBERS', levelId: 'ch7', tease: 'GRANDPA MAX HAS BEEN KEEPING SECRETS.', cast: ['ripjaws'] },
   { number: 8, act: 3, title: 'CACKLEJACK', levelId: 'ch8', tease: 'NEVER TRUST A CLOWN WHO LAUGHS LAST.', cast: ['ricochet'] },
-  { number: 9, act: 3, title: 'GHOSTFREAK OUT', levelId: null, tease: 'SOMETHING IN THE WATCH WANTS OUT.', cast: ['ghostfreak'] },
+  { number: 9, act: 3, title: 'UMBRA', levelId: 'ch9', tease: 'SOMETHING IN THE WATCH WANTS OUT.', cast: ['ghostfreak'] },
   { number: 10, act: 4, title: 'FOREVER KNIGHTS', levelId: null, tease: 'KNIGHTS. CASTLES. VERY SHARP THINGS.', cast: ['wildvine'] },
   { number: 11, act: 4, title: 'SELF-DESTRUCT', levelId: null, tease: 'THE OMNITRIX IS COUNTING DOWN.', cast: ['omnitrix'] },
   { number: 12, act: 4, title: 'VILGAX', levelId: null, tease: "HE'S COMING FOR THE WATCH.", cast: ['vilgax', 'waybig'] },

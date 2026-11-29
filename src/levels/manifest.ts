@@ -243,6 +243,34 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'cp-bighead', label: 'THE BIG HEAD' },
     ],
   },
+  {
+    id: 'ch9',
+    chapter: 9,
+    name: 'UMBRA',
+    theme: 'observatory',
+    parTimeMs: 720_000,
+    look: 'hd',
+    actEnd: 3,
+    cards: [
+      { id: 'ch9-card-pine' },
+      { id: 'ch9-card-attic' },
+      { id: 'ch9-card-cellar' },
+      { id: 'ch9-card-pool' },
+      { id: 'ch9-card-ghost' },
+      { id: 'ch9-card-case' },
+      { id: 'ch9-card-gallery', requires: 'wildvine' },
+    ],
+    checkpoints: [
+      { id: 'cp-hill', label: 'THE HILL PATH' },
+      { id: 'cp-house', label: 'THE HOUSE' },
+      { id: 'cp-parlour', label: 'THE PARLOUR' },
+      { id: 'cp-cave', label: 'THE CAVE' },
+      { id: 'cp-observatory', label: 'THE OBSERVATORY' },
+      { id: 'cp-dome', label: 'THE DOME' },
+      { id: 'cp-possession', label: 'POSSESSION' },
+      { id: 'cp-firstlight', label: 'FIRST LIGHT' },
+    ],
+  },
 ];
 
 /** The manifest entry a level's data should produce (the test compares them). */

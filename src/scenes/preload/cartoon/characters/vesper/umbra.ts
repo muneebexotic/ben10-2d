@@ -112,7 +112,8 @@ export function umbraRig(): RigDef {
       lash: { ms: 700, loop: false, pose: (t, p) => {
         // The arm stretched out along the floor: it reaches, snaps, comes back.
         const reach = t < 0.25 ? t / 0.25 : t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
-        p.set('cloak', 10 * reach).set('armF', 90).size('armF', 1, 1 + reach * 3.6).set('armB', -40).show('head', 'angry');
+        // Angled down so the claws rake the floor along the tell's lane (the lane is on the floor).
+        p.set('cloak', 10 * reach).set('armF', 58).size('armF', 1, 1 + reach * 2.6).set('armB', -40).show('head', 'angry');
       } },
       windup: { ms: 600, loop: false, pose: (t, p) => {
         p.set('cloak', -10 * t).set('armF', 140 * t + 20).set('armB', -120 * t).show('head', 'angry').move('cloak', -2 * t, 0);

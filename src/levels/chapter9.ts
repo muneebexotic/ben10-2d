@@ -12,7 +12,7 @@ import type { EntitySpawn, LevelData, PlatformSpan, SolidRect } from './types';
  *   112-178 the caretaker's house: the hall and its stairs (the attic crawlspace), the parlour (GRANDPA?)
  *   178-252 the root cellar (its hidden nook) and the cave: the flooded pool, the old ghost wall, the generator
  *   252-326 the observatory's hall: a climb of galleries, orreries, the display case, the high gallery
- *   326-400 the dome (UMBRA): its slit, the great telescope, the mirror, the crank
+ *   326-342 the antechamber, 342-387 the dome (UMBRA): its slit, the great telescope, the mirror, the crank
  */
 
 const W = 400;
@@ -109,7 +109,7 @@ wall(139, 16, 11, 7);
 carve(139, 21, 7, 1);
 carve(146, 18, 3, 4);
 // The parlour (150-176): the mantel and a bookcase top to dodge onto.
-platforms.push({ x: 157, y: 24, w: 4 }, { x: 167, y: 24, w: 4 });
+platforms.push({ x: 156, y: 24, w: 3 }, { x: 167, y: 24, w: 3 });
 // The back room's floor has the cellar stairs in it (a drop with ledges to climb back).
 carve(176, 28, 4, 3);
 
@@ -140,19 +140,21 @@ wall(314, 39, 12, 1);
 // The high gallery, way up (a grapple point for later).
 platforms.push({ x: 255, y: 18, w: 6 });
 
-// ---- The dome (floor row 31): a round room, its slit open to the sky at the top
-carve(326, 6, 73, 25);
+// ---- The antechamber (326-342) and the dome (342-387), floor row 31: a round room no wider than the screen at the
+// fight's zoom (the camera holds the whole arena), its slit open to the sky at the top.
 floor(326, 31, 74, 19);
+carve(326, 23, 16, 8);
+carve(342, 6, 45, 25);
 // The dome's curve: the corners filled back in, step by step.
-for (const [rows, inset] of [[[6, 7, 8], 18], [[9, 10, 11], 11], [[12, 13], 6], [[14, 15], 3]] as const) {
+for (const [rows, inset] of [[[6, 7, 8], 12], [[9, 10, 11], 7], [[12, 13], 4], [[14, 15], 2]] as const) {
   for (const y of rows) {
-    wall(326, y, inset, 1);
-    wall(399 - inset, y, inset, 1);
+    wall(342, y, inset, 1);
+    wall(387 - inset, y, inset, 1);
   }
 }
-carve(360, 0, 5, 6);
+carve(362, 0, 5, 6);
 // Balconies on both sides, and the telescope's catwalk overhead.
-platforms.push({ x: 333, y: 25, w: 6 }, { x: 387, y: 25, w: 6 }, { x: 357, y: 19, w: 11 });
+platforms.push({ x: 344, y: 25, w: 5 }, { x: 381, y: 25, w: 5 }, { x: 359, y: 19, w: 11 });
 
 const entities: EntitySpawn[] = [
   // ---- The hill path
@@ -184,9 +186,9 @@ const entities: EntitySpawn[] = [
   { type: 'vesper', kind: 'rocker', x: 141, y: 28 },
   { type: 'card', id: 'ch9-card-attic', x: 147, y: 22 },
   { type: 'checkpoint', id: 'cp-parlour', x: 147, y: 28, density: 'sparse', label: 'THE PARLOUR' },
-  { type: 'lamp', id: 'lamp-p1', x: 154, y: 28, look: 'house' },
-  { type: 'lamp', id: 'lamp-p2', x: 163, y: 28, look: 'house' },
-  { type: 'lamp', id: 'lamp-p3', x: 172, y: 28, look: 'house' },
+  { type: 'lamp', id: 'lamp-p1', x: 153, y: 28, look: 'house' },
+  { type: 'lamp', id: 'lamp-p2', x: 160, y: 28, look: 'house' },
+  { type: 'lamp', id: 'lamp-p3', x: 173, y: 28, look: 'house' },
 
   // ---- The root cellar and the cave
   { type: 'smoothy', x: 182, y: 38 },
@@ -228,10 +230,10 @@ const entities: EntitySpawn[] = [
   { type: 'smoothy', x: 322, y: 31 },
 
   // ---- The dome
-  { type: 'checkpoint', id: 'cp-dome', x: 328, y: 31, density: 'sparse', label: 'THE DOME' },
-  { type: 'boss', kind: 'umbra', x: 372, y: 29, arenaFrom: 331, arenaTo: 397, triggerX: 333, floor: 31, stages: ['cp-possession', 'cp-firstlight'] },
-  { type: 'checkpoint', id: 'cp-possession', x: 334, y: 31, density: 'sparse', label: 'POSSESSION', hidden: true },
-  { type: 'checkpoint', id: 'cp-firstlight', x: 335, y: 31, density: 'sparse', label: 'FIRST LIGHT', hidden: true },
+  { type: 'checkpoint', id: 'cp-dome', x: 334, y: 31, density: 'sparse', label: 'THE DOME' },
+  { type: 'boss', kind: 'umbra', x: 372, y: 29, arenaFrom: 344, arenaTo: 384, triggerX: 346, floor: 31, stages: ['cp-possession', 'cp-firstlight'] },
+  { type: 'checkpoint', id: 'cp-possession', x: 345, y: 31, density: 'sparse', label: 'POSSESSION', hidden: true },
+  { type: 'checkpoint', id: 'cp-firstlight', x: 346, y: 31, density: 'sparse', label: 'FIRST LIGHT', hidden: true },
 ];
 
 export const CHAPTER_9: LevelData = {
@@ -275,7 +277,7 @@ export const CHAPTER_9: LevelData = {
       road: { rvX: 9, startX: 4, stopX: 16, floor: 40, exitX: 70 },
       parlour: { triggerX: 152, fromX: 150, toX: 176, top: 16, floor: 28, maxX: 167, lamps: ['lamp-p1', 'lamp-p2', 'lamp-p3'] },
       generator: { id: 'generator', gate: { x: 250, y: 39, w: 1, h: 6 } },
-      dome: { floor: 31, slitX: 362, crankX: 395, mirrorX: 362, telescopeX: 362 },
+      dome: { floor: 31, slitX: 364, crankX: 383, mirrorX: 364, telescopeX: 364, orreryX: 350, bookcaseX: 378 },
     },
     actEnd: 3,
     // The ending (GAME_DESIGN.md, Chapter 9, beat 8): sunrise in the dome, UMBRA gone into the floor, the watch turns red.

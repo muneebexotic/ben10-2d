@@ -19,9 +19,11 @@ export interface VesperEnv {
   bolt: { x: number; n: number };
   /** The dawn, 0 (night) to 1 (sunrise): the sky turns and the dome's slit lets the sun in. */
   dawn: number;
+  /** The boss holds the storm off (dawn in the dome). */
+  stormOff: boolean;
 }
 
-export const vesperEnv: VesperEnv = { lightAt: null, inLampLight: null, flash: 0, sunUntil: -Infinity, bolt: { x: 0, n: 0 }, dawn: 0 };
+export const vesperEnv: VesperEnv = { lightAt: null, inLampLight: null, flash: 0, sunUntil: -Infinity, bolt: { x: 0, n: 0 }, dawn: 0, stormOff: false };
 
 /** Back to the start (a level ending, or a new one starting). */
 export function resetVesperEnv(): void {
@@ -31,6 +33,7 @@ export function resetVesperEnv(): void {
   vesperEnv.sunUntil = -Infinity;
   vesperEnv.bolt.n = 0;
   vesperEnv.dawn = 0;
+  vesperEnv.stormOff = false;
 }
 
 /** A spot counts as lit for a shade at this much light. */

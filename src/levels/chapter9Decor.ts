@@ -56,14 +56,14 @@ export const VESPER_DECOR: readonly VesperDecor[] = [
   { key: A.portrait, x: 136, y: 21 },
   { key: A.bookcase, x: 145, y: 28 },
   // The parlour.
-  { key: A.rug, x: 163, y: 28 },
-  { key: A.fireplace, x: 163, y: 28 },
-  { key: A.portrait, x: 163, y: 21.4 },
-  { key: A.bookcase, x: 158.5, y: 28 },
+  { key: A.rug, x: 164, y: 28 },
+  { key: A.fireplace, x: 164, y: 28 },
+  { key: A.portrait, x: 164, y: 21.4 },
+  { key: A.bookcase, x: 157.5, y: 28 },
   { key: A.bookcase, x: 168.5, y: 28 },
-  { key: A.chandelier, x: 163, y: 16, hang: true },
-  { key: A.armchair, x: 156, y: 28, flip: true },
-  { key: A.armchair, x: 170, y: 28 },
+  { key: A.chandelier, x: 164, y: 16, hang: true },
+  { key: A.armchair, x: 155, y: 28, flip: true },
+  { key: A.armchair, x: 171, y: 28 },
 
   // ---- The root cellar and the cave
   { key: A.racks, x: 186, y: 31, hang: true },
@@ -91,9 +91,8 @@ export const VESPER_DECOR: readonly VesperDecor[] = [
   { key: A.chandelier, x: 280, y: 14, hang: true },
   { key: A.chandelier, x: 305, y: 14, hang: true },
 
-  // ---- The dome (the telescope, the mirror and the crank draw with the boss)
-  { key: A.bookcase, x: 340, y: 31 },
-  { key: A.cabinet, x: 346, y: 31 },
-  { key: A.bookcase, x: 384, y: 31 },
-  { key: A.cabinet, x: 378, y: 31 },
+  // ---- The antechamber (the dome's telescope, orrery, bookcase, mirror and crank draw with the boss)
+  { key: A.bookcase, x: 330, y: 31 },
+  { key: A.starmap, x: 336, y: 28 },
+  { key: A.cabinet, x: 340, y: 31 },
 ];

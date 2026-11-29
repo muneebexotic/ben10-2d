@@ -64,7 +64,8 @@ export class ShadeBrain implements DroneBrain {
     switch (d.state) {
       case 'idle': {
         const speed = lit ? S.litSpeed : S.driftSpeed;
-        const near = w.aggressive && !p.dead && !p.cloaked && Math.abs(p.x - d.x) < S.notice && Math.abs(p.centerY - d.y) < 90 && w.onScreen(d.x, d.y, -10);
+        // A boss's add (no home: homeX < 0) always hunts Ben.
+        const near = w.aggressive && !p.dead && !p.cloaked && (d.homeX < 0 || (Math.abs(p.x - d.x) < S.notice && Math.abs(p.centerY - d.y) < 90 && w.onScreen(d.x, d.y, -10)));
         if (near) {
           setFace(d, p.x - d.x);
           // Never drift into a lamp's light on purpose.
@@ -113,7 +114,7 @@ export class ShadeBrain implements DroneBrain {
         d.vy = (hoverY - d.y) * 3;
         if (d.stateT >= S.fleeMs && !burning) {
           d.setState('idle');
-          d.homeX = d.x;
+          if (d.homeX >= 0) d.homeX = d.x;
           d.nextActionAt = w.now + 600;
         }
         break;

@@ -67,7 +67,9 @@ function hills(p: Paint, w: number, h: number): void {
 
 /** Mount Vesper's summit far off: the observatory's dome against the clouds, a single window. Origin at its foot. */
 function obsFar(p: Paint): void {
-  p.fill(p.poly([-90, 0, -50, -24, -14, -40, 20, -42, 56, -26, 100, 0]), 0x10162a);
+  // Its own hill, a shade lighter than the sky so the summit reads.
+  p.fill(p.poly([-98, 0, -60, -20, -24, -38, 22, -42, 60, -24, 100, 0]), 0x2a3252);
+  p.line([-60, -20, -24, -38, 22, -42, 60, -24], 0.8, 0x4a5478, false, 0.6);
   // The tower and the dome with its slit.
   p.fill(p.rrect(-10, -66, 22, 26, 0), 0x1c2238);
   p.fill(p.poly([-14, -66, -12, -76, -2, -84, 8, -84, 16, -76, 18, -66]), 0x262c48);
@@ -189,7 +191,9 @@ function bush(p: Paint): void {
 
 function rock(p: Paint): void {
   const r = p.smooth([-14, 0, -12, -8, -4, -13, 6, -12, 13, -6, 14, 0]);
-  p.shape(r, { fill: { linear: [0, -13, 0, 0], stops: [[0, 0x6a7088], [1, 0x343a4c]] }, ink: LINE, gloss: { x: -3, y: -9, rx: 5, ry: 1.4, alpha: 0.35 } });
+  p.shape(r, { fill: { linear: [0, -13, 0, 0], stops: [[0, 0x5a5a64], [1, 0x2c2c34]] }, ink: LINE });
+  p.line([-6, -10, -1, -12, 4, -11], 0.5, 0x8a8a96, false, 0.5);
+  p.fill(p.ellipse(4, -4, 3, 1.4), 0x3a4a3a, 0.6);
 }
 
 /** The fallen pine's root ball at the end of its log. Origin at its foot. */
@@ -379,11 +383,12 @@ function wallObs(p: Paint, frame: number): void {
 /** The dome's inside (frames: riveted ribs, ribs with a porthole). */
 function wallDome(p: Paint, frame: number): void {
   const s = 4 * TILE;
-  p.fill(p.rrect(0, 0, s, s, 0), 0x1c2034);
-  for (const x of [0, 32]) {
-    p.fill(p.rrect(x, 0, 6, s, 0), 0x2c3048);
-    for (let y = 4; y < s; y += 8) p.fill(p.circle(x + 3, y, 0.9), 0x6a7090);
-  }
+  // Curved steel plates between ribs: one rib a panel (the panels tile into a ribbed dome).
+  p.fill(p.rrect(0, 0, s, s, 0), { linear: [0, 0, s, 0], stops: [[0, 0x181c2e], [0.5, 0x22263a], [1, 0x181c2e]] });
+  p.fill(p.rrect(0, 0, 6, s, 0), 0x2c3048);
+  p.line([5.5, 0, 5.5, s], 0.5, 0x3e4260, false, 0.8);
+  for (let y = 4; y < s; y += 8) p.fill(p.circle(3, y, 0.9), 0x6a7090);
+  for (const y of [21, 42]) p.line([6, y, s, y], 0.5, 0x10131f, false, 0.7);
   if (frame === 1) {
     p.shape(p.circle(19, 30, 8), { fill: 0x0e1424, ink: LINE });
     p.stroke(p.circle(19, 30, 8), BRASS.mid, 1.4);

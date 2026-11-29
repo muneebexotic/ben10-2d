@@ -545,8 +545,8 @@ export interface VesperPlan {
   parlour: { triggerX: number; fromX: number; toX: number; top: number; floor: number; maxX: number; lamps: readonly string[] };
   /** The generator (`id`): running, it opens `gate` (tiles) and lights its `powered` lamps. */
   generator: { id: string; gate: { x: number; y: number; w: number; h: number } };
-  /** The dome: its floor, the slit's middle column, the crank, the big mirror and the telescope. */
-  dome: { floor: number; slitX: number; crankX: number; mirrorX: number; telescopeX: number };
+  /** The dome: its floor, the slit's middle column, the crank, the big mirror, the telescope, the orrery and the bookcase he can wear. */
+  dome: { floor: number; slitX: number; crankX: number; mirrorX: number; telescopeX: number; orreryX: number; bookcaseX: number };
 }
 
 /** Chapter 8's set pieces, in the order they play. Positions are tiles. */

@@ -182,6 +182,8 @@ export class VesperSystems implements SetPiece {
   private powerStep = -1;
   private powerT = 0;
   private lightsOnDone = false;
+  /** HD faces over hidden doors (the shared disguise is pixel tiles): they fade once the door opens. */
+  private readonly hiddenFaces: Array<{ img: Phaser.GameObjects.Image; x: number; y: number; open: boolean }> = [];
   /** The storm holds off (the boss takes the dome's sky over; a cutscene wants quiet). */
   stormOn = true;
   /** The generator started (the story listens). */
@@ -202,6 +204,10 @@ export class VesperSystems implements SetPiece {
         if (!e.powered && resumeX > e.x + 2) lamp.light(null);
       } else if (e.type === 'strikeRod') {
         this.rods.push({ x: e.x * TILE + TILE / 2, top: e.top * TILE, floor: e.floor * TILE, nextAt: 2500, state: 'idle', t: 0, hurt: false });
+      } else if (e.type === 'hiddenDoor') {
+        // Wine racks over the hidden door (the shared door draws its disguise in pixel tiles, under this).
+        const img = scene.add.image(e.x * TILE, e.y * TILE, VESPER_ART.racks).setOrigin(0, 0).setDepth(DEPTH.terrain + 1.5).setCrop(0, 0, e.w * TILE, e.h * TILE);
+        this.hiddenFaces.push({ img, x: e.x * TILE + 4, y: e.y * TILE + 4, open: false });
       } else if (e.type === 'generator') {
         this.generator = new Generator(scene, e.x * TILE + TILE / 2, e.y * TILE, () => this.now, (byTech) => this.power(byTech));
         kit.addTarget(this.generator);
@@ -317,7 +323,7 @@ export class VesperSystems implements SetPiece {
     if (vesperEnv.flash <= 0) return 0;
     const tx = x / TILE;
     const ty = y / TILE;
-    if (VESPER_OUTDOORS.some((o) => tx >= o.from && tx < o.to) || tx >= 326) return vesperEnv.flash;
+    if (VESPER_OUTDOORS.some((o) => tx >= o.from && tx < o.to) || tx >= 342) return vesperEnv.flash;
     if (tx >= 178 && tx < 251) return 0;
     if (tx >= 176 && ty > 28) return 0;
     return vesperEnv.flash * VESPER_STORM.indoorLight;
@@ -343,13 +349,13 @@ export class VesperSystems implements SetPiece {
     // The storm: outdoors and in the dome a bolt every few seconds; through the windows indoors; never underground.
     const out = VESPER_OUTDOORS.some((o) => tx >= o.from && tx < o.to);
     const under = tx >= 178 && tx < 251;
-    if (this.stormOn && !under) {
+    if (this.stormOn && !vesperEnv.stormOff && !under) {
       if (this.nextBolt === 0) this.nextBolt = this.now + 2000;
       if (this.now >= this.nextBolt) {
         const range = out ? VESPER_STORM.everyMs : VESPER_STORM.indoorEveryMs;
         this.nextBolt = this.now + range[0] + Math.random() * (range[1] - range[0]);
         const view = kit.scene.cameras.main.worldView;
-        this.strike(view.x + view.width * (0.2 + Math.random() * 0.6), !out && tx < 326);
+        this.strike(view.x + view.width * (0.2 + Math.random() * 0.6), !out && tx < 342);
       }
     }
     if (this.flashLeft > 0) {
@@ -362,6 +368,11 @@ export class VesperSystems implements SetPiece {
     if (this.thunderAt >= 0 && this.now >= this.thunderAt) {
       this.thunderAt = -1;
       playSfx(this.thunderIndoor ? VESPER_SFX.rumble : VESPER_SFX.thunder, 0.9, 0.85 + Math.random() * 0.3);
+    }
+    for (const f of this.hiddenFaces) {
+      if (f.open || kit.world.isSolid(f.x, f.y)) continue;
+      f.open = true;
+      kit.scene.tweens.add({ targets: f.img, alpha: 0, duration: 500, onComplete: () => f.img.destroy() });
     }
     this.updateLamps(dtMs);
     this.updateRods(dtMs);
@@ -392,7 +403,7 @@ export class VesperSystems implements SetPiece {
     for (const r of this.rods) {
       const near = Math.abs(p.x - r.x) < 360;
       if (r.state === 'idle') {
-        if (!near || !this.stormOn) continue;
+        if (!near || !this.stormOn || vesperEnv.stormOff) continue;
         if (this.now >= r.nextAt) {
           r.state = 'tell';
           r.t = 0;
