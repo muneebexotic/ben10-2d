@@ -22,6 +22,8 @@ import { leaveTo, resetLeaving } from '../ui/menu/transition';
 import { hasLevel, levelMeta } from '../levels/registry';
 import { chapterForLevel } from '../levels/chapters';
 import { checkpointLabel } from '../systems/Progress';
+import { takedownReplay } from '../systems/TakedownCam';
+import { TakedownStrip } from '../ui/TakedownStrip';
 
 export interface PauseData {
   checkpoint: string | null;
@@ -72,6 +74,8 @@ export class PauseScene extends Phaser.Scene {
   private hint: Phaser.GameObjects.BitmapText | null = null;
   private difficultyLabel: Phaser.GameObjects.BitmapText | null = null;
   private spawnIndex = 0;
+  /** The TAKEDOWN CAM over the menu, while it's open. */
+  private strip: TakedownStrip | null = null;
 
   constructor() {
     super(SCENES.pause);
@@ -81,6 +85,7 @@ export class PauseScene extends Phaser.Scene {
     this.info = data;
     this.hint = null;
     this.difficultyLabel = null;
+    this.strip = null;
     resetLeaving(this);
     this.scene.bringToTop();
     frameView(this);
@@ -90,8 +95,14 @@ export class PauseScene extends Phaser.Scene {
 
     const kb = this.input.keyboard!;
     // Fresh presses only: Esc held a moment too long in Settings would otherwise close this menu too.
-    kb.on('keydown-ESC', (e: KeyboardEvent) => !e.repeat && this.resume());
-    kb.on('keydown-P', (e: KeyboardEvent) => !e.repeat && this.resume());
+    // Esc closes the TAKEDOWN CAM first when it's open.
+    const back = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (this.strip?.open) this.strip.close();
+      else this.resume();
+    };
+    kb.on('keydown-ESC', back);
+    kb.on('keydown-P', back);
     bindMuteKey(this);
     audio.setMusicDucked(true);
     // However the menu goes away, the music comes back up.
@@ -110,8 +121,11 @@ export class PauseScene extends Phaser.Scene {
     const where = this.whereLine();
     if (where) pixelText(this, GAME_WIDTH / 2, 90, where, { originX: 0.5, originY: 0.5, color: PALETTE.cream });
 
+    // Chapter 10: the last takedown, ready to watch (and keep).
+    const replay = this.info.levelId ? takedownReplay() : null;
     this.menu = new MenuList(this, touch ? 150 : 170, touch ? 118 : 130, [
       { label: 'RESUME', action: () => this.resume() },
+      ...(replay ? [{ label: 'TAKEDOWN CAM', action: () => this.openStrip(), color: 0x9aff6a }] : []),
       { label: 'RESTART CHECKPOINT', action: () => this.restart() },
       { label: 'SETTINGS', action: () => this.openSettings() },
       { label: () => (audio.muted ? 'SOUND: OFF' : 'SOUND: ON'), action: () => toggleMute() },
@@ -123,7 +137,8 @@ export class PauseScene extends Phaser.Scene {
       pixelText(this, 300, 124 + i * 13, action, { color: PALETTE.uiDim });
       pixelText(this, 510, 124 + i * 13, keys, { originX: 1, color: PALETTE.white });
     });
-    pixelText(this, GAME_WIDTH / 2, 272, 'TIP: TRANSFORMING KNOCKS NEARBY ENEMIES AWAY. USE IT TO ESCAPE!', { originX: 0.5, color: PALETTE.uiDim });
+    // (A sixth row on touch reaches down to the tip's line: the tip gives way.)
+    if (!replay || !touch) pixelText(this, GAME_WIDTH / 2, 272, 'TIP: TRANSFORMING KNOCKS NEARBY ENEMIES AWAY. USE IT TO ESCAPE!', { originX: 0.5, color: PALETTE.uiDim });
     if (slot !== null) pixelText(this, GAME_WIDTH / 2, 286, 'SAVE & QUIT KEEPS YOUR RUN AT THE LAST CHECKPOINT. CONTINUE PICKS IT UP.', { originX: 0.5, color: PALETTE.uiDim });
     // Settings can change the difficulty: keep the label honest when it comes back. (Scene events outlive a
     // restart of the scene, so the listener goes when the menu does, or every pause would add one.)
@@ -133,6 +148,18 @@ export class PauseScene extends Phaser.Scene {
     };
     this.events.on(Phaser.Scenes.Events.RESUME, onResume);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.RESUME, onResume));
+  }
+
+  private openStrip(): void {
+    const replay = takedownReplay();
+    if (!replay || this.strip?.open) return;
+    this.menu.enabled = false;
+    const id = this.info.levelId;
+    const place = id && hasLevel(id) ? levelMeta(id).name : 'RAVENSPIRE';
+    this.strip = new TakedownStrip(this, replay, place, () => {
+      this.strip = null;
+      this.menu.enabled = true;
+    });
   }
 
   /** "CHAPTER 3: DR. ANIMO  -  LAB  -  CARDS 2/9" (null outside a story chapter). */

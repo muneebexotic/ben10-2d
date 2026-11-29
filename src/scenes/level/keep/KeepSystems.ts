@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { DEPTH, FX, TILE } from '../../../config/constants';
-import { KEEP_ALARM, KEEP_DISTRACT, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, SHADOW_RUN, TAKEDOWN } from '../../../config/keep';
+import { KEEP_ALARM, KEEP_DISTRACT, KEEP_HIDE, KEEP_SIGHT, KEEP_TORCH, KEEP_UNSEEN, SHADOW_RUN, TAKEDOWN, TAKEDOWN_CAM } from '../../../config/keep';
 import { PALETTE } from '../../../config/palette';
 import { activeDifficultyId } from '../../../systems/Difficulty';
 import { formatTime } from '../../../systems/RunStats';
@@ -16,6 +16,7 @@ import { castRig } from '../../preload/cartoon/cast';
 import { rigTextureKey } from '../../preload/cartoon/rig';
 import { KEEP_ART, KEEP_ORIGIN, TORCH_ART, TORCH_FRAME } from '../../preload/cartoon/keep/keepArt';
 import { RigActor } from '../../../systems/hd/RigActor';
+import { TakedownCam } from '../../../systems/TakedownCam';
 import { playSfx } from '../../../systems/audio/Sfx';
 import { EventBus } from '../../../systems/EventBus';
 import { lineOfSight } from '../../../entities/enemies/brainKit';
@@ -155,6 +156,11 @@ export class KeepSystems implements SetPiece {
   /** The finished SHADOW RUN's line for its banner, until it's shown. */
   private shadowLine: string | null = null;
   private radioHoldUntil = 0;
+  /** Three frames of each takedown for the pause menu's TAKEDOWN CAM. */
+  private readonly cam: TakedownCam;
+  /** Ben was in takedown position last frame (and when the SNEAK frame was last asked for). */
+  private sneakReady = false;
+  private sneakAt = 0;
   /** Wards crossed without an alarm this run (the results). */
   unseen = 0;
   /** A ward's alarm rang or cleared (the story listens). */
@@ -168,6 +174,7 @@ export class KeepSystems implements SetPiece {
   ) {
     const scene = kit.scene;
     keepEnv.active = true;
+    this.cam = new TakedownCam(scene);
     const stats = kit.runStats();
     this.quiet = stats.alarms === 0;
     const glassX = kit.level.story?.keep?.vault.glassX ?? Infinity;
@@ -406,6 +413,7 @@ export class KeepSystems implements SetPiece {
     // The camera leans in for a beat.
     const cam = kit.scene.cameras.main;
     kit.scene.tweens.add({ targets: cam, zoom: cameraZoom.base * (1 + TAKEDOWN.zoom), duration: TAKEDOWN.zoomMs / 2, yoyo: true, ease: 'Sine.easeOut', onComplete: () => cam.setZoom(cameraZoom.base) });
+    this.cam.roll(d.x, feet - 16, stats.takedowns);
     this.onTakedown?.(stats.takedowns);
     if (stats.takedowns >= 10) kit.achievement('nighty-night');
   }
@@ -435,6 +443,7 @@ export class KeepSystems implements SetPiece {
       const k = 0.9 + Math.sin(this.now * 0.013 + t.x) * 0.06 + Math.sin(this.now * 0.031 + t.x * 0.7) * 0.04;
       kit.lighting.add(t.x, t.flameY, KEEP_TORCH.radius * k, KEEP_TORCH.color, KEEP_TORCH.intensity);
     }
+    this.watchForSneak();
     this.updateWards(dtMs);
     this.updateSeekers(dtMs);
     this.drawGuards();
@@ -445,6 +454,37 @@ export class KeepSystems implements SetPiece {
       kit.scene.tweens.add({ targets: tr.img, alpha: 0, duration: 400 });
     }
     this.tanks?.update(dtMs, kit.scene.cameras.main.worldView);
+  }
+
+  /**
+   * Ben just got into takedown position (close behind a guard who hasn't seen him, or out of hiding beside one):
+   * the takedown cam takes its SNEAK frame, in case a takedown follows.
+   */
+  private watchForSneak(): void {
+    const p = this.kit.player;
+    let ready = false;
+    let gx = 0;
+    if (!keepEnv.awake && !p.dead) {
+      const R = TAKEDOWN_CAM.pre;
+      for (const d of keepEnv.guards) {
+        if (!d.alive || d.downed || d.memo.alert === 1 || (d.memo.sus ?? 0) > TAKEDOWN.maxSuspicion) continue;
+        const dx = p.x - d.x;
+        if (Math.abs(dx) > R.range || Math.abs(p.y - (d.y + d.brain.body.height / 2)) > R.dy) continue;
+        const behind = dx * (d.sprite.flipX ? -1 : 1) < -TAKEDOWN.behind;
+        if (behind || keepEnv.hidden) {
+          ready = true;
+          gx = d.x;
+          break;
+        }
+      }
+    }
+    // On getting into position, and now and then while he lurks there (the frame stays fresh for the strike).
+    const now = this.now;
+    if (ready && (!this.sneakReady || now - this.sneakAt >= TAKEDOWN_CAM.pre.refreshMs)) {
+      this.sneakAt = now;
+      this.cam.sneak((p.x + gx) / 2, p.y - 16);
+    }
+    this.sneakReady = ready;
   }
 
   private updateWards(dtMs: number): void {
@@ -631,6 +671,7 @@ export class KeepSystems implements SetPiece {
   }
 
   destroy(): void {
+    this.cam.destroy();
     this.tanks?.destroy();
     for (const b of this.bodies) {
       b.actor.destroy();

@@ -116,6 +116,21 @@ export const TAKEDOWN = {
   score: 25,
 } as const;
 
+/** The takedown cam: three frames read off the screen round a takedown, played back in the pause menu. */
+export const TAKEDOWN_CAM = {
+  /** When each frame is taken after the takedown (real ms): the hit, a beat later, him lying there. */
+  atMs: [0, 170, 560] as const,
+  /**
+   * The SNEAK frame: taken as Ben gets into takedown position (this close behind a guard who hasn't seen him, px
+   * across and up or down), at most every `everyMs`, and again every `refreshMs` while he lurks there; used if the
+   * takedown follows within `freshMs`.
+   */
+  pre: { range: 46, dy: 24, everyMs: 700, freshMs: 3000, refreshMs: 1500 },
+  /** The window round the spot (game px, 16:9). */
+  view: { w: 208, h: 117 },
+  textureKey: 'takedown-cam',
+} as const;
+
 /** Hiding: hay carts, tapestries, barrels. */
 export const KEEP_HIDE = {
   /** Standing still in one this long, Ben is hidden. */
