@@ -163,7 +163,8 @@ export class Parlour implements SetPiece {
         if (controls.skip) kit.dialogue.stop(true);
         break;
       case 'fight': {
-        const lit = this.lamps.filter((l) => l.lit).length;
+        // A lamp he's snuffing counts as dark already (it fades out; relit, it counts again).
+        const lit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0).length;
         if (lit > this.lastLit) {
           // A lamp caught: UMBRA's grip slips. Max staggers, the shadow on him tears.
           this.staggerLeft = P.staggerMs;
@@ -237,7 +238,7 @@ export class Parlour implements SetPiece {
     this.body.on = true;
     this.nextMoveAt = kit.now() + 900;
     this.nextSnuffAt = kit.now() + this.span(CH9_BEATS.parlour.snuffEveryMs);
-    this.lastLit = this.lamps.filter((l) => l.lit).length;
+    this.lastLit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0).length;
     this.max.pose('angry');
   }
 
@@ -282,7 +283,7 @@ export class Parlour implements SetPiece {
           this.max.place(x, this.max.feetY);
           if (this.max.posing !== 'walk') this.max.pose('walk');
         } else if (this.max.posing !== 'angry') this.max.pose('angry');
-        const lit = this.lamps.filter((l) => l.lit);
+        const lit = this.lamps.filter((l) => l.lit && l.snuffLeft <= 0);
         if (now >= this.nextSnuffAt && lit.length > 0) {
           this.target = lit[Math.floor(Math.random() * lit.length)];
           this.begin('snuffTell', P.snuffTellMs);
@@ -349,7 +350,6 @@ export class Parlour implements SetPiece {
           kit.fx.popText(l.x, l.ly - 14, 'SNUFFED!', PALETTE.umbra);
           this.target = null;
           this.nextSnuffAt = now + this.span(P.snuffEveryMs);
-          this.lastLit = Math.max(0, this.lastLit - 1);
           this.end();
         }
         break;

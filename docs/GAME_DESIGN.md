@@ -459,16 +459,16 @@ New for Act 3:
 7. **Boss: UMBRA** under the dome.
 8. **Ending.** The sun burns UMBRA down to a wisp that slips into a crack in the floor and is gone (Act 4 carries the thread); the ghost DNA does not come back. Max: "SOME THINGS DON'T COME BACK, BEN." The diary's last page opens ("I AM NOT A PART OF YOU, BEN. I NEVER WAS."). Then the watch turns red and starts counting. **Act 3 ending:** the cliffhanger (the watch face, counting down: SELF-DESTRUCT ARMED) and ACT 3 COMPLETE as an event like Act 2's (every alien so far slams onto the dial, the ghost alien's slot dark; every chapter's best counts up; a share line), then ACT 4: THE OMNITRIX.
 
-**Level sections** (about 400 x 50 tiles, HD):
+**Level sections** (400 x 50 tiles, HD):
 
 | Section | What happens | Checkpoint (densities) |
 |---|---|---|
-| The coast road (0-36) | The cold open, the lightning, DNA LOST | none |
+| The coast road (0-38) | The cold open, the lightning, DNA LOST | none |
 | The hill path (36-112) | Lamps, shades, gloom crows, the lightning pine (card), the weather station ruin | THE HILL PATH (all) |
 | The caretaker's house (112-182) | The hall and its rockers, the attic crawlspace (card), the parlour: GRANDPA? | THE HOUSE (Easy, Normal), THE PARLOUR (all) |
 | The cellar and the cave (182-252) | The hidden door (card), glow-worms, the flooded pool (card), the old ghost wall (card), the generator | THE CAVE (Easy, Normal) |
 | The observatory (252-326) | The instrument hall, orreries, the display case (Upgrade, card), the high gallery (Wildvine, card) | THE OBSERVATORY (all) |
-| The dome (326-400) | UMBRA in three stages (each a hidden checkpoint) | THE DOME (all), POSSESSION, FIRST LIGHT (hidden) |
+| The dome (326-387) | The antechamber, then UMBRA in three stages in a 40-tile arena (each a hidden checkpoint) | THE DOME (all), POSSESSION, FIRST LIGHT (hidden) |
 
 **Enemies** (all original).
 

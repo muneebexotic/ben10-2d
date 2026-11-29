@@ -28,6 +28,9 @@ import { beamWidth, crankStep, damageMultiplier, moveAt, rayDirection, stageFor,
 type State = 'intro' | 'idle' | 'tell' | 'act' | 'recover' | 'spent' | 'fade' | 'hidden' | 'dive' | 'possess' | 'dazed' | 'cover' | 'transition' | 'dying' | 'dead';
 const STAGE_NAMES = ['NIGHTFALL', 'POSSESSION', 'FIRST LIGHT'] as const;
 const SLIT_TOP = 6 * TILE;
+/** The telescope's tube: its length from the pivot, and its angle lying on the floor on the right (the pivot is 80 px up). */
+const TUBE_LEN = 156;
+const TUBE_DOWN = Math.asin(80 / TUBE_LEN);
 
 /** A box the fight moves every frame: something to hit, something that hurts to touch, or both. */
 class Part implements Damageable, Hazard {
@@ -161,6 +164,8 @@ export class UmbraBoss implements ArenaBoss {
   private tubeAngle = -1.75;
   private sweepFrom = 0;
   private sweepTo = 0;
+  /** The telescope's slam has landed (its dust and shake, once). */
+  private slammed = false;
   private readonly orrery: RigActor;
   private readonly bookcase: Phaser.GameObjects.Image;
   private bookAngle = 0;
@@ -791,7 +796,7 @@ export class UmbraBoss implements ArenaBoss {
       else if (this.propState === 'tell') this.propTelling(prop);
       else if (this.propState === 'act') this.propActing(prop, dtMs);
     }
-    this.syncProps();
+    this.syncProps(dtMs);
   }
 
   private propTell(prop: Prop): void {
@@ -801,11 +806,12 @@ export class UmbraBoss implements ArenaBoss {
     const tellMs = prop.id === 'telescope' ? P.sweep.tellMs : prop.id === 'orrery' ? P.planets.tellMs : P.topple.tellMs;
     this.w.threat(this.w.now + tellMs);
     if (prop.id === 'telescope') {
-      // It sweeps away from Ben's side to the other, the tube's tip along the floor.
-      const fromLeft = this.w.player.x < prop.x;
-      this.sweepFrom = fromLeft ? Math.PI - 0.55 : 0.55;
-      this.sweepTo = fromLeft ? 0.55 : Math.PI - 0.55;
-      this.scene.tweens.add({ targets: this, tubeAngle: this.sweepFrom, duration: P.sweep.tellMs * 0.6, ease: 'Sine.Out' });
+      // It rears straight up and shakes, then slams down onto Ben's side of the floor (through the upper half of its
+      // arc only: the tube never passes through the floor).
+      const right = this.w.player.x >= prop.x;
+      this.sweepFrom = -Math.PI / 2;
+      this.sweepTo = right ? TUBE_DOWN : -Math.PI - TUBE_DOWN;
+      this.scene.tweens.add({ targets: this, tubeAngle: this.sweepFrom, duration: P.sweep.tellMs * 0.5, ease: 'Sine.Out' });
       playSfx(VESPER_SFX.creak, 0.9, 0.6);
     } else if (prop.id === 'orrery') {
       this.orrery.play('spin', true);
@@ -818,8 +824,11 @@ export class UmbraBoss implements ArenaBoss {
     const tellMs = prop.id === 'telescope' ? P.sweep.tellMs : prop.id === 'orrery' ? P.planets.tellMs : P.topple.tellMs;
     const k = Math.min(1, this.propT / tellMs);
     if (prop.id === 'telescope') {
-      const half = P.sweep.length;
-      this.w.telegraph.zone(prop.x - half, this.floorY - 36, half * 2, 36, TELL.umbra, 0.15 + k * 0.5, this.propT * 0.01, this.sweepTo > this.sweepFrom ? -1 : 1);
+      // The red zone where the tube will land, on Ben's side; the tube shakes as it rears.
+      const dir = this.sweepTo > this.sweepFrom ? 1 : -1;
+      const len = P.sweep.length;
+      this.w.telegraph.zone(dir > 0 ? prop.x + 24 : prop.x - len, this.floorY - 36, len - 24, 36, TELL.umbra, 0.15 + k * 0.5, this.propT * 0.01, dir);
+      if (this.propT > P.sweep.tellMs * 0.5) this.tubeAngle = this.sweepFrom + Math.sin(this.propT * 0.06) * 0.05;
     } else if (prop.id === 'orrery') {
       const p = this.w.player;
       for (let i = 0; i < P.planets.count; i++) {
@@ -846,17 +855,23 @@ export class UmbraBoss implements ArenaBoss {
   private propActing(prop: Prop, dtMs: number): void {
     const P = U.possession;
     if (prop.id === 'telescope') {
-      const k = Math.min(1, this.propT / P.sweep.ms);
-      this.tubeAngle = this.sweepFrom + (this.sweepTo - this.sweepFrom) * k;
-      // The tip of the tube is what hurts.
-      const len = 140 * 1.0;
+      // The slam: fast down (eased in), then it lies there a moment before it lifts.
+      const slamMs = P.sweep.ms * 0.45;
+      const k = Math.min(1, this.propT / slamMs);
+      this.tubeAngle = this.sweepFrom + (this.sweepTo - this.sweepFrom) * k * k;
       const px = prop.x;
       const py = this.floorY - 80;
-      this.sweep.harmful = true;
-      this.sweep.x = px + Math.cos(this.tubeAngle) * len * 0.8;
-      this.sweep.y = py + Math.sin(this.tubeAngle) * len * 0.8;
-      if (Math.random() < 0.4) this.w.fx.burst('dust', this.sweep.x, this.floorY - 4, 1);
-      if (k >= 1) this.endPropAct();
+      // The far half of the tube is what hurts, as it comes down and just after it lands.
+      this.sweep.harmful = k > 0.55 && this.propT < slamMs + 220;
+      this.sweep.x = px + Math.cos(this.tubeAngle) * TUBE_LEN * 0.72;
+      this.sweep.y = py + Math.sin(this.tubeAngle) * TUBE_LEN * 0.72;
+      if (k >= 1 && !this.slammed) {
+        this.slammed = true;
+        this.w.fx.shake(FX.shakeMedium, 250);
+        this.w.fx.burst('dust', px + Math.cos(this.tubeAngle) * TUBE_LEN, this.floorY - 4, 12);
+        playSfx(VESPER_SFX.splinter, 1, 0.5);
+      }
+      if (this.propT >= P.sweep.ms) this.endPropAct();
     } else if (prop.id === 'orrery') {
       if (this.propT >= 400) {
         this.orrery.play('idle', true);
@@ -877,6 +892,7 @@ export class UmbraBoss implements ArenaBoss {
 
   private endPropAct(): void {
     this.propState = 'idle';
+    this.slammed = false;
     this.sweep.harmful = false;
     this.topple.harmful = false;
     const r = U.possession.actEveryMs;
@@ -899,7 +915,7 @@ export class UmbraBoss implements ArenaBoss {
     playSfx(VESPER_SFX.clank, 1, 0.7);
   }
 
-  private syncProps(): void {
+  private syncProps(dtMs = 0): void {
     const t = this.props[0];
     t.part.on = this.stage === 1 && this.state === 'possess' && this.inProp?.id === 'telescope';
     t.part.x = t.x;
@@ -920,7 +936,7 @@ export class UmbraBoss implements ArenaBoss {
     this.telescopeImg.setTint(tint('telescope'));
     this.bookcase.setTint(tint('bookcase'));
     this.orrery.setTint(tint('orrery') === 0xffffff ? -1 : 0xb8a0ff, Phaser.TintModes.MULTIPLY);
-    this.orrery.update(16);
+    this.orrery.update(dtMs);
     this.crankPart.on = this.stage === 2 && this.alive;
     this.crankPart.x = this.crankX;
     this.crankPart.y = this.floorY - 30;
