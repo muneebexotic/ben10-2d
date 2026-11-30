@@ -568,6 +568,69 @@ Act 4 is about the watch itself. Act 3 ended with it counting down (SELF-DESTRUC
 
 **Achievements:** NOT EVEN A WHISPER (from the causeway to the vault without an alarm), NIGHTY NIGHT (10 takedowns in one run), WAS THAT BUSH ALWAYS THERE? (a guard walks right past Bramble rooted as a shrub), DISARMED (tear IRONCROWN's shield away).
 
+### Chapter 11: Self-Destruct (plan, awaiting the owner's approval)
+
+Not built yet. The calls this plan needs are in IDEAS.md ("From Chapter 11's plan"); the plan as the owner reviews it: https://claude.ai/artifact/NQZTZcS7LJiCLeGzmvZaDN.
+
+**Played in 3D.** Chapters 11 and 12 play on the same lane as Chapters 1-10, inside a three.js world.
+- **One canvas.** three.js draws into Phaser's own WebGL context from `Extern` objects: the world under the lane, a foreground pass over it, then Phaser's HUD on top, in one frame. A two-canvas stack would need Phaser's canvas see-through, which is fixed at boot (`alpha: false`) and would change every chapter.
+- **WebGL 2.** three.js needs it; Phaser 4.2.1 accepts a WebGL 2 context. A spike (headless Chromium, three.js 0.187.0) drew the title and Chapters 5, 6, 7 and 10 the same on WebGL 2 as on WebGL 1, with no errors; a lit test scene (8 draw calls, 11,000 triangles) cost 0.56 ms of CPU a frame plus 0.1 ms for the GL hand-over (unthrottled; the phone's autobench decides). Phaser's pixel-upload settings leak into three.js's texture uploads: the hand-over resets them. A browser that refuses WebGL 2 keeps WebGL 1, and Chapters 11-12 draw a flat backdrop instead of the 3D world.
+- **Lane space.** Gameplay stays in game pixels: tiles, Arcade physics, Player, the alien abilities, enemies, reachability and their tests are unchanged. `LaneMap` places lane space in the 3D world (straight runs, corners, curves). The camera is side-on while Ben is in danger, so a jump looks as it always has; the 3D shows in depth, light and the moves between fights (pull-backs, corners, dolly zooms).
+- **Characters stay Phaser's.** Ben, the family, the aliens and the enemies are drawn by Phaser as now (cut-out rigs, casts painted in code), placed where their lane spot lands on screen and sized by depth. The show's characters keep the drawings the game already has. three.js draws the world: ground, machines, sky, the star, the ship, the boss's bulk, the big effects. A Phaser texture can sit on a card in the 3D world with no copy (`ExternalTexture`).
+- **Cost.** three.js loads with the chapter's chunk, never at boot. Phone budget for the 3D passes at their busiest (proposed): about 60 draw calls and 150,000 triangles, no real-time shadows, glow from additive sprites rather than full-screen bloom, a world-resolution step in the quality governor. `window.__three` in dev builds lets `npm run qa` and the fuzzer see inside the world.
+
+**Original characters** (as Chapters 7-10's were): **THE LANTERN** (the makers' hollow world), **THE THOUSAND** (the watch's makers: a swarm of tiny lights that think as one), **LONGWATCH** (the Lantern's ancient brass watchman), the Lantern's machines, and **THE SKIFF** (the lifeboat of the Vigil's crashed starship). The family and the older aliens keep their drawings. No new alien: the watch itself is the new mechanic.
+
+**Setting.** **THE LANTERN**, a hollow world the size of a moon: a shell of brass and glass round a small captive star, where the Starglass pointed. Outside, the shell's docks and gates. Inside, the ground is the shell's inner wall: the horizon curves up into the sky and the far side hangs overhead past the star. At the centre, **THE HEART**: the rings of a great orrery turning round the star.
+
+**Why there.** The watch was made here, and only its makers can stop the countdown.
+
+**The new mechanic: the pulse.** The watch ticks out loud: a red pulse rolls out from Ben on a beat the player hears coming (a rising whine, a ring filling round the HUD dial) and lights the scene red for a moment. Every machine in the Lantern hears it and turns toward where Ben stood when it sounded. The beat quickens with the countdown. In THE HEART each pulse also rolls the dial.
+
+**Story beats** (draft lines in the game's own voice).
+1. **Cold open: THE SKIFF.** Ravenspire at dawn, 48 hours left. IRONCROWN keeps his oath: the Vigil opens the wreck's lifeboat bay (the skiff, polished for four hundred years, never flown). Max takes the controls ("I'VE FLOWN WORSE." Gwen: "WHEN?" Max: "...LATER."). The camera starts side-on on the keep and swings behind the skiff as it lifts, straight into play.
+2. **THE CROSSING** (set piece): the flight to the star, the skiff from behind, Ben on the prow as his alien.
+3. **THE SHELL.** Docked outside the Lantern: silence, then the machines wake, then the first pulses.
+4. **THE INNER WALL.** The reveal: the camera pulls back and tilts up as the land curves into the sky. The lane bends round gear towers and furnaces.
+5. **THE LEAP.** A launch tube fires Ben across the hollow world toward the star; the world turns over and he lands on the Heart's rings.
+6. **THE HEART** (set piece: every transformation is random). Near the star the countdown races (hours to minutes) and the watch takes over: on every pulse the dial hologram spins over Ben and slams onto his next form.
+7. **Boss: LONGWATCH,** who has guarded the star for ten thousand years. To him the watch is a bomb.
+8. **Ending.** LONGWATCH's lamp cracks open and the Thousand pour out: he was carrying his makers away from the bomb. They gather into a face of light: they can stop the countdown, but it takes time at the Heart. The star's light dims: Vilgax's fleet followed the broadcast and surrounds the Lantern. On to Chapter 12.
+
+**Level sections** (lengths and tiles set in the greybox):
+
+| Section | What happens | The 3D | Checkpoint (densities) |
+|---|---|---|---|
+| THE SKIFF | The cold open: the oath, the launch | Side-on on the keep, then the swing behind the skiff | none |
+| THE CROSSING | Clouds, space, the Lantern's outer guns; each alien's ride attack and special from THE DEEP DIVE; a hidden route through the gate's girders (card) | From behind, free steering inside a box; the star grows ahead | THE CROSSING (all) |
+| THE SHELL | The outside docks, the first machines and pulses; a cracked hull plate (card, a smash) | Side-on; pull-backs show the shell curving away | THE SHELL (Easy, Normal) |
+| THE INNER WALL | Gear towers, conveyor rivers, glass furnaces; a coolant pool (card, swim), a vent (card, Grey Matter), a ring over the furnaces (card, Bramble), a crane (card, Upgrade) | The reveal (a dolly zoom as the horizon rises); corners where the camera swings round | THE INNER WALL (all), THE FURNACES (Easy, Normal) |
+| THE LEAP | Shot across the hollow world: steer for light motes and a card, dodge flares | The camera follows across; the world turns over | THE LEAP (all) |
+| THE HEART | Every transformation is random: rooms on the orrery's rings, each clearable by at least three forms, a spare-roll pickup in reach | The dial hologram over Ben; every pulse lights the room | THE HEART (all) |
+| LONGWATCH | The boss in three stages | Each stage changes the camera | LONGWATCH (all), two hidden |
+
+**Enemies** (all original; tells in the game's red).
+
+| Enemy | Behaviour | Best answer |
+|---|---|---|
+| Tinker | Spider-legged repair bots in threes: scuttle to the last pulse, crouch with red eyes, then hop | Anything; a fire burst or a slam takes all three |
+| Lamplighter | A lamp on a pole: a red line where the beam will burn, then the beam | Diamondhead reflects it, cover blocks it; soft up close |
+| Bellows | Swells (red arrows show which way), then a gust that shoves Ben back, off ledges too | Heavy forms don't budge (Four Arms, Diamondhead), Bramble roots; hit it while it inhales |
+| Anvil | Armoured walker: the hammer rises, a red zone, the slam and a shockwave each way | From behind, heavy hits; Upgrade takes it over (a machine) |
+| Warden (THE CROSSING only) | Flying guard drones: a red ring where each shot will land | The form's ride attack and special |
+
+**Boss: LONGWATCH** (original): a towering brass watchman with a lighthouse lamp for a head, an iron key as long as a lamppost for a staff, and a coat of riveted plates.
+- **Stage 1: THE WATCHMAN** (a side-on duel on a ring walkway). LAMP SWEEP (a red line, then the beam sweeps; duck behind the rail posts or reflect it with Diamondhead), KEY SLAM (the key rises, a red zone, a shockwave each way). After three sweeps the lamp overheats and glows white: the weak spot.
+- **Stage 2: THE TURNING** (at 60%). The orrery's rings turn: the camera pulls back wide and the ring rolls under Ben (the world turns, the lane doesn't); he strides from ring to ring.
+- **Stage 3: LIGHTS OUT** (at 25%). He shutters the star. Only the watch's red pulse lights the arena, on its beat, and each pulse rolls Ben's form. His tells glow red in the dark, so they always show.
+- Retrying starts at the stage you died in. Tells are the same length on every difficulty; rests and punish windows follow the difficulty. Any alien can win.
+
+**Secrets** (7 cards, each for a different form): the gate's girders (THE CROSSING), the cracked hull plate (a smash), the coolant pool (swim), the vent (Grey Matter), the ring over the furnaces (Bramble), the crane (Upgrade), the card on THE LEAP's line.
+
+**Achievements:** FLIGHT SCHOOL (THE CROSSING without a scratch), RANDOM ACCESS (THE HEART without a hit), FIVE IN A ROOM (five forms in one room of THE HEART), LIGHTS OUT (LONGWATCH's last stage without a hit).
+
+**Build order** (each stage played, screenshotted against Chapter 10 and benched before the next): (1) the 3D layer with no chapter content: WebGL 2 for the whole game and three.js pinned, each in its own commit with the full bench, qa and fuzz; `src/three/`, `LaneMap`, the actor placement pass, `window.__three`, a test room at `?level=three-test` in the bench and the autobench, done when it holds 60 fps on the owner's phone; (2) the greybox; (3) THE CROSSING; (4) THE HEART; (5) LONGWATCH; (6) the look (the Lantern made in code: toon shading, outlines on hero objects, the star and sky in shaders, the Thousand as an instanced swarm); (7) the finish. If it runs long, cut THE LEAP (a lift ride instead), then the corner swings (a whip pan), then the outlines.
+
 ## Difficulty
 
 | Setting | Easy | Normal | Hard |

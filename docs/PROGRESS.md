@@ -16,7 +16,9 @@ Short on purpose. Decisions that still apply: [DECISIONS.md](DECISIONS.md). Each
 
 **Also during Chapter 7: a UX pass and bug hunt** over the shared menus and HUD ([history/ux-pass-and-bug-hunt.md](history/ux-pass-and-bug-hunt.md), BUGS.md U1-U11): menus pick a row only on a fresh press, MUSIC and EFFECTS volume sliders, cutscene dialogue a line per press (Enter, Esc or SKIP >> skips), the pause menu says where you are, Chapter 6's Ferris wheel fixed.
 
-Next, when asked: Chapter 11 (Self-Destruct); the owner's recordings for Chapters 8 to 10 and drawings for their casts, if wanted. Proposals waiting for approval are in IDEAS.md (among them the cartoon look for Chapters 1-6 as a Settings choice). Still deferred: Training trials, Chapter 1 Hard Remix, perfect-transform boss counterplay, the no-transform badge; Milestone 7 holds DEEP DIVE ATTACK.
+**Chapter 11 (Self-Destruct) is planned, not built:** played in 3D (a three.js world drawn inside Phaser's canvas, gameplay on the same lane), in GAME_DESIGN.md; the owner's calls it waits on are in IDEAS.md ("From Chapter 11's plan"), and the plan for review is https://claude.ai/artifact/NQZTZcS7LJiCLeGzmvZaDN.
+
+Next, once those are answered: Chapter 11's first stage (the 3D layer, no chapter content); the owner's recordings for Chapters 8 to 10 and drawings for their casts, if wanted. Proposals waiting for approval are in IDEAS.md (among them the cartoon look for Chapters 1-6 as a Settings choice). Still deferred: Training trials, Chapter 1 Hard Remix, perfect-transform boss counterplay, the no-transform badge; Milestone 7 holds DEEP DIVE ATTACK.
 
 ## How to run
 
