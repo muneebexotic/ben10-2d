@@ -10,13 +10,36 @@ interface TimerExt {
   getQueryObjectEXT(q: WebGLQuery, pname: number): number | boolean;
 }
 
+/**
+ * The GPU timer: WebGL 1's EXT_disjoint_timer_query, or on a WebGL 2 context (the game's since Chapter 11)
+ * EXT_disjoint_timer_query_webgl2 behind the same shape (WebGL 2's own query calls).
+ */
+function timerFor(gl: WebGLRenderingContext): TimerExt | null {
+  const v1 = gl.getExtension('EXT_disjoint_timer_query') as TimerExt | null;
+  if (v1) return v1;
+  if (typeof WebGL2RenderingContext === 'undefined' || !(gl instanceof WebGL2RenderingContext)) return null;
+  const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2') as { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null;
+  if (!ext) return null;
+  return {
+    TIME_ELAPSED_EXT: ext.TIME_ELAPSED_EXT,
+    QUERY_RESULT_EXT: gl.QUERY_RESULT,
+    QUERY_RESULT_AVAILABLE_EXT: gl.QUERY_RESULT_AVAILABLE,
+    GPU_DISJOINT_EXT: ext.GPU_DISJOINT_EXT,
+    createQueryEXT: () => gl.createQuery(),
+    deleteQueryEXT: (q) => gl.deleteQuery(q),
+    beginQueryEXT: (target, q) => gl.beginQuery(target, q),
+    endQueryEXT: (target) => gl.endQuery(target),
+    getQueryObjectEXT: (q, pname) => gl.getQueryParameter(q, pname) as number | boolean,
+  };
+}
+
 /** At most this many timer queries waiting for the GPU (results come back a few frames late). */
 const MAX_PENDING = 12;
 
 /**
  * Watches the game's WebGL context for the autobench: counts draw calls,
  * render-target switches and uploads per frame, and measures GPU time per frame
- * with EXT_disjoint_timer_query when the browser offers it. Without it, a
+ * with a disjoint timer query when the browser offers one. Without it, a
  * one-pixel readPixels after a frame measures how long the GPU (and the
  * browser's GPU process) still needed to finish it.
  */
@@ -33,7 +56,7 @@ export class GlProbe {
   private readonly pixel = new Uint8Array(4);
 
   constructor(private readonly gl: WebGLRenderingContext) {
-    this.timer = (gl.getExtension('EXT_disjoint_timer_query') as TimerExt | null) ?? null;
+    this.timer = timerFor(gl);
     this.wrap();
   }
 
@@ -120,6 +143,9 @@ export class GlProbe {
     const bytes = (v: unknown) => (typeof v === 'number' ? v : ((v as ArrayBufferView | null)?.byteLength ?? 0));
     count('drawElements', () => this.draws++);
     count('drawArrays', () => this.draws++);
+    // three.js (Chapters 11-12) draws instanced meshes with WebGL 2's own calls.
+    count('drawElementsInstanced', () => this.draws++);
+    count('drawArraysInstanced', () => this.draws++);
     count('bindFramebuffer', () => this.fbBinds++);
     count('bufferSubData', (a) => (this.uploadBytes += bytes(a[2])));
     count('bufferData', (a) => (this.uploadBytes += bytes(a[1])));

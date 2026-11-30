@@ -20,8 +20,9 @@
  *   audio=0       sound off
  *   ctx=desync    WebGL context variants, read once at page load: `desync` asks for a
  *   ctx=lean      desynchronized (low-latency) canvas, `lean` drops the depth and stencil buffers
+ *   ctx=webgl1    WebGL 1 even where WebGL 2 exists (how the game ran before Chapter 11; the 3D chapters fall back)
  */
-export type ContextVariant = 'default' | 'desync' | 'lean';
+export type ContextVariant = 'default' | 'desync' | 'lean' | 'webgl1';
 
 export interface PerfSwitches {
   fx: boolean;
@@ -63,7 +64,7 @@ export function parseSwitches(search: string): PerfSwitches {
 
 export function parseContextVariant(search: string): ContextVariant {
   const v = new URLSearchParams(search).get('ctx');
-  return v === 'desync' || v === 'lean' ? v : 'default';
+  return v === 'desync' || v === 'lean' || v === 'webgl1' ? v : 'default';
 }
 
 /** Short label of what differs from normal play, e.g. "fx=0 bg=0" (empty for normal play). */

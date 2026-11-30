@@ -17,24 +17,35 @@ export const CONTEXT_ATTRIBUTES: WebGLContextAttributes = {
 };
 
 /**
- * A context made here instead of by Phaser, for the autobench's context variants
- * (`?ctx=desync`, `?ctx=lean`). Null for the default, or if the browser refuses.
+ * The game's WebGL context, made here instead of by Phaser: WebGL 2 where the browser has it (three.js draws
+ * Chapters 11-12's worlds into the same context, and needs WebGL 2), else WebGL 1. Phaser 4 runs unchanged on
+ * either. The autobench's variants (`?ctx=desync`, `?ctx=lean`) change the attributes. Null if the browser
+ * refuses both, and Phaser tries on its own.
  */
-function variantContext(variant: ContextVariant): { canvas: HTMLCanvasElement; context: WebGLRenderingContext } | null {
-  if (variant === 'default') return null;
+function gameContext(variant: ContextVariant): { canvas: HTMLCanvasElement; context: WebGLRenderingContext } | null {
   const attrs: WebGLContextAttributes =
-    variant === 'desync' ? { ...CONTEXT_ATTRIBUTES, desynchronized: true } : { ...CONTEXT_ATTRIBUTES, depth: false, stencil: false };
+    variant === 'desync'
+      ? { ...CONTEXT_ATTRIBUTES, desynchronized: true }
+      : variant === 'lean'
+        ? { ...CONTEXT_ATTRIBUTES, depth: false, stencil: false }
+        : CONTEXT_ATTRIBUTES;
   try {
     const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl', attrs);
-    return context ? { canvas, context } : null;
+    const context = (variant === 'webgl1' ? null : canvas.getContext('webgl2', attrs)) ?? canvas.getContext('webgl', attrs);
+    return context ? { canvas, context: context as WebGLRenderingContext } : null;
   } catch {
     return null;
   }
 }
 
+/** The game runs on WebGL 2 (Chapters 11-12 can draw their 3D worlds). */
+export function hasWebGL2(game: Phaser.Game): boolean {
+  const gl = (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer | null)?.gl;
+  return typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+}
+
 export function createGameConfig(scenes: Phaser.Types.Scenes.SceneType[], variant: ContextVariant = 'default'): Phaser.Types.Core.GameConfig {
-  const custom = variantContext(variant);
+  const custom = gameContext(variant);
   return {
     type: Phaser.WEBGL,
     parent: 'game',
