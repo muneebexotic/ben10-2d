@@ -33,6 +33,8 @@ export const TELL = {
   umbra: { core: PALETTE.enemy, edge: PALETTE.umbra },
   /** Chapter 10: the Iron Vigil's star-metal teal (the knights and IRONCROWN). */
   vigil: { core: PALETTE.enemy, edge: PALETTE.vigil },
+  /** Chapter 11: the Lantern's brass (its machines and LONGWATCH). */
+  lantern: { core: PALETTE.enemy, edge: PALETTE.lantern },
 } as const satisfies Record<string, Tell>;
 
 /** A villain's tell for an effect colour (Kevin's purple, Animo's violet...), or plain danger red. */

@@ -177,6 +177,8 @@ export const PALETTE = {
   umbra: 0xb8a0ff,
   /** The Iron Vigil's star-metal teal (Chapter 10: their blades' glow, IRONCROWN's tells' edge). */
   vigil: 0x4ae8d8,
+  /** Chapter 11: the Lantern's brass (its machines and LONGWATCH). */
+  lantern: 0xf0b048,
   deepmaw: 0xd8ff4a,
   ripjaws: 0x5ae0d0,
   ripjawsGlow: 0xd8fff8,

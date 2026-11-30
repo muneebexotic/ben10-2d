@@ -51,6 +51,10 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | ARBALIST | 5 | 0 | 0 | 0 | 5 |
 | SENTINEL | 6 | 0 | 0 | 0 | 6 |
 | IRONCROWN | 23 | 0 | 0 | 0 | 23 |
+| TINKER | 5 | 0 | 0 | 0 | 5 |
+| LAMPLIGHTER | 4 | 0 | 0 | 0 | 4 |
+| BELLOWS | 4 | 0 | 0 | 0 | 4 |
+| ANVIL | 5 | 0 | 0 | 0 | 5 |
 
 ## BEN TENNYSON (`ben`)
 
@@ -734,3 +738,41 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | catch | catching the blade | painted |  |
 | hurt | knocked back | painted |  |
 | defeat | down on one knee | painted |  |
+
+## TINKER (`tinker`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | bobbing, legs shuffling | painted |  |
+| run | scuttling fast | painted |  |
+| crouch | squashed low, lens red (the tell) | painted |  |
+| hop | legs tucked, in the air | painted |  |
+| dazed | on its back, legs kicking | painted |  |
+
+## LAMPLIGHTER (`lamplighter`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | swaying, the lamp swinging a little | painted |  |
+| aim | lamp lowered and burning red (the tell) | painted |  |
+| fire | lamp white-hot, recoiling | painted |  |
+| dazed | slumped, the lamp guttering | painted |  |
+
+## BELLOWS (`bellows`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | breathing slowly | painted |  |
+| inhale | swelling up, eyes red (the tell) | painted |  |
+| blow | squeezed flat, blasting | painted |  |
+| dazed | deflated, wheezing | painted |  |
+
+## ANVIL (`anvil`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | planted, hammer resting on its shoulder | painted |  |
+| walk | stomping | painted |  |
+| raise | hammer high, eye red (the tell) | painted |  |
+| slam | hammer down on the floor | painted |  |
+| dazed | staggered, the plate dented | painted |  |

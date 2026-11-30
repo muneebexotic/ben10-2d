@@ -105,6 +105,13 @@ export function spawnEntities(scene: Phaser.Scene, level: LevelData, droneWorld:
         out.drones.push(new Drone(scene, droneWorld, e.x * TILE + TILE / 2, e.y * TILE - brain.body.height / 2, brain));
         break;
       }
+      case 'lantern': {
+        if (behind(e.x)) break;
+        // The Lantern's machines stand on row y; a lamplighter or a bellows faces where the level says.
+        const brain = createBrain(e.kind, { facing: e.facing });
+        out.drones.push(new Drone(scene, droneWorld, e.x * TILE + TILE / 2, e.y * TILE - brain.body.height / 2, brain));
+        break;
+      }
       case 'circus': {
         if (behind(e.x)) break;
         // Walkers and boxes stand on row y; balloon hounds float in row y.
