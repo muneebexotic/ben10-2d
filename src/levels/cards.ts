@@ -90,6 +90,13 @@ export const CARDS: readonly CardInfo[] = [
   // Bramble's vine cards in the older chapters (after Chapter 10).
   { id: 'ch2-card-vine', number: 74, name: 'HIGH WIRE HIDEKI', flavour: 'WARMS UP HANGING FROM NEON SIGNS. THE SIGN COMPANY WOULD LIKE A WORD.', color: 0x5ac84a, holo: true },
   { id: 'ch6-card-clockwork', number: 75, name: 'CLOCKWORK KHALID', flavour: 'WINDS THE TOWER CLOCK BY HAND EVERY HOUR. NOBODY ASKED HIM TO.', color: 0xc89a3a, holo: true },
+  // Chapter 11, the Lantern.
+  { id: 'ch11-card-hull', number: 76, name: 'HULL PLATE HAMISH', flavour: 'RIVETED INTO HIS OWN COSTUME. HAS NOT TAKEN IT OFF SINCE 1987.', color: 0x6c7cae },
+  { id: 'ch11-card-coolant', number: 77, name: 'COLD SNAP CORAL', flavour: 'TRAINS IN A COOLANT TANK. CLAIMS IT IS GOOD FOR THE SKIN.', color: 0x4ab8a8 },
+  { id: 'ch11-card-vent', number: 78, name: 'TINY TOMASZ', flavour: 'ENTERS THE RING THROUGH THE AIR VENT. HAS NEVER ONCE USED A DOOR.', color: 0x9a8ab8 },
+  { id: 'ch11-card-ring', number: 79, name: 'FURNACE FIONNUALA', flavour: 'SWINGS OVER A FURNACE TO WARM UP. THE REFEREE STAYS WELL BACK.', color: 0xff8a3a, holo: true },
+  { id: 'ch11-card-crane', number: 80, name: 'CRANE GAME CRISPIN', flavour: 'PICKS HIS OPPONENTS UP WITH A CLAW. DROPS THEM AT THE LAST SECOND.', color: 0xe0ac52 },
+  { id: 'ch11-card-leap', number: 81, name: 'STARSHOT SUNNIVA', flavour: 'HER ENTRANCE IS FIRED FROM A CANNON ACROSS A HOLLOW WORLD. ON TIME, EVERY TIME.', color: 0xfff0b0, holo: true },
 ];
 
 export function cardInfo(id: string): CardInfo | undefined {

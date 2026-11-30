@@ -304,6 +304,32 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'cp-starfall', label: 'STARFALL' },
     ],
   },
+  {
+    id: 'ch11',
+    chapter: 11,
+    name: 'SELF-DESTRUCT',
+    theme: 'lantern',
+    parTimeMs: 720_000,
+    look: 'hd',
+    cards: [
+      { id: 'ch11-card-hull' },
+      { id: 'ch11-card-coolant' },
+      { id: 'ch11-card-vent' },
+      { id: 'ch11-card-ring' },
+      { id: 'ch11-card-crane' },
+      { id: 'ch11-card-leap' },
+    ],
+    checkpoints: [
+      { id: 'cp-shell', label: 'THE SHELL' },
+      { id: 'cp-gate', label: 'THE GATE' },
+      { id: 'cp-inner', label: 'THE INNER WALL' },
+      { id: 'cp-furnaces', label: 'THE FURNACES' },
+      { id: 'cp-heart', label: 'THE HEART' },
+      { id: 'cp-longwatch', label: 'LONGWATCH' },
+      { id: 'cp-turning', label: 'THE TURNING' },
+      { id: 'cp-lightsout', label: 'LIGHTS OUT' },
+    ],
+  },
 ];
 
 /** The manifest entry a level's data should produce (the test compares them). */

@@ -190,6 +190,11 @@ const AMBIENT: Record<AmbientKind, number> = {
   vault: LIGHTING.ambientVault,
   spine: LIGHTING.ambientSpine,
   forge: LIGHTING.ambientForge,
+  shell: LIGHTING.ambientShell,
+  inner: LIGHTING.ambientInner,
+  void: LIGHTING.ambientVoid,
+  heart: LIGHTING.ambientHeart,
+  ring: LIGHTING.ambientRing,
 };
 
 

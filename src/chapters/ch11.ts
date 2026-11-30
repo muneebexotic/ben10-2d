@@ -1,0 +1,52 @@
+import { CHAPTER_11, LANTERN_GATE_X } from '../levels/chapter11';
+import { LanternWorld } from '../scenes/level/lantern/world/LanternWorld';
+import { AnvilBrain, BellowsBrain, LamplighterBrain, TinkerBrain } from '../entities/enemies/lantern/brains';
+import { LANTERN_ANIMS, LANTERN_ASSETS } from '../scenes/preload/cartoon/lantern/lanternSheets';
+import { enterLantern } from '../scenes/level/lantern/presentation';
+import { loadCutouts } from '../scenes/preload/cartoon/cutout/cutout';
+import { BEN_FRAMES } from '../scenes/preload/cartoon/cutout/benFrames';
+import { GWEN_FRAMES } from '../scenes/preload/cartoon/cutout/gwenFrames';
+import { MAX_FRAMES } from '../scenes/preload/cartoon/cutout/maxFrames';
+import { HEATBLAST_FRAMES } from '../scenes/preload/cartoon/cutout/heatblastFrames';
+import { FOURARMS_FRAMES } from '../scenes/preload/cartoon/cutout/fourarmsFrames';
+import { XLR8_FRAMES } from '../scenes/preload/cartoon/cutout/xlr8Frames';
+import { WILDMUTT_FRAMES } from '../scenes/preload/cartoon/cutout/wildmuttFrames';
+import { STINKFLY_FRAMES } from '../scenes/preload/cartoon/cutout/stinkflyFrames';
+import { UPGRADE_FRAMES } from '../scenes/preload/cartoon/cutout/upgradeFrames';
+import { DIAMONDHEAD_FRAMES } from '../scenes/preload/cartoon/cutout/diamondheadFrames';
+import { GREYMATTER_FRAMES } from '../scenes/preload/cartoon/cutout/greymatterFrames';
+import { RIPJAWS_FRAMES } from '../scenes/preload/cartoon/cutout/ripjawsFrames';
+import { HUD_ICONS } from '../scenes/preload/cartoon/cutout/hudIcons';
+import { HUD_PROPS } from '../scenes/preload/cartoon/cutout/hudProps';
+import { FAMILY_PORTRAITS } from '../scenes/preload/cartoon/cutout/familyPortraits';
+import { MANOR } from '../systems/audio/tracks/karachi';
+import { MINE } from '../systems/audio/tracks/bounty';
+import type { ChapterModule } from './types';
+
+/** Where THE HEART starts (tiles): its plating and light. */
+const HEART_X = 252;
+
+/** Chapter 11, Self-Destruct: the Lantern, in 3D around the lane (HD). */
+export const CHAPTER: ChapterModule = {
+  level: CHAPTER_11,
+  // The family and the older aliens frame by frame from the drawings the game already has; Chapter 11's own cast
+  // (the Lantern's machines, LONGWATCH) is painted in code, and its world is three.js.
+  prepare: () => loadCutouts([BEN_FRAMES, GWEN_FRAMES, MAX_FRAMES, HEATBLAST_FRAMES, FOURARMS_FRAMES, XLR8_FRAMES, WILDMUTT_FRAMES, STINKFLY_FRAMES, UPGRADE_FRAMES, DIAMONDHEAD_FRAMES, GREYMATTER_FRAMES, RIPJAWS_FRAMES, HUD_ICONS, HUD_PROPS, FAMILY_PORTRAITS]),
+  enter: (scene) => {
+    enterLantern(scene, LANTERN_ANIMS);
+  },
+  backdrop: (scene, level, world) => {
+    // The 3D world draws the ground; the tile layer stays for collision.
+    world.layer.setVisible(false);
+    return new LanternWorld(scene, level, LANTERN_GATE_X, HEART_X);
+  },
+  art: [{ assets: LANTERN_ASSETS, anims: LANTERN_ANIMS }],
+  brains: {
+    tinker: () => new TinkerBrain(),
+    lamplighter: (o) => new LamplighterBrain(o),
+    bellows: (o) => new BellowsBrain(o),
+    anvil: (o) => new AnvilBrain(o),
+  },
+  tracks: { manor: MANOR, mine: MINE },
+  track: () => 'manor',
+};

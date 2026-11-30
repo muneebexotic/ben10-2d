@@ -54,7 +54,7 @@ export type GearKind = 'crabbot' | 'sentry';
  * the palace's enchanted armor, Hex's illusions (ground), stone gargoyles and bewitched kites (flying).
  */
 export type MagicKind = 'rockling' | 'golem' | 'armor' | 'illusion' | 'gargoyle' | 'kite';
-export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind | KeepKind;
+export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind | KeepKind | LanternKind;
 export type Density = 'sparse' | 'normal' | 'frequent';
 export type FormFilter = 'any' | 'human' | 'alien';
 
@@ -238,6 +238,10 @@ export type EntitySpawn =
    * how far (tiles) he walks each way from his post (0: he stands his post).
    */
   | { type: 'keep'; kind: KeepKind; x: number; y: number; facing?: 1 | -1; patrol?: number }
+  /** Chapter 11: one of the Lantern's machines, standing on row y (a lamplighter can face where the level says). */
+  | { type: 'lantern'; kind: LanternKind; x: number; y: number; facing?: 1 | -1 }
+  /** Chapter 11: THE LEAP's launch tube. Standing in it fires Ben along an arc to land at (toX, toY) (tiles, feet). */
+  | { type: 'launcher'; id: string; x: number; y: number; toX: number; toY: number }
   /** A torch (Chapter 10): on a wall bracket at row y, or on a post standing on row y. Any hit snuffs it; guards relight it. */
   | { type: 'torch'; id: string; x: number; y: number; look: 'wall' | 'post' }
   /** Somewhere to hide (Chapter 10): standing still in it, guards can't see Ben. `w` tiles wide from x, its foot on row y. */
@@ -252,6 +256,9 @@ export type EntitySpawn =
 
 /** Chapter 10's knights: the guards, the shieldbearers, the arbalists on the walls, the empty armour in the alcoves (all original). */
 export type KeepKind = 'squire' | 'shieldbearer' | 'arbalist' | 'sentinel';
+
+/** Chapter 11's machines (the Lantern's own): tinkers, lamplighters, bellows and anvils. */
+export type LanternKind = 'tinker' | 'lamplighter' | 'bellows' | 'anvil';
 
 /** Chapter 9's lamps: a trail lantern on a post, a house lamp, a cave work light, the observatory's brass lamps. */
 export type LampLook = 'trail' | 'house' | 'cave' | 'brass';
@@ -444,7 +451,8 @@ export type AmbientKind =
   | 'jetty' | 'descent' | 'docking' | 'flooded' | 'reactor' | 'blackout7' | 'opensea' | 'pumphall' | 'containment' | 'moonpool'
   | 'boardwalk' | 'midway' | 'funhouse' | 'mirrors' | 'backstage' | 'bigtop'
   | 'coastroad' | 'hillpath' | 'house' | 'parlour' | 'rootcellar' | 'cave' | 'observatory' | 'dome'
-  | 'cliff' | 'causeway' | 'bailey' | 'cloister' | 'hall' | 'vault' | 'spine' | 'forge';
+  | 'cliff' | 'causeway' | 'bailey' | 'cloister' | 'hall' | 'vault' | 'spine' | 'forge'
+  | 'shell' | 'inner' | 'void' | 'heart' | 'ring';
 
 export interface AmbientZone {
   x: number;
@@ -454,9 +462,9 @@ export interface AmbientZone {
 }
 
 /** Visual set: the night forest, the Omnitrix's training simulation, the desert highway at sundown, the museum at night, downtown and under it, or a ghost town and its mine. */
-export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory' | 'keep';
+export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory' | 'keep' | 'lantern';
 
-export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra' | 'ironcrown';
+export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra' | 'ironcrown' | 'longwatch';
 
 /** Interior back walls (museum halls and lab; the arcade, the laser tag arena, the subway, its tunnels and the substation; Silver Spur's saloon, jail and hotel, the mine, its crystal cavern and shafts). */
 export type InteriorWall =
@@ -556,6 +564,8 @@ export interface StoryPlan {
   vesper?: VesperPlan;
   /** Chapter 10: Ravenspire Keep's set pieces. */
   keep?: KeepPlan;
+  /** Chapter 11, the Lantern. */
+  lantern?: LanternPlan;
 }
 
 /** Chapter 10's set pieces, in the order they play. Positions are tiles. */
@@ -684,6 +694,7 @@ export interface BountyPlan {
     pillarX: number;
     towerX: number;
   };
+
 }
 
 export interface LevelData {
@@ -722,4 +733,15 @@ export interface LevelData {
    */
   wilds?: ReadonlyArray<{ from: number; to: number }>;
   story?: StoryPlan;
+}
+
+/**
+ * Chapter 11, the Lantern (tiles): where the skiff berths at the dock; the gate through the shell (crossing
+ * `triggerX` plays the reveal); THE LEAP's tube; THE HEART's rooms (their gates shut until their machines are down).
+ */
+export interface LanternPlan {
+  dock: { skiffX: number; floor: number };
+  gate: { x: number; triggerX: number; floor: number };
+  leap: { x: number; floor: number };
+  rooms: ReadonlyArray<{ id: string; from: number; to: number; gateL: number; gateR: number; floor: number }>;
 }

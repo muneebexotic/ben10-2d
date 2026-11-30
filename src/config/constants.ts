@@ -154,6 +154,12 @@ export const LIGHTING = {
   ambientVault: 0x4e7488,
   ambientSpine: 0x56708a,
   ambientForge: 0x8a6a6a,
+  // Chapter 11, the Lantern: cold starlight on the shell's outside; inside, the captive star's warm light everywhere.
+  ambientShell: 0x8a94c4,
+  ambientInner: 0xeadcc4,
+  ambientVoid: 0xe0d4bc,
+  ambientHeart: 0xf2e2c2,
+  ambientRing: 0xe4d2b2,
   ambientBlendMs: 900,
 } as const;
 
