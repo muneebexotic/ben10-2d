@@ -392,11 +392,12 @@ export class RicochetAbilities implements FormAbilities {
     h.heavy = true;
     h.stunMs = S.stunMs;
     h.roll = true;
-    combat.blast(player.x + player.facing * 14, player.y - BALL_R, S.radius, h, true);
+    const hits = combat.blast(player.x + player.facing * 14, player.y - BALL_R, S.radius, h, true);
     fx.burst('spark', player.x, player.y - BALL_R, 12);
     fx.popText(player.x, player.y - 40, 'STRIKE!', C.seam);
     fx.shake(FX.shakeLight, 120);
     ctx.sfx(bowlingRush, 1);
+    ctx.notify(hits > 0 ? 'swapStrike' : 'swap');
   }
 
   onExit(ctx: AbilityContext): void {

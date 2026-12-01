@@ -206,3 +206,19 @@ describe("Diamondhead's platforms", () => {
     expect(rig.rec.platformsLetGo).toHaveLength(2);
   });
 });
+
+describe('swap-in moves', () => {
+  it('every form that arrives with a hit reports it, so the HUD says SWAP STRIKE! (Ricochet and Bramble never did)', () => {
+    for (const a of allAliens()) {
+      const rig = new AbilityRig(a.id);
+      rig.blastHits = () => 2;
+      rig.meleeHits = () => 2;
+      rig.run(100);
+      rig.abilities.onSwapIn?.(rig.ctx);
+      rig.run(600);
+      // Stinkfly's arrival is a spray of shots (they land later, on their own); everyone else knows at once.
+      if (a.id === 'stinkfly') expect(rig.count('swap'), a.id).toBe(1);
+      else expect(rig.count('swapStrike'), a.id).toBeGreaterThanOrEqual(1);
+    }
+  });
+});

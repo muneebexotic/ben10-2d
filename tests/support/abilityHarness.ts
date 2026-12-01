@@ -117,6 +117,8 @@ export class AbilityRig {
   inputEnabled = true;
   /** What every melee and blast reports back (how many targets it hit). */
   meleeHits: (area: Rect, hit: Hit) => number = () => 0;
+  /** What every blast reports back. */
+  blastHits: (radius: number, hit: Hit) => number = () => 0;
   solid: (x: number, y: number) => boolean = () => false;
   readonly rec: Recorded = { melee: [], blasts: [], shots: [], hitStops: [], pops: [], notes: [], sounds: 0, platformsBroken: [], platformsLetGo: [] };
   readonly form: FormDefinition;
@@ -151,18 +153,18 @@ export class AbilityRig {
       aimAssist: (_x, _y, angle) => angle,
       blast: (x, y, radius, hit) => {
         rec.blasts.push({ x, y, radius, hit: { ...hit } });
-        return 0;
+        return rig.blastHits(radius, hit);
       },
       mark: () => 0,
       markedPoints: () => [],
-      strikeMarked: () => 0,
+      strikeMarked: (_key, hit) => rig.meleeHits({ x: 0, y: 0, w: 0, h: 0 }, hit),
       groundWave: () => {},
       lift: () => null,
       hurl: () => {},
       gas: () => {},
       hack: () => null,
       analyze: () => null,
-      analyzeAround: () => 0,
+      analyzeAround: (_x, _y, radius) => rig.blastHits(radius, { damage: 0, kind: 'melee', x: 0, y: 0, knockback: 0 }),
     };
     const noop = () => {};
     const fx: FxApi = {

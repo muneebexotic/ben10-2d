@@ -259,12 +259,13 @@ export class BrambleAbilities implements FormAbilities {
     h.stunMs = SI.stunMs;
     h.ambush = undefined;
     h.snag = undefined;
-    combat.blast(player.x, player.y - 10, SI.radius, h, true);
+    const hits = combat.blast(player.x, player.y - 10, SI.radius, h, true);
     if (player.grounded) fx.spikes(player.x, player.y, SI.radius, C.vine);
     fx.burst('leaf', player.x, player.y - 12, 14);
     fx.popText(player.x, player.y - 40, 'THORNS!', C.mossLight);
     fx.shake(FX.shakeLight, 120);
     ctx.sfx(thornBurst, 1);
+    ctx.notify(hits > 0 ? 'swapStrike' : 'swap');
   }
 
   onExit(ctx: AbilityContext): void {
