@@ -16,8 +16,8 @@
 //   npm run qa -- --parts=aliens       the alien pass (scripts/qa/aliens.mjs): every form through every move, form
 //                                      changes mid-move, the wind-up races, and every form at checkpoints of every
 //                                      chapter (--aliens=heatblast,xlr8 and --levels=ch7 narrow it,
-//                                      --alien-parts=demos,changes,races,chapters picks sections); on a touch
-//                                      size (--sizes=phone) it runs the touch section instead: real multi-touch
+//                                      --alien-parts=demos,changes,races,chapters picks sections); on the first
+//                                      touch size (phone, by default) it runs the touch section: real multi-touch
 //                                      for every form's holds and stick variants, and the Gwen button
 //   npm run qa -- --out=<dir>          results somewhere else (run sizes in parallel)
 //   npm run qa -- --dist=<dir>         build into (or serve) another directory than .qa-dist
@@ -665,7 +665,9 @@ async function main() {
       }
       if (args.fuzz && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await fuzz(s, Number(args.seconds ?? 15))));
       if ((args.fuzz || parts.has('bosses')) && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await bossFights(s)));
-      if (parts.has('aliens') && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await alienPass(s, args, installFreezeWatch)));
+      // The alien pass on the first size, and its touch section on the first touch size (phone, by default).
+      const firstTouch = sizes.find((n) => SIZES[n].hasTouch);
+      if (parts.has('aliens') && (size === sizes[0] || size === firstTouch || args['fuzz-all'])) report.fuzz.push(...(await alienPass(s, args, installFreezeWatch)));
       report.issues.push(...s.issues);
       report.errors.push(...s.errors.map((e) => ({ size, ...e })));
       await s.close();
