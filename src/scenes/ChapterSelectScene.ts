@@ -453,7 +453,8 @@ export class ChapterSelectScene extends Phaser.Scene {
   private celebrate(index: number, firstClear: boolean): void {
     const card = this.cards[index];
     const stamp = pixelText(this, 0, -6, firstClear ? 'CLEARED!' : 'COMPLETE!', { scale: 3, originX: 0.5, originY: 0.5, color: PALETTE.gold });
-    stamp.setAngle(-10).setScale(3).setAlpha(0);
+    // A stamp is meant to sit over the card for a moment: the QA text check doesn't count it as an overlap.
+    stamp.setAngle(-10).setScale(3).setAlpha(0).setData('overlay', true);
     card.root.add(stamp);
     this.time.delayedCall(350, () => {
       playSfx('stamp');

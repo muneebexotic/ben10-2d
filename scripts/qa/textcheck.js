@@ -141,6 +141,8 @@
         const a = hud[i];
         const c = hud[j];
         if (a.o.text === c.o.text) continue;
+        // A stamp drawn over a card on purpose (setData('overlay', true)) for a moment.
+        if (a.o.getData?.('overlay') || c.o.getData?.('overlay')) continue;
         if (game.scene.getIndex(a.scene) < modalAt || game.scene.getIndex(c.scene) < modalAt) continue;
         if (overlaps(a.r, c.r)) add('overlap', a.scene, a.o, `overlaps "${String(c.o.text).replace(/\n/g, ' / ').slice(0, 40)}" (${c.scene.sys.settings.key})`);
       }
