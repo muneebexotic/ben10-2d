@@ -84,8 +84,8 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 
 ### Act 4: The Omnitrix
 - **Ch 10, The Iron Vigil:** castle infiltration, stealth sections. Unlock Bramble. (An original order of knights and an original alien: see the Chapter 10 plan.)
-- **Ch 11, Self-Destruct:** the Omnitrix starts a countdown that could destroy the universe. Race to find its creator, Azmuth. *Set piece: every transformation is random.*
-- **Ch 12, Vilgax:** multi-phase final boss. Kevin forced into an uneasy team-up. Way Big unlocks for the last phase. *Set piece: kaiju-scale fight.*
+- **Ch 11, Self-Destruct:** the Omnitrix starts a countdown that could destroy the universe. Race to find its makers in the Lantern, a hollow world round a star. *Set piece: every transformation is random.* (An original cast, and the game's first chapter in 3D: see the Chapter 11 plan.)
+- **Ch 12, Vilgax:** at the Lantern, where his fleet followed the watch's broadcast. Multi-phase final boss. Kevin forced into an uneasy team-up. Way Big unlocks for the last phase. *Set piece: kaiju-scale fight.*
 
 ### Post-game
 - Secret Ben 10,000 future chapter
@@ -568,9 +568,9 @@ Act 4 is about the watch itself. Act 3 ended with it counting down (SELF-DESTRUC
 
 **Achievements:** NOT EVEN A WHISPER (from the causeway to the vault without an alarm), NIGHTY NIGHT (10 takedowns in one run), WAS THAT BUSH ALWAYS THERE? (a guard walks right past Bramble rooted as a shrub), DISARMED (tear IRONCROWN's shield away).
 
-### Chapter 11: Self-Destruct (plan, awaiting the owner's approval)
+### Chapter 11: Self-Destruct
 
-Not built yet. The calls this plan needs are in IDEAS.md ("From Chapter 11's plan"); the plan as the owner reviews it: https://claude.ai/artifact/NQZTZcS7LJiCLeGzmvZaDN.
+Built (Milestone 4 part 10, history/milestone-4-part-10-chapter-11.md). The owner handed the plan's calls over and they were taken as planned (DECISIONS.md, "Act 4 / Chapter 11"); what changed in the build is noted below. The plan as first reviewed: https://claude.ai/artifact/NQZTZcS7LJiCLeGzmvZaDN.
 
 **Played in 3D.** Chapters 11 and 12 play on the same lane as Chapters 1-10, inside a three.js world.
 - **One canvas.** three.js draws into Phaser's own WebGL context from `Extern` objects: the world under the lane, a foreground pass over it, then Phaser's HUD on top, in one frame. A two-canvas stack would need Phaser's canvas see-through, which is fixed at boot (`alpha: false`) and would change every chapter.
@@ -629,7 +629,7 @@ Not built yet. The calls this plan needs are in IDEAS.md ("From Chapter 11's pla
 
 **Achievements:** FLIGHT SCHOOL (THE CROSSING without a scratch), RANDOM ACCESS (THE HEART without a hit), FIVE IN A ROOM (five forms in one room of THE HEART), LIGHTS OUT (LONGWATCH's last stage without a hit).
 
-**Build order** (each stage played, screenshotted against Chapter 10 and benched before the next): (1) the 3D layer with no chapter content: WebGL 2 for the whole game and three.js pinned, each in its own commit with the full bench, qa and fuzz; `src/three/`, `LaneMap`, the actor placement pass, `window.__three`, a test room at `?level=three-test` in the bench and the autobench, done when it holds 60 fps on the owner's phone; (2) the greybox; (3) THE CROSSING; (4) THE HEART; (5) LONGWATCH; (6) the look (the Lantern made in code: toon shading, outlines on hero objects, the star and sky in shaders, the Thousand as an instanced swarm); (7) the finish. If it runs long, cut THE LEAP (a lift ride instead), then the corner swings (a whip pan), then the outlines.
+**Built in this order** (each stage played headless and screenshotted): (1) the 3D layer with no chapter content: WebGL 2 for the whole game and three.js pinned, each in its own commit with the full bench, qa and fuzz; `src/three/`, `LaneMap`, the actor placement pass, `window.__three`, a test room at `?level=three-test` in the bench and the autobench, done when it holds 60 fps on the owner's phone; (2) the greybox; (3) THE CROSSING; (4) THE HEART; (5) LONGWATCH; (6) the look (the Lantern made in code: toon shading, outlines on hero objects, the star and sky in shaders, the Thousand as an instanced swarm); (7) the finish. Cut in the build: the corner swings (the eye's other moves do that job) and the outlines (toon shading alone). THE LEAP was built. In THE CROSSING Ben rides below deck (the prow glows in his form's colour) and every form gets the same guard.
 
 ## Difficulty
 

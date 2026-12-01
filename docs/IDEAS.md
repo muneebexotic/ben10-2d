@@ -202,12 +202,19 @@ Still open:
 - **A SHADOW RUN leaderboard** across players (needs a server; the run's line is in SHARE SCORE's text for now).
 - **Vine cards in Chapters 1, 3, 4 and 5** where a ring fits the place (Chapter 3's museum atrium, Chapter 5's mine shaft).
 
-### From Chapter 11's plan (awaiting the owner's call)
+### From Chapter 11's plan
 
-The plan is in GAME_DESIGN.md ("Chapter 11: Self-Destruct"); nothing is built until these are answered.
+The owner handed these calls over ("do as you wish"); all five were taken as planned and built (history/milestone-4-part-10-chapter-11.md):
 
 - **The maker is an original character, THE THOUSAND** (a swarm of tiny lights that think as one), not the show's. Chapters 7-10 made their new casts original and Act 4's rules say new characters are the game's own; the one-line outline under "Story" names the show's character, so this changes it.
 - **The ride is the Vigil's skiff** (the lifeboat of the starship under Ravenspire), paying off IRONCROWN's oath in the cold open.
 - **The makers ride inside LONGWATCH's lamp,** so beating the Lantern's watchman is how Ben finds them.
 - **Chapter 12 starts at the Lantern:** Chapter 11 ends with Vilgax's fleet arriving there (it followed the watch's broadcast), which sets where Chapter 12 happens.
 - **The whole game moves to a WebGL 2 context** (three.js needs it). A spike drew the title and Chapters 5, 6, 7 and 10 the same as on WebGL 1; a browser that refuses WebGL 2 keeps WebGL 1 and Chapters 11-12 draw a flat backdrop instead of the 3D world.
+
+Still open, from Chapter 11:
+
+- **The owner's recordings for Chapter 11** (the shell, the inner wall, THE CROSSING, THE HEART, LONGWATCH) and turnarounds of the skiff and LONGWATCH, if wanted: models could replace the code-made ones through the world's props.
+- **Per-form ride specials in THE CROSSING** (Heatblast's rocket, Diamondhead's shield...) like THE DEEP DIVE's, instead of one shared guard.
+- **The camera swinging round corners** (cut from the plan): the lane bending through the Lantern, the 2D lane drawn on a card in 3D for the second the camera turns.
+- **A CROSSING score run** with a share line and a best per difficulty, like the SHADOW RUN.
