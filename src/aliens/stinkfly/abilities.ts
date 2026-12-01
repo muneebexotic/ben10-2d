@@ -4,7 +4,7 @@ import { PALETTE } from '../../config/palette';
 import type { AbilityContext, FormAbilities, ShotSpec } from '../types';
 import { STINKFLY_COLORS as C } from './art';
 import { buzz, slimeSpit, stinkVent, takeoff } from './audio';
-import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
+import { approach, chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const FL = STINKFLY.flight;
 const SL = STINKFLY.slime;
@@ -52,8 +52,10 @@ export class StinkflyAbilities implements FormAbilities {
       this.flying = false;
       this.stamina = Math.min(1, this.stamina + dt / 1000 / FL.refillSeconds);
     }
+    // In the water he swims: the wings fold (no buzzing, no stamina spent, no gliding on a stroke).
+    if (player.swimming) this.flying = false;
     if (this.flying) this.fly(ctx, dt);
-    this.gliding = !this.flying && !player.grounded && ctx.inputEnabled && controls.jumpHeld && player.vy > 0;
+    this.gliding = !this.flying && !player.grounded && !player.swimming && ctx.inputEnabled && controls.jumpHeld && player.vy > 0;
     if (this.gliding && chance(0.3)) ctx.fx.trail('slime', player.x - player.facing * 8, player.centerY + 4);
 
     if (ctx.inputEnabled && controls.attackHeld && repeatReady(ctx.now, this.fireReadyAt)) this.spit(ctx, dt);
@@ -86,7 +88,7 @@ export class StinkflyAbilities implements FormAbilities {
     let vy = player.vy;
     if (diving) vy = Math.min(FL.diveSpeed, vy + FL.riseAccel * 1.5 * s);
     else if (flapping) vy = Math.max(-FL.riseSpeed, vy - FL.riseAccel * s);
-    else vy += (FL.hoverSink - vy) * Math.min(1, 8 * s);
+    else vy = approach(vy, FL.hoverSink, FL.hoverEase);
     player.setVelocityY(vy);
     if (!diving) this.stamina -= (s / FL.staminaSeconds) * (flapping ? 1 : FL.hoverCost);
     if (this.stamina <= 0) {

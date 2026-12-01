@@ -42,6 +42,8 @@ export const STINKFLY = {
     diveSpeed: 260,
     /** Not flapping and not diving: hover, sinking slowly. */
     hoverSink: 28,
+    /** How much of the way to that slow sink he eases each 60 Hz frame. */
+    hoverEase: 8 / 60,
     /** Out of stamina (or tired): wings spread, falling slowly. */
     glideMaxFall: 105,
     /** Hovering costs less than climbing. */

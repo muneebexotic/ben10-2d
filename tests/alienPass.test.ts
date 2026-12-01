@@ -146,3 +146,31 @@ describe('blocked hits', () => {
     expect(hits).toBe(1);
   });
 });
+
+describe('Stinkfly in the water', () => {
+  it('flying into the water ends the flight: no wings, buzzing or stamina spent while he swims', () => {
+    const rig = new AbilityRig('stinkfly');
+    rig.run(200);
+    // Jump, then jump again in the air: flight.
+    rig.hold({ jump: true });
+    rig.player.launch(-300);
+    rig.step();
+    expect(rig.abilities.tryAirJump?.(rig.ctx)).toBe(true);
+    rig.run(100);
+    expect(rig.abilities.animOverride?.()).toBe('fly');
+    // Into a tank: he swims now.
+    rig.player.swimming = true;
+    rig.player.submerged = true;
+    const sounds = rig.rec.sounds;
+    const stamina = rig.abilities.meter?.()?.value ?? 0;
+    for (let i = 0; i < 120; i++) {
+      rig.hold({ jump: i % 20 < 10 });
+      rig.step();
+    }
+    expect(rig.abilities.gravityScale?.(rig.ctx) ?? null).toBeNull();
+    expect(rig.abilities.animOverride?.() ?? null).toBeNull();
+    expect(rig.rec.sounds).toBe(sounds);
+    expect(rig.abilities.meter?.()?.value ?? 0).toBeGreaterThanOrEqual(stamina);
+    expect(rig.rec.pops).not.toContain('TIRED!');
+  });
+});
