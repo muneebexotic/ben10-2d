@@ -35,6 +35,8 @@ export class LanternSystems implements SetPiece {
   private warned = false;
   private pulseLight = 0;
   private gusted = false;
+  /** When a form the gust can't move may say NOT BUDGING! again (story ms). */
+  private budgeSayAt = 0;
   private readonly launcher: LaunchSpawn | null;
   private launchHeld = 0;
   private flying = false;
@@ -138,7 +140,12 @@ export class LanternSystems implements SetPiece {
     const x0 = dir > 0 ? x : x - length;
     if (p.x < x0 || p.x > x0 + length || Math.abs(p.centerY - y) > height / 2 + 8) return;
     if (CH11_STORY.heavyForms.includes(p.form.id) || p.cloaked) {
-      if (Math.random() < 0.05) this.kit.fx.popText(p.x, p.y - 34, 'NOT BUDGING!', 0xffd88a);
+      // Now and then while the gust blows (on a timer: the bellows call every frame, at any refresh rate).
+      const now = this.kit.now();
+      if (now >= this.budgeSayAt) {
+        this.budgeSayAt = now + CH11_STORY.notBudgingEveryMs;
+        this.kit.fx.popText(p.x, p.y - 34, 'NOT BUDGING!', 0xffd88a);
+      }
       return;
     }
     this.gusted = true;

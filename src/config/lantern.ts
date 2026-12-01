@@ -169,6 +169,8 @@ export const CH11_STORY = {
   ] as ReadonlyArray<{ from: number; ms: number }>,
   /** Forms too heavy for a bellows' gust (Bramble rooted is too: he's cloaked). */
   heavyForms: ['fourarms', 'diamondhead'] as readonly string[],
+  /** ...and one of them standing in a gust says NOT BUDGING! this often (ms). */
+  notBudgingEveryMs: 400,
   /** The gate's reveal: how long the camera holds pulled back (ms) before it eases home, and how far it zooms out. */
   revealMs: 4200,
   revealZoom: 1,
