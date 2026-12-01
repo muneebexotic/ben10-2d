@@ -2,6 +2,7 @@ import { DIAMONDHEAD } from '../../config/aliens/diamondhead';
 import { FX } from '../../config/constants';
 import type { Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities, ShotSpec } from '../types';
+import { nextRepeat, repeatReady } from '../../systems/Pacing';
 import { DIAMONDHEAD_COLORS as C } from './art';
 import { crystalChime, platformGrow, shardShot, shieldClang, shieldUp, spikeBurst } from './audio';
 
@@ -67,12 +68,12 @@ export class DiamondheadAbilities implements FormAbilities {
     }
     this.updateShield(ctx, dt);
     if (this.shielding) return;
-    if (ctx.inputEnabled && controls.attackHeld && ctx.now >= this.fireReadyAt) this.shoot(ctx);
+    if (ctx.inputEnabled && controls.attackHeld && repeatReady(ctx.now, this.fireReadyAt)) this.shoot(ctx, dt);
   }
 
   // ------------------------------------------------------------ Shards
 
-  private shoot(ctx: AbilityContext): void {
+  private shoot(ctx: AbilityContext, dt: number): void {
     const { player, controls, combat, fx } = ctx;
     this.volleys++;
     const fan = this.volleys % S.fanEvery === 0;
@@ -84,7 +85,7 @@ export class DiamondheadAbilities implements FormAbilities {
     angle = combat.aimAssist(mx, my, angle, S.assistConeDeg * DEG, S.assistRange);
     const spreads = fan ? [-S.fanDeg, 0, S.fanDeg] : [0];
     for (const d of spreads) combat.shoot(SHARD, mx, my, angle + d * DEG);
-    this.fireReadyAt = ctx.now + S.cooldownMs;
+    this.fireReadyAt = nextRepeat(this.fireReadyAt, ctx.now, S.cooldownMs, dt);
     this.shootAnimLeft = 150;
     fx.flash(mx, my, C.glow, fan ? 14 : 9, 110);
     fx.burst('crystal', mx, my, fan ? 6 : 3);

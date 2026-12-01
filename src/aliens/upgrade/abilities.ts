@@ -5,7 +5,7 @@ import { PALETTE } from '../../config/palette';
 import { PLAYER } from '../../config/player';
 import type { Rect } from '../../entities/types';
 import type { Controls } from '../../systems/InputMap';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 import type { AbilityContext, FormAbilities, MachineHandle } from '../types';
 import { UPGRADE_COLORS as C } from './art';
 import { empSplash, laserTriple, laserZap, mergeIn, mergeMachine, mergeOut } from './audio';
@@ -60,18 +60,18 @@ export class UpgradeAbilities implements FormAbilities {
       return;
     }
     this.tryMerge(ctx);
-    if (!this.gliding) this.updateLaser(ctx);
+    if (!this.gliding) this.updateLaser(ctx, dt);
   }
 
   // ------------------------------------------------------------ Eye laser
 
-  private updateLaser(ctx: AbilityContext): void {
+  private updateLaser(ctx: AbilityContext, dt: number): void {
     const { controls } = ctx;
-    if (!ctx.inputEnabled || !(controls.attackHeld || controls.attackPressed) || ctx.now < this.nextShotAt) return;
-    this.fire(ctx);
+    if (!ctx.inputEnabled || !(controls.attackHeld || controls.attackPressed) || !repeatReady(ctx.now, this.nextShotAt)) return;
+    this.fire(ctx, dt);
   }
 
-  private fire(ctx: AbilityContext): void {
+  private fire(ctx: AbilityContext, dt: number): void {
     const { player, controls, fx } = ctx;
     this.shots++;
     const triple = this.shots % L.tripleEvery === 0;
@@ -90,7 +90,7 @@ export class UpgradeAbilities implements FormAbilities {
       hits += this.beam(ctx, ox, oy, angle, triple ? L.tripleDamage : L.damage, key, triple ? 2 : 1.5);
     }
     this.lastShotAt = ctx.now;
-    this.nextShotAt = ctx.now + L.intervalMs;
+    this.nextShotAt = nextRepeat(this.nextShotAt, ctx.now, L.intervalMs, dt);
     this.laserAnim = up ? 'laserUp' : down ? 'laserDown' : 'laser';
     this.laserAnimLeft = 120;
     fx.flash(ex, ey, C.line, triple ? 16 : 10, 120);

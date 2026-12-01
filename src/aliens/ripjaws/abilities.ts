@@ -2,6 +2,7 @@ import { RIPJAWS } from '../../config/aliens/ripjaws';
 import { FX } from '../../config/constants';
 import type { Hit, Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities } from '../types';
+import { nextRepeat, repeatReady } from '../../systems/Pacing';
 import { RIPJAWS_COLORS as C } from './art';
 import { chompSnap, gaspHuff, ripDashRush, tailWhoosh, waterBurst } from './audio';
 
@@ -64,16 +65,16 @@ export class RipjawsAbilities implements FormAbilities {
       else if (!player.swimming && this.whipLeft <= 0 && ctx.now >= this.whipReadyAt) this.startWhip(ctx);
       return;
     }
-    if (ctx.controls.attackHeld && this.whipLeft <= 0 && ctx.now >= this.nextBiteAt) this.bite(ctx);
+    if (ctx.controls.attackHeld && this.whipLeft <= 0 && repeatReady(ctx.now, this.nextBiteAt)) this.bite(ctx, dt);
   }
 
   // ------------------------------------------------------------ Bite
 
-  private bite(ctx: AbilityContext): void {
+  private bite(ctx: AbilityContext, dt: number): void {
     const { player, combat, fx } = ctx;
     this.bites++;
     this.chomp = this.bites % B.chain === 0;
-    this.nextBiteAt = ctx.now + B.intervalMs * (this.chomp ? 1.5 : 1);
+    this.nextBiteAt = nextRepeat(this.nextBiteAt, ctx.now, B.intervalMs * (this.chomp ? 1.5 : 1), dt);
     this.biteAnimLeft = this.chomp ? 280 : 190;
     const f = player.facing;
     if (this.chomp) {

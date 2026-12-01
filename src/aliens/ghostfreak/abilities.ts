@@ -1,7 +1,7 @@
 import { GHOSTFREAK } from '../../config/aliens/ghostfreak';
 import { FX } from '../../config/constants';
 import type { Rect } from '../../entities/types';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 import type { AbilityContext, FormAbilities } from '../types';
 import { GHOSTFREAK_COLORS as C } from './art';
 import { lashWhip, phaseIn, phaseOut, scream, vanish } from './audio';
@@ -41,12 +41,12 @@ export class GhostfreakAbilities implements FormAbilities {
       if (chance(0.18)) fx.trail('ghost', player.x - player.facing * 6 + (Math.random() - 0.5) * 8, player.y - 6 - Math.random() * 16);
     }
     this.updatePhase(ctx, dt);
-    if (!this.phasing && ctx.inputEnabled && ctx.controls.attackHeld && ctx.now >= this.lashReadyAt) this.lash(ctx);
+    if (!this.phasing && ctx.inputEnabled && ctx.controls.attackHeld && repeatReady(ctx.now, this.lashReadyAt)) this.lash(ctx, dt);
   }
 
   // ------------------------------------------------------------ Lash
 
-  private lash(ctx: AbilityContext): void {
+  private lash(ctx: AbilityContext, dt: number): void {
     const { player, combat, fx } = ctx;
     this.lashes++;
     const long = this.lashes % L.longEvery === 0;
@@ -57,7 +57,7 @@ export class GhostfreakAbilities implements FormAbilities {
     a.x = player.facing > 0 ? player.x + 4 : player.x - 4 - range;
     a.y = player.y - 30;
     const hits = combat.melee(a, { damage: long ? L.longDamage : L.damage, kind: 'melee', x: player.x, y: player.centerY, knockback: long ? L.pull : L.knockback });
-    this.lashReadyAt = ctx.now + L.cooldownMs;
+    this.lashReadyAt = nextRepeat(this.lashReadyAt, ctx.now, L.cooldownMs, dt);
     this.lashAnimLeft = 190;
     this.lashLong = long;
     const tipX = player.x + player.facing * (range + 4);

@@ -5,7 +5,7 @@ import type { Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities } from '../types';
 import { XLR8_COLORS as C } from './art';
 import { WindLoop, dashSlash, dashWhoosh, kickHit, strikeHit, strikeWhiff, tooSlow, waterStep } from './audio';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const S = XLR8.strike;
 const D = XLR8.dash;
@@ -71,7 +71,7 @@ export class Xlr8Abilities implements FormAbilities {
     this.waterGrace = speedRatio >= W.minSpeedRatio || this.dashLeft > 0 ? W.graceMs : Math.max(0, this.waterGrace - dt);
 
     this.updateDash(ctx, dt);
-    this.updateStrikes(ctx);
+    this.updateStrikes(ctx, dt);
     this.resolveCuts(ctx, false);
     this.speedEffects(ctx, dt, speedRatio);
     ctx.fx.frameLight(player.x, player.centerY, L.radius, L.color, L.intensity);
@@ -185,17 +185,17 @@ export class Xlr8Abilities implements FormAbilities {
 
   // ------------------------------------------------------------ Strikes
 
-  private updateStrikes(ctx: AbilityContext): void {
+  private updateStrikes(ctx: AbilityContext, dt: number): void {
     const { controls } = ctx;
     if (ctx.inputEnabled && controls.attackPressed) this.bufferedUntil = ctx.now + S.bufferMs;
     if (ctx.now - this.lastStrikeAt > S.resetMs) this.strikeCount = 0;
     const wants = ctx.inputEnabled && (controls.attackHeld || ctx.now < this.bufferedUntil);
-    if (!wants || this.dashLeft > 0 || ctx.now < this.nextStrikeAt) return;
+    if (!wants || this.dashLeft > 0 || !repeatReady(ctx.now, this.nextStrikeAt)) return;
     this.bufferedUntil = 0;
-    this.strike(ctx);
+    this.strike(ctx, dt);
   }
 
-  private strike(ctx: AbilityContext): void {
+  private strike(ctx: AbilityContext, dt: number): void {
     const { player, fx } = ctx;
     this.strikeCount++;
     const finisher = this.strikeCount % S.chain === 0;
@@ -214,7 +214,7 @@ export class Xlr8Abilities implements FormAbilities {
       heavy: finisher,
     });
     this.lastStrikeAt = ctx.now;
-    this.nextStrikeAt = ctx.now + (finisher ? S.finisherRecoverMs : S.intervalMs);
+    this.nextStrikeAt = nextRepeat(this.nextStrikeAt, ctx.now, finisher ? S.finisherRecoverMs : S.intervalMs, dt);
     this.strikeAnim = finisher ? 'kick' : this.strikeCount % 2 === 1 ? 'strikeA' : 'strikeB';
     this.strikeAnimLeft = finisher ? 200 : 90;
 

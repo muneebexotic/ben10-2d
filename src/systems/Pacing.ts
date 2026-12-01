@@ -48,3 +48,36 @@ export function approach(value: number, target: number, perFrame: number): numbe
 export function perFrame(amount: number): number {
   return amount * scale;
 }
+
+/** Frame times wobble by a fraction of a millisecond: a repeat this close to due counts as due. */
+const REPEAT_SLACK_MS = 2;
+
+/**
+ * Moves that repeat while a button is held (auto-fire, flurries) were tuned at
+ * 60 Hz, where one with a 70 ms interval comes on the first frame past it:
+ * every 5 frames, 83 ms. Scheduled from whichever frame fired, the same move
+ * came every 75 ms at 120 Hz and every 100 ms at 30 fps (XLR8's flurry 8%
+ * stronger on a 120 Hz phone, 14% weaker on a struggling one). These keep the
+ * 60 Hz beat at any refresh rate: the interval in whole 60 Hz frames, counted
+ * from when the last one was due (not from a late frame), so slow frames
+ * catch up instead of falling behind.
+ */
+export function repeatStep(intervalMs: number): number {
+  return Math.ceil(intervalMs / REFERENCE_FRAME_MS - 1e-6) * REFERENCE_FRAME_MS;
+}
+
+/** A held repeat scheduled for `due` may fire at `now`. */
+export function repeatReady(now: number, due: number): boolean {
+  return now >= due - REPEAT_SLACK_MS;
+}
+
+/**
+ * When the next repeat is due, once one fires at `now` (`due` is when it was due,
+ * `frameMs` this frame's length). Held on, it fired on the first frame it could,
+ * so it keeps the beat; a fresh press starts a new beat from now.
+ */
+export function nextRepeat(due: number, now: number, intervalMs: number, frameMs: number): number {
+  const late = now - due;
+  const onBeat = late >= -REPEAT_SLACK_MS && late < frameMs;
+  return (onBeat ? due : now) + repeatStep(intervalMs);
+}

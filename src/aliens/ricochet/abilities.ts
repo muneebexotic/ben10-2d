@@ -3,6 +3,7 @@ import { FX } from '../../config/constants';
 import { PLAYER } from '../../config/player';
 import type { Hit, Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities } from '../types';
+import { nextRepeat, repeatReady } from '../../systems/Pacing';
 import { RICOCHET_COLORS as C } from './art';
 import { bonk, boing, bowlingRush, curlClack, rollRumble, shellCrash, shellThunk, spinWhirr } from './audio';
 import { clampSpeed, dropDamage, landingBounce, ricochetOff, rollDamage, rollSmashes, spinRate, stepRollSpeed } from './rollMotor';
@@ -70,16 +71,16 @@ export class RicochetAbilities implements FormAbilities {
       this.curl(ctx, player.vx + player.facing * R.curlKick);
       return;
     }
-    if (ctx.controls.attackHeld && ctx.now >= this.nextBashAt) this.bash(ctx);
+    if (ctx.controls.attackHeld && repeatReady(ctx.now, this.nextBashAt)) this.bash(ctx, dt);
   }
 
   // ------------------------------------------------------------ On his feet: shell bashes
 
-  private bash(ctx: AbilityContext): void {
+  private bash(ctx: AbilityContext, dt: number): void {
     const { player, combat, fx } = ctx;
     this.bashes++;
     this.slam = this.bashes % B.chain === 0;
-    this.nextBashAt = ctx.now + B.intervalMs * (this.slam ? B.slamRecover : 1);
+    this.nextBashAt = nextRepeat(this.nextBashAt, ctx.now, B.intervalMs * (this.slam ? B.slamRecover : 1), dt);
     this.bashAnimLeft = this.slam ? B.slamAnimMs : B.animMs;
     const f = player.facing;
     if (player.grounded) player.setVelocityX(f * (this.slam ? B.slamLunge : B.lunge));

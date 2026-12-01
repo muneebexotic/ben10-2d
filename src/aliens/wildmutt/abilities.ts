@@ -6,7 +6,7 @@ import type { Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities } from '../types';
 import { WILDMUTT_COLORS as C } from './art';
 import { clawHit, clawSwipe, pounceLand, pounceLeap, roarSound, sniff, wallScratch } from './audio';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const CL = WILDMUTT.claw;
 const PO = WILDMUTT.pounce;
@@ -60,7 +60,7 @@ export class WildmuttAbilities implements FormAbilities {
     else this.tryGrab(ctx);
     if (this.pouncing) this.updatePounce(ctx, dt);
     else if (this.wall === 0) this.tryPounce(ctx);
-    if (this.wall === 0) this.updateClaws(ctx);
+    if (this.wall === 0) this.updateClaws(ctx, dt);
   }
 
   // ------------------------------------------------------------ Senses
@@ -268,17 +268,17 @@ export class WildmuttAbilities implements FormAbilities {
 
   // ------------------------------------------------------------ Claws
 
-  private updateClaws(ctx: AbilityContext): void {
+  private updateClaws(ctx: AbilityContext, dt: number): void {
     const { controls } = ctx;
     if (ctx.inputEnabled && controls.attackPressed) this.bufferedUntil = ctx.now + CL.bufferMs;
     if (ctx.now - this.lastClawAt > CL.resetMs) this.clawCount = 0;
     const wants = ctx.inputEnabled && (controls.attackHeld || ctx.now < this.bufferedUntil);
-    if (!wants || this.pouncing || ctx.now < this.nextClawAt) return;
+    if (!wants || this.pouncing || !repeatReady(ctx.now, this.nextClawAt)) return;
     this.bufferedUntil = 0;
-    this.claw(ctx);
+    this.claw(ctx, dt);
   }
 
-  private claw(ctx: AbilityContext): void {
+  private claw(ctx: AbilityContext, dt: number): void {
     const { player, fx } = ctx;
     this.clawCount++;
     const finisher = this.clawCount % CL.chain === 0;
@@ -296,7 +296,7 @@ export class WildmuttAbilities implements FormAbilities {
       heavy: finisher,
     });
     this.lastClawAt = ctx.now;
-    this.nextClawAt = ctx.now + (finisher ? CL.finisherRecoverMs : CL.intervalMs);
+    this.nextClawAt = nextRepeat(this.nextClawAt, ctx.now, finisher ? CL.finisherRecoverMs : CL.intervalMs, dt);
     this.clawAnim = finisher ? 'clawC' : this.clawCount % 2 === 1 ? 'clawA' : 'clawB';
     this.clawAnimLeft = finisher ? 220 : 120;
     if (player.grounded && Math.abs(player.vx) < CL.lunge) player.setVelocityX(player.facing * CL.lunge);

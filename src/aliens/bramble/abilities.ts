@@ -5,6 +5,7 @@ import type { AbilityContext, FormAbilities, ShotSpec } from '../types';
 import { BRAMBLE_COLORS as C } from './art';
 import { lashCrack, rootCreak, seedPop, snagRip, thornBurst, vineCatch, vineRelease } from './audio';
 import { stepSwing, swingFrom, type SwingState } from './swing';
+import { nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const L = BRAMBLE.lash;
 const SD = BRAMBLE.seed;
@@ -78,20 +79,20 @@ export class BrambleAbilities implements FormAbilities {
       this.unroot(ctx, true);
     }
 
-    if (controls.attackHeld && ctx.now >= this.nextLashAt) this.lash(ctx);
+    if (controls.attackHeld && repeatReady(ctx.now, this.nextLashAt)) this.lash(ctx, dt);
     if (controls.specialPressed && ctx.now >= this.nextSeedAt) this.throwSeed(ctx);
   }
 
   // ------------------------------------------------------------ J: the thorn lash
 
-  private lash(ctx: AbilityContext): void {
+  private lash(ctx: AbilityContext, dt: number): void {
     const { player, combat, fx, controls } = ctx;
     const ambush = this.rooted || this.ambushReady;
     if (this.rooted) this.unroot(ctx, false);
     this.ambushReady = false;
     this.lashes++;
     this.snag = this.lashes % L.chain === 0;
-    this.nextLashAt = ctx.now + L.intervalMs * (this.snag ? L.snagRecover : 1);
+    this.nextLashAt = nextRepeat(this.nextLashAt, ctx.now, L.intervalMs * (this.snag ? L.snagRecover : 1), dt);
     this.lashAnimLeft = this.snag ? L.snagAnimMs : L.animMs;
     const f = player.facing;
     const up = controls.up;

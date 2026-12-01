@@ -4,7 +4,7 @@ import { PALETTE } from '../../config/palette';
 import type { AbilityContext, FormAbilities, ShotSpec } from '../types';
 import { STINKFLY_COLORS as C } from './art';
 import { buzz, slimeSpit, stinkVent, takeoff } from './audio';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const FL = STINKFLY.flight;
 const SL = STINKFLY.slime;
@@ -56,7 +56,7 @@ export class StinkflyAbilities implements FormAbilities {
     this.gliding = !this.flying && !player.grounded && ctx.inputEnabled && controls.jumpHeld && player.vy > 0;
     if (this.gliding && chance(0.3)) ctx.fx.trail('slime', player.x - player.facing * 8, player.centerY + 4);
 
-    if (ctx.inputEnabled && controls.attackHeld && ctx.now >= this.fireReadyAt) this.spit(ctx);
+    if (ctx.inputEnabled && controls.attackHeld && repeatReady(ctx.now, this.fireReadyAt)) this.spit(ctx, dt);
     if (ctx.inputEnabled && controls.specialPressed && ctx.now >= this.stinkReadyAt) this.vent(ctx);
   }
 
@@ -120,7 +120,7 @@ export class StinkflyAbilities implements FormAbilities {
 
   // ------------------------------------------------------------ Slime and stink
 
-  private spit(ctx: AbilityContext): void {
+  private spit(ctx: AbilityContext, dt: number): void {
     const { player, controls } = ctx;
     let aim = -8 * DEG;
     if (controls.up) aim = -SL.upDeg * DEG;
@@ -130,7 +130,7 @@ export class StinkflyAbilities implements FormAbilities {
     let angle = player.facing > 0 ? aim : Math.PI - aim;
     angle = ctx.combat.aimAssist(mx, my, angle, SL.assistConeDeg * DEG, SL.assistRange);
     ctx.combat.shoot(GLOB, mx, my, angle);
-    this.fireReadyAt = ctx.now + SL.cooldownMs;
+    this.fireReadyAt = nextRepeat(this.fireReadyAt, ctx.now, SL.cooldownMs, dt);
     this.spitAnimLeft = 150;
     ctx.fx.burst('slime', mx, my, 4);
     ctx.sfx(slimeSpit, 0.9, 0.9 + Math.random() * 0.2);

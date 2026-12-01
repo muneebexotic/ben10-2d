@@ -4,7 +4,7 @@ import { PALETTE } from '../../config/palette';
 import { ChargeHum } from '../../systems/audio/Sfx';
 import type { AbilityContext, FormAbilities, ShotSpec } from '../types';
 import { flameNova } from './audio';
-import { chance } from '../../systems/Pacing';
+import { chance, nextRepeat, repeatReady } from '../../systems/Pacing';
 
 const FB = HEATBLAST.fireball;
 const BURST = HEATBLAST.burst;
@@ -48,8 +48,8 @@ export class HeatblastAbilities implements FormAbilities {
 
     this.updateCharge(ctx, dt);
 
-    if (ctx.inputEnabled && controls.attackHeld && this.chargeMs < 0 && ctx.now >= this.fireReadyAt) {
-      this.shoot(ctx);
+    if (ctx.inputEnabled && controls.attackHeld && this.chargeMs < 0 && repeatReady(ctx.now, this.fireReadyAt)) {
+      this.shoot(ctx, dt);
     }
 
     if (this.rocketUsed && !player.grounded && controls.jumpHeld && player.vy > 0) {
@@ -57,7 +57,7 @@ export class HeatblastAbilities implements FormAbilities {
     }
   }
 
-  private shoot(ctx: AbilityContext): void {
+  private shoot(ctx: AbilityContext, dt: number): void {
     const { controls, player } = ctx;
     let aim = 0;
     if (controls.up) aim = -38 * DEG;
@@ -69,7 +69,7 @@ export class HeatblastAbilities implements FormAbilities {
     angle += (Math.random() - 0.5) * FB.spreadDeg * DEG * 2;
 
     ctx.combat.shoot(FIREBALL, mx, my, angle);
-    this.fireReadyAt = ctx.now + FB.cooldownMs;
+    this.fireReadyAt = nextRepeat(this.fireReadyAt, ctx.now, FB.cooldownMs, dt);
     this.shootAnimLeft = 140;
     if (player.grounded) player.setVelocityX(player.vx - player.facing * FB.recoil);
     ctx.fx.flash(mx, my, PALETTE.fire1, 10, 120);

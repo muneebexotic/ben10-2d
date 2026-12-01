@@ -2,6 +2,7 @@ import { GREYMATTER } from '../../config/aliens/greymatter';
 import { PALETTE } from '../../config/palette';
 import type { Rect } from '../../entities/types';
 import type { AbilityContext, FormAbilities } from '../types';
+import { nextRepeat, repeatReady } from '../../systems/Pacing';
 import { GREYMATTER_COLORS as C } from './art';
 import { biteSnap, scanMiss, scanSweep, weakFound } from './audio';
 
@@ -44,16 +45,16 @@ export class GreyMatterAbilities implements FormAbilities {
       this.startScan(ctx);
       return;
     }
-    if (ctx.controls.attackHeld && ctx.now >= this.nextBiteAt) this.bite(ctx);
+    if (ctx.controls.attackHeld && repeatReady(ctx.now, this.nextBiteAt)) this.bite(ctx, dt);
   }
 
   // ------------------------------------------------------------ Bite
 
-  private bite(ctx: AbilityContext): void {
+  private bite(ctx: AbilityContext, dt: number): void {
     const { player, combat, fx } = ctx;
     this.bites++;
     this.finisher = this.bites % B.chain === 0;
-    this.nextBiteAt = ctx.now + B.intervalMs * (this.finisher ? 1.6 : 1);
+    this.nextBiteAt = nextRepeat(this.nextBiteAt, ctx.now, B.intervalMs * (this.finisher ? 1.6 : 1), dt);
     this.biteAnimLeft = this.finisher ? 220 : 120;
     const f = player.facing;
     const a = this.area;
