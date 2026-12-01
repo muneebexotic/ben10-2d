@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allAliens } from '../src/aliens/registry';
+import { allAliens, getForm } from '../src/aliens/registry';
 import { nextRepeat, repeatReady, repeatStep, REFERENCE_FRAME_MS } from '../src/systems/Pacing';
 import { Combat } from '../src/scenes/level/Combat';
 import type { Projectiles } from '../src/entities/Projectiles';
@@ -14,6 +14,7 @@ import { GAME_OVER_TIPS } from '../src/ui/gameOverTips';
 import { BAT } from '../src/config/mutants';
 import { TRAINING_ENEMIES } from '../src/systems/TrainingState';
 import { Omnitrix } from '../src/systems/Omnitrix';
+import { plainJumpRise } from './support/jumpSim';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -352,5 +353,20 @@ describe('Grey Matter in a vent (no room to change back)', () => {
     o.forceInto('fourarms');
     expect(o.update(16).some((e) => e.type === 'reverted')).toBe(false);
     expect(o.activeAlienId).toBe('fourarms');
+  });
+});
+
+describe('Capabilities match the forms', () => {
+  // Forms whose reach comes from their plain jump (the others' comes from a move: Heatblast's rocket, Stinkfly's
+  // wings, Diamondhead's platforms, Wildmutt's high pounce, Ricochet's bounce).
+  const PLAIN = ['ben', 'xlr8', 'fourarms', 'upgrade', 'ghostfreak', 'greymatter', 'ripjaws', 'bramble'];
+
+  it("each form's plain jump clears the solid ledge its Capabilities promise (Four Arms and Bramble fell 2-4 px short of 4 rows, Ripjaws 3 px short of 3)", () => {
+    for (const id of PLAIN) {
+      const form = getForm(id);
+      // A solid ledge needs the feet over its top (a one-way platform is more forgiving: Arcade settles a body that
+      // overlaps its top); 3.95 rows is the least the game was seen to manage, so 0.02 to spare.
+      expect(plainJumpRise(form), `${id}: jumpUp ${form.reach.jumpUp}`).toBeGreaterThanOrEqual(form.reach.jumpUp + 0.02);
+    }
   });
 });

@@ -9,7 +9,8 @@ export const UPGRADE_MOTOR: MotorStats = {
   decelGround: 2000,
   accelAir: 1150,
   decelAir: 650,
-  jumpVelocity: 380,
+  // Four rows onto a ledge (his Capabilities' jumpUp: 380 cleared it from one run-up in four).
+  jumpVelocity: 386,
   coyoteMs: 100,
   jumpBufferMs: 130,
   jumpCutMultiplier: 0.44,

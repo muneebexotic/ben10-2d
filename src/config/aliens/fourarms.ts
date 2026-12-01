@@ -8,8 +8,8 @@ export const FOURARMS_MOTOR: MotorStats = {
   decelGround: 1500,
   accelAir: 650,
   decelAir: 500,
-  // A big leaper, but heavy: he gets up high and comes down hard.
-  jumpVelocity: 410,
+  // A big leaper, but heavy: he gets up high and comes down hard (four rows onto a ledge: 410 fell 2 px short).
+  jumpVelocity: 418,
   coyoteMs: 85,
   jumpBufferMs: 130,
   jumpCutMultiplier: 0.5,

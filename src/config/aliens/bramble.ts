@@ -14,7 +14,8 @@ export const BRAMBLE_MOTOR: MotorStats = {
   decelGround: 1500,
   accelAir: 760,
   decelAir: 520,
-  jumpVelocity: 380,
+  // Four rows onto a ledge (his Capabilities' jumpUp: 380 fell 4 px short).
+  jumpVelocity: 394,
   coyoteMs: 95,
   jumpBufferMs: 130,
   jumpCutMultiplier: 0.5,

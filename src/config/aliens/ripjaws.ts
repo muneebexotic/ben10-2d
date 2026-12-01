@@ -13,7 +13,8 @@ export const RIPJAWS_MOTOR: MotorStats = {
   decelGround: 1100,
   accelAir: 520,
   decelAir: 380,
-  jumpVelocity: 330,
+  // Three rows onto a ledge (his Capabilities' jumpUp: 330 fell 3 px short, and a 3-deep trench held him).
+  jumpVelocity: 344,
   coyoteMs: 90,
   jumpBufferMs: 130,
   jumpCutMultiplier: 0.5,
