@@ -84,10 +84,10 @@ export const HEART_ROOMS: ReadonlyArray<{ id: string; from: number; to: number; 
 hill(0, 36, 96);
 // A raised plate to climb, then down again.
 floor(18, 33, 7, 3);
-// The hull blister: a cracked plate on its near side hides a card (a smash opens it).
+// The hull blister: a cracked plate on its near face hides a card (a smash opens it); a plate in front to climb over.
 wall(42, 30, 9, 6);
-carve(45, 33, 5, 3);
-floor(39, 34, 3, 2);
+carve(42, 33, 7, 3);
+platforms.push({ x: 39, y: 33, w: 2 });
 // A breach in the plating (a shallow pit with a ledge to climb out).
 carve(54, 36, 4, 6);
 platforms.push({ x: 55, y: 39, w: 2 });
@@ -99,6 +99,7 @@ floor(78, 34, 4, 2);
 
 // ---- The gate: the shell is thick here; a doorway goes through it and steps down inside.
 wall(92, 0, 8, 30);
+carve(96, 30, 4, 6);
 floor(92, 36, 8, H - 36);
 hill(100, 38, 130);
 floor(98, 37, 2, 1);
@@ -122,9 +123,11 @@ platforms.push({ x: 166, y: 33, w: 6 });
 // The furnace pit: stepping plates over it, a ring high above (the card up there).
 carve(182, 38, 11, 6);
 platforms.push({ x: 184, y: 38, w: 2 }, { x: 188, y: 38, w: 2 });
+// A high ledge over the furnaces (the card's), a fling from the ring away.
+platforms.push({ x: 189, y: 27, w: 3 });
 // The crane's housing: Upgrade's shutter into it (a card inside); steps over the top.
 wall(203, 30, 7, 8);
-carve(205, 35, 4, 3);
+carve(203, 35, 6, 3);
 platforms.push({ x: 199, y: 35, w: 2 }, { x: 200, y: 32, w: 2 }, { x: 210, y: 34, w: 2 });
 // The lamplighter's ledge before the tube.
 platforms.push({ x: 222, y: 34, w: 4 });
@@ -152,8 +155,8 @@ const entities: EntitySpawn[] = [
   { type: 'checkpoint', id: 'cp-shell', x: 12, y: 36, density: 'sparse', label: 'THE SHELL' },
   { type: 'lantern', kind: 'tinker', x: 28, y: 36 },
   { type: 'lantern', kind: 'tinker', x: 31, y: 36 },
-  { type: 'crackedWall', id: 'ch11-hull-plate', x: 44, y: 33, h: 3, requires: 'fourarms' },
-  { type: 'card', id: 'ch11-card-hull', x: 47, y: 35 },
+  { type: 'crackedWall', id: 'ch11-hull-plate', x: 42, y: 33, h: 3, requires: 'fourarms' },
+  { type: 'card', id: 'ch11-card-hull', x: 46, y: 35 },
   { type: 'lantern', kind: 'lamplighter', x: 67, y: 31, facing: -1 },
   { type: 'lantern', kind: 'tinker', x: 60, y: 36 },
   { type: 'lantern', kind: 'tinker', x: 62, y: 36 },
@@ -177,8 +180,8 @@ const entities: EntitySpawn[] = [
   { type: 'grapple', id: 'ring-furnace', x: 186, y: 27, look: 'chain' },
   { type: 'card', id: 'ch11-card-ring', x: 190, y: 26 },
   { type: 'lantern', kind: 'tinker', x: 196, y: 38 },
-  { type: 'techDoor', id: 'ch11-crane', x: 204, y: 35, w: 1, h: 3 },
-  { type: 'card', id: 'ch11-card-crane', x: 207, y: 37 },
+  { type: 'techDoor', id: 'ch11-crane', x: 203, y: 35, w: 1, h: 3 },
+  { type: 'card', id: 'ch11-card-crane', x: 206, y: 37 },
   { type: 'lantern', kind: 'tinker', x: 215, y: 38 },
   { type: 'lantern', kind: 'tinker', x: 218, y: 38 },
   { type: 'lantern', kind: 'lamplighter', x: 224, y: 34, facing: -1 },
@@ -236,7 +239,7 @@ export const CHAPTER_11: LevelData = {
   story: {
     lantern: {
       dock: { skiffX: 5, floor: 36 },
-      gate: { x: LANTERN_GATE_X, triggerX: 94, floor: 38 },
+      gate: { x: LANTERN_GATE_X, triggerX: 95, floor: 38 },
       leap: { x: 229, floor: 38 },
       rooms: HEART_ROOMS,
     },

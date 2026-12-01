@@ -146,7 +146,7 @@ class Gate implements SetPiece {
 
   /** The doorway closes behind Ben (one way: the outside is gone once he's in). */
   private shut(): void {
-    this.kit.seal({ x: this.plan.gate.x - 3, y: this.plan.gate.floor - 8, w: 1, h: 6 });
+    this.kit.seal({ x: this.plan.gate.x - 4, y: this.plan.gate.floor - 8, w: 1, h: 6 });
   }
 
   destroy(): void {
