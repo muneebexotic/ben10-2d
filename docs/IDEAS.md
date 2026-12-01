@@ -218,3 +218,11 @@ Still open, from Chapter 11:
 - **Per-form ride specials in THE CROSSING** (Heatblast's rocket, Diamondhead's shield...) like THE DEEP DIVE's, instead of one shared guard.
 - **The camera swinging round corners** (cut from the plan): the lane bending through the Lantern, the 2D lane drawn on a card in 3D for the second the camera turns.
 - **A CROSSING score run** with a share line and a best per difficulty, like the SHADOW RUN.
+
+### From the alien pass
+
+Found while checking every form's moves (history/alien-pass.md); each changes how something plays, so it waits for the owner.
+
+- **A straight-down cone for the touch stick when standing still:** rooting as Bramble needs Down with no sideways input, and the stick registers sideways 7 px out (about 12 degrees off vertical at full push), so a thumb has to aim carefully (BUGS.md A16). A wider vertical cone only while Ben stands still, or a dead zone for sideways while Down is held, would fix it without costing upward aiming on the run. Wants real thumbs on a real phone first.
+- **Number keys for the last three aliens:** with all twelve on the dial, 1-9 reach the first nine; Ripjaws, Ricochet and Bramble are only Q/E or the radial. 0, minus and equals (or Shift+1-3) for slots 10-12.
+- **The watch's ring says it's draining fast:** Ripjaws out of water runs the timer down 2.5 times faster, and the HUD already gets the rate (`omnitrix:tick`'s `drain`) but shows it only as a faster ring. A small "x2.5" or a red edge on the ring while it does.
