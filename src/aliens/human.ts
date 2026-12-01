@@ -17,6 +17,8 @@ class HumanAbilities implements FormAbilities {
   /** Presses during a punch are queued briefly so mashing feels responsive. */
   private punchBufferedUntil = 0;
   private punchLanded = false;
+  /** One swing: each target is struck once (a barricade that shrugs it off thunks once, not every frame). */
+  private readonly punchKey = {};
   private rollLeft = 0;
   private rollDir: 1 | -1 = 1;
   private rollReadyAt = 0;
@@ -53,6 +55,7 @@ class HumanAbilities implements FormAbilities {
       this.punchBufferedUntil = 0;
       this.punchT = 0;
       this.punchLanded = false;
+      ctx.combat.forget(this.punchKey);
       this.punchReadyAt = ctx.now + PUNCH.cooldownMs;
       if (player.grounded) player.setVelocityX(player.vx * 0.3 + player.facing * PUNCH.lunge);
       ctx.sfx('swing', 1, 0.9 + Math.random() * 0.2);
@@ -78,13 +81,13 @@ class HumanAbilities implements FormAbilities {
     }
 
     if (this.punchLanded) return;
-    const hits = ctx.combat.melee(a, {
+    const hits = ctx.combat.meleeOnce(a, {
       damage: PUNCH.damage,
       kind: 'melee',
       x: player.x,
       y: player.centerY,
       knockback: PUNCH.knockback,
-    });
+    }, this.punchKey);
     if (hits > 0) {
       this.punchLanded = true;
       ctx.sfx('punchHit');

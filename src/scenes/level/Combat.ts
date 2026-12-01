@@ -139,7 +139,10 @@ export class Combat implements CombatApi {
     let count = 0;
     for (const t of [...this.targets]) {
       if (set.has(t) || !t.alive || !t.hurtbox(this.b) || !overlaps(area, this.b)) continue;
-      if (this.apply(t, hit)) {
+      const result = this.applyResult(t, hit);
+      // A target that shrugged this swing off (a barricade only fire hurts) thunks once, not every frame it overlaps.
+      if (result === 'blocked') set.add(t);
+      if (result === 'hit' || result === 'killed') {
         set.add(t);
         count++;
       }
@@ -494,14 +497,18 @@ export class Combat implements CombatApi {
 
   /** Applies a hit and reports it. True when it landed (hit or kill). */
   private apply(t: Damageable, hit: Hit): boolean {
+    const result = this.applyResult(t, hit);
+    return result === 'hit' || result === 'killed';
+  }
+
+  private applyResult(t: Damageable, hit: Hit): HitResult {
     const until = this.weak.get(t);
     const weak = until !== undefined && until > this.clock && hit.damage > 0;
     const landed = weak ? { ...hit, damage: hit.damage * COMBAT.weakPoint.multiplier } : hit;
     const result = t.takeHit(landed);
     if (result !== 'none') this.hooks.onTargetHit(t, result, landed);
-    const ok = result === 'hit' || result === 'killed';
-    if (weak && ok) this.hooks.onWeakHit?.(t, landed);
-    return ok;
+    if (weak && (result === 'hit' || result === 'killed')) this.hooks.onWeakHit?.(t, landed);
+    return result;
   }
 
   /** A seed bomb bursts: thorns hit everything round it. */

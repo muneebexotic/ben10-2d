@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { allAliens } from '../src/aliens/registry';
 import { nextRepeat, repeatReady, repeatStep, REFERENCE_FRAME_MS } from '../src/systems/Pacing';
+import { Combat } from '../src/scenes/level/Combat';
+import type { Projectiles } from '../src/entities/Projectiles';
+import type { Hit, HitKind, HitResult, Rect } from '../src/entities/types';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -70,5 +73,76 @@ describe('held repeats keep the 60 Hz beat', () => {
     // A frame's wobble either side of due still counts as due.
     expect(repeatReady(98.5, 100)).toBe(true);
     expect(repeatReady(95, 100)).toBe(false);
+  });
+});
+
+describe('blocked hits', () => {
+  /** A real Combat with no projectiles in flight, and one target that only fire hurts (a barricade). */
+  const barricadeCombat = () => {
+    const projectiles = { onBurst: null, forEachActive: () => {}, kill: () => {}, reflect: () => {}, redirect: () => {}, spawn: () => {}, burst: () => {} };
+    const combat = new Combat(projectiles as unknown as Projectiles, { onTargetHit: () => {}, onPlayerHurt: () => {}, onParry: () => {} }, { isSolid: () => false });
+    const target = {
+      alive: true,
+      countsAsEnemy: false,
+      thunks: 0,
+      hurtbox(out: Rect) {
+        out.x = 104;
+        out.y = 170;
+        out.w = 30;
+        out.h = 30;
+        return true;
+      },
+      accepts: (kind: HitKind) => kind === 'fire',
+      takeHit(hit: Hit): HitResult {
+        if (hit.kind !== 'fire') {
+          this.thunks++;
+          return 'blocked';
+        }
+        return 'hit';
+      },
+    };
+    combat.addTarget(target);
+    return { combat, target };
+  };
+
+  for (const hz of [60, 120]) {
+    it(`Ben's punch on a barricade thunks once a punch at ${hz} Hz (BUGS.md T12: every frame of the punch)`, () => {
+      const rig = new AbilityRig('ben');
+      const { combat, target } = barricadeCombat();
+      rig.useCombat(combat);
+      rig.run(200, 1000 / hz);
+      rig.hold({ attack: true });
+      rig.step(1000 / hz);
+      rig.hold({});
+      rig.run(400, 1000 / hz);
+      expect(target.thunks).toBe(1);
+    });
+  }
+
+  it("a hit-stop in the middle of Ben's punch doesn't replay the blocked thunk", () => {
+    const rig = new AbilityRig('ben');
+    const { combat, target } = barricadeCombat();
+    rig.useCombat(combat);
+    rig.run(200);
+    rig.hold({ attack: true });
+    rig.step();
+    rig.hold({});
+    rig.step();
+    rig.step();
+    for (let i = 0; i < 30; i++) rig.step(0);
+    rig.run(300);
+    expect(target.thunks).toBe(1);
+  });
+
+  it("a punch that lands still lands once, on the first frame it reaches (a normal punch is unchanged)", () => {
+    const rig = new AbilityRig('ben');
+    let hits = 0;
+    rig.meleeHits = () => ++hits && 1;
+    rig.run(200);
+    rig.hold({ attack: true });
+    rig.step();
+    rig.hold({});
+    rig.run(400);
+    expect(hits).toBe(1);
   });
 });

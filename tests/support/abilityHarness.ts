@@ -118,6 +118,8 @@ export class AbilityRig {
   readonly rec: Recorded = { melee: [], blasts: [], shots: [], hitStops: [], pops: [], notes: [], sounds: 0 };
   readonly form: FormDefinition;
   abilities: FormAbilities;
+  /** The combat the form talks to: a recorder by default, or a real `Combat` (`useCombat`). */
+  combat!: CombatApi;
   /** Where the floor is (feet y): the fake body lands on it. */
   floorY = 200;
   gravity = 1100;
@@ -128,7 +130,7 @@ export class AbilityRig {
     this.abilities = this.form.createAbilities();
     const rec = this.rec;
     const rig = this;
-    const combat: CombatApi = {
+    this.combat = {
       melee: (area, hit) => {
         rec.melee.push({ ...hit });
         return rig.meleeHits(area, hit);
@@ -195,7 +197,9 @@ export class AbilityRig {
         return rig.controls;
       },
       player: this.player,
-      combat,
+      get combat() {
+        return rig.combat;
+      },
       fx,
       world,
       sfx: () => {
@@ -210,6 +214,11 @@ export class AbilityRig {
       notify: (a) => rec.notes.push(a),
     };
     this.abilities.onEnter?.(this.ctx);
+  }
+
+  /** Talk to this combat instead of the recorder (a real `Combat` with stand-in projectiles). */
+  useCombat(combat: CombatApi): void {
+    this.combat = combat;
   }
 
   /** Sets this frame's held keys; presses are the keys that weren't held last frame. */
