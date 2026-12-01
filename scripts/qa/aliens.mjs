@@ -8,6 +8,8 @@
 //             and killed: the next form starts clean (visible, solid, gravity on, nothing held)
 //   races     the wind-up races fixed in the alien pass (a cutscene, a story revert, a roll during it)
 //   chapters  a few checkpoints of every chapter: each alien on the dial does each move there
+//   touch     (touch sizes only) real multi-touch: each form's J and K held, the stick-up and stick-down
+//             variants, a jump in the air, and Gwen's button never taking a press meant for ATTACK or SPECIAL
 //
 // Each section reports like a fuzz run: { name, failures, note }.
 
@@ -94,6 +96,8 @@ const SNAPSHOT = () => {
     phased: a.phased?.() ?? false,
     rolling: a.rolling?.() ?? false,
     swinging: a.swinging?.() ?? false,
+    // Bramble rooted into a shrub (he stays until he moves).
+    rooted: a.hidden?.() ?? false,
     transformHeld: p.transformHeld === true,
     controls: p.controlsEnabled,
     zoom: lvl.cameras.main.zoom,
@@ -109,10 +113,10 @@ async function snap(page) {
   return page.evaluate(SNAPSHOT);
 }
 
-/** States a form holds on its own until asked (curled up: K uncurls; on a vine: Jump lets go), then the snapshot again. */
+/** States a form holds on its own until asked (curled up: K uncurls; on a vine: Jump lets go; rooted: a step), then the snapshot again. */
 async function letGo(s, st) {
-  if (!st.rolling && !st.swinging) return st;
-  await s.page.keyboard.press(st.rolling ? 'k' : 'Space');
+  if (!st.rolling && !st.swinging && !st.rooted) return st;
+  await s.page.keyboard.press(st.rolling ? 'k' : st.swinging ? 'Space' : 'ArrowRight');
   await waitGame(s.page, 900);
   return snap(s.page);
 }
@@ -127,7 +131,7 @@ function settledProblems(st, where) {
   if (!st.rolling && Math.abs(st.animRate - 1) > 0.01) out.push(`${where}: animation still at x${st.animRate.toFixed(2)}`);
   if (st.bodyW !== st.wantW || st.bodyH !== st.wantH) out.push(`${where}: body ${st.bodyW}x${st.bodyH}, ${st.form} needs ${st.wantW}x${st.wantH}`);
   if (!st.gravityOn && !st.swimming) out.push(`${where}: gravity off out of the water`);
-  if (st.locked && !st.rolling && !st.swinging) out.push(`${where}: movement still locked`);
+  if (st.locked && !st.rolling && !st.swinging && !st.rooted) out.push(`${where}: movement still locked`);
   if (st.phased) out.push(`${where}: still phased`);
   if (st.transformHeld) out.push(`${where}: still held by the wind-up`);
   if (!st.controls) out.push(`${where}: controls off`);
@@ -162,6 +166,16 @@ async function waitGame(page, ms, cap = 60000) {
 
 /** The rest at the end of every demo loop (DEMO.restMs in config/alienFiles.ts). */
 const DEMO_REST_MS = 700;
+
+/** Waits until `fn` (run in the page) is true, or `cap` ms. */
+async function waitUntil(page, fn, cap = 8000) {
+  const end = Date.now() + cap;
+  while (Date.now() < end) {
+    if (await page.evaluate(fn).catch(() => false)) return true;
+    await sleep(20);
+  }
+  return false;
+}
 
 /** Waits until the demo bot's loop clock reaches `t` (or the loop starts over). */
 async function waitDemo(page, t, cap = 60000) {
@@ -433,7 +447,7 @@ const MOVE_SCRIPT = [
   { keys: [], ms: 400 },
 ];
 
-async function chapters(s, onlyLevels, onlyAliens, full) {
+async function chapters(s, onlyLevels, onlyAliens, full, debug) {
   const results = [];
   for (const level of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11']) {
     if (onlyLevels && !onlyLevels.includes(level)) continue;
@@ -443,6 +457,7 @@ async function chapters(s, onlyLevels, onlyAliens, full) {
       s.where = name;
       const failures = [];
       const errorsBefore = s.errors.length;
+      if (debug) console.log(`    ${name}: starting`);
       await startLevel(s, { levelId: level, checkpoint: cp ?? undefined });
       await sleep(1200);
       await s.skip(5);
@@ -472,6 +487,7 @@ async function chapters(s, onlyLevels, onlyAliens, full) {
           continue;
         }
         await waitGame(s.page, 600);
+        if (debug) console.log(`    ${name}: ${alienId} ${await s.page.evaluate(() => { const l = window.__level; return `state ${l.state} form ${l.player.form.id} ctl ${l.player.controlsEnabled} now ${Math.round(l.gameNow)} loop ${window.__game.loop.frame}`; })}`);
         for (const step of MOVE_SCRIPT) {
           for (const k of step.keys) await s.page.keyboard.down(k);
           await waitGame(s.page, step.ms, 8000);
@@ -501,23 +517,207 @@ async function chapters(s, onlyLevels, onlyAliens, full) {
   return results;
 }
 
+// ------------------------------------------------------------------ touch
+
+/** What each form's SPECIAL (held 0.9 s, then let go) must report on touch. */
+const TOUCH_K = {
+  heatblast: ['burst'], fourarms: ['slam', 'meteor'], xlr8: ['dash'], wildmutt: ['pounce'], stinkfly: ['stink'], upgrade: ['merge'],
+  diamondhead: ['shield'], ghostfreak: ['phase'], greymatter: ['analyze', 'analyzeMiss'], ripjaws: ['whip'], ricochet: ['curl'], bramble: ['seed'],
+};
+/** The touch variants that need the stick: [stick, button, what it must report]. */
+const TOUCH_VARIANTS = {
+  fourarms: [['up', 'attack', ['clap']]],
+  // On the ground it's a bridge ahead at foot level: by the trench's edge, facing it.
+  diamondhead: [['up', 'special', ['platform'], 60.5]],
+  xlr8: [['up', 'special', ['dash']]],
+  wildmutt: [['up', 'special', ['pounce']]],
+  bramble: [['down', null, ['root']]],
+};
+/** Jump, then Jump again in the air: what it must report. */
+const TOUCH_AIR = { heatblast: ['rocket'], stinkfly: ['fly'] };
+
+/** Real multi-touch through the DevTools protocol (Playwright's touchscreen only taps). */
+class Thumbs {
+  constructor(s, cdp) {
+    this.s = s;
+    this.cdp = cdp;
+    this.points = new Map();
+  }
+
+  /** Game pixels (the Touch scene's) to page pixels. */
+  async at(gx, gy) {
+    return this.s.page.evaluate(([x, y]) => {
+      const r = window.__game.canvas.getBoundingClientRect();
+      return { x: r.left + (x * r.width) / window.__game.scale.width, y: r.top + (y * r.height) / window.__game.scale.height };
+    }, [gx, gy]);
+  }
+
+  async send(type) {
+    await this.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...this.points.entries()].map(([id, p]) => ({ x: p.x, y: p.y, id })) });
+  }
+
+  async down(id, gx, gy) {
+    this.points.set(id, await this.at(gx, gy));
+    await this.send('touchStart');
+  }
+
+  async move(id, gx, gy) {
+    this.points.set(id, await this.at(gx, gy));
+    await this.send('touchMove');
+  }
+
+  async up(id) {
+    this.points.delete(id);
+    await this.send('touchEnd');
+  }
+}
+
+/** Where the touch controls are right now (game pixels): each button's centre, the stick's home, Gwen's button. */
+async function touchLayout(page) {
+  return page.evaluate(() => {
+    const t = window.__game.scene.getScene('Touch');
+    const pos = (b) => ({ x: b.root.x, y: b.root.y, r: b.r, shown: b.root.visible });
+    return { jump: pos(t.buttons.jump), attack: pos(t.buttons.attack), special: pos(t.buttons.special), gwen: pos(t.gwen), stick: { x: 82, y: window.__game.scale.height - 76 } };
+  });
+}
+
+async function touchSection(s, aliens) {
+  const results = [];
+  const cdp = await s.page.context().newCDPSession(s.page);
+  const thumbs = new Thumbs(s, cdp);
+  await startLevel(s, { levelId: 'training' });
+  await sleep(1500);
+  const notesSince = async (fn, ms) => {
+    await s.page.evaluate(() => (window.__qaAliens.notes.length = 0));
+    await fn();
+    await waitGame(s.page, ms);
+    return s.page.evaluate(() => window.__qaAliens.notes.slice());
+  };
+  const reset = (id) =>
+    s.page.evaluate((id) => {
+      const l = window.__level;
+      l.inputMap.reset();
+      if (l.omni.omnitrix.state === 'active') l.omni.forceRevert('forced');
+      l.omni.recharge();
+      l.player.setInvulnerable(1e9, false);
+      l.benchTeleport(36 * 16 + 8, 24 * 16);
+      if (id !== 'ben') l.omni.forceInto(id);
+    }, id);
+  for (const id of aliens) {
+    const failures = [];
+    s.where = `aliens-touch-${id}`;
+    const errorsBefore = s.errors.length;
+    const L = await touchLayout(s.page);
+    const press = async (button, ms) => {
+      await thumbs.down(2, L[button].x, L[button].y);
+      await waitGame(s.page, ms);
+      await thumbs.up(2);
+    };
+    const check = (got, want, what) => {
+      if (!want.some((n) => got.includes(n))) failures.push(`${what}: expected ${want.join(' or ')}, got ${[...new Set(got)].join(',') || 'nothing'}`);
+    };
+    await reset(id);
+    await waitGame(s.page, 800);
+    check(await notesSince(() => press('attack', 450), 300), id === 'stinkfly' ? ['slime'] : EXPECT[id][0], 'ATTACK held');
+    await reset(id);
+    await waitGame(s.page, 800);
+    check(await notesSince(() => press('special', 900), 500), TOUCH_K[id], 'SPECIAL held, let go');
+    for (const [dir, button, want, atX] of TOUCH_VARIANTS[id] ?? []) {
+      await reset(id);
+      await waitGame(s.page, 800);
+      if (atX) await s.page.evaluate((x) => window.__level.benchTeleport(x * 16, 24 * 16), atX);
+      const got = await notesSince(async () => {
+        await thumbs.down(1, L.stick.x, L.stick.y);
+        await thumbs.move(1, L.stick.x, L.stick.y + (dir === 'up' ? -34 : 34));
+        await waitGame(s.page, 120);
+        if (button) await press(button, 120);
+        else await waitGame(s.page, 600);
+        await thumbs.up(1);
+      }, 400);
+      check(got, want, `stick ${dir}${button ? ` + ${button.toUpperCase()}` : ' held'}`);
+    }
+    if (TOUCH_AIR[id]) {
+      await reset(id);
+      await waitGame(s.page, 800);
+      const got = await notesSince(async () => {
+        // Jump, and press again once he's off the ground and near the top (touch events take a while headless).
+        await thumbs.down(2, L.jump.x, L.jump.y);
+        await waitUntil(s.page, () => !window.__level.player.grounded && window.__level.player.vy > -120);
+        await thumbs.up(2);
+        await press('jump', 500);
+      }, 300);
+      check(got, TOUCH_AIR[id], 'JUMP, then JUMP in the air');
+    }
+    await s.page.evaluate(() => window.__game.scene.getScene('Touch').tracks?.clear?.());
+    if (s.errors.length > errorsBefore) failures.push(`page errors: ${[...new Set(s.errors.slice(errorsBefore).map((e) => e.error))].join(' | ')}`);
+    results.push({ name: `aliens-touch-${id}`, failures, note: 'holds and stick variants on touch' });
+  }
+  // The Gwen button sits by SPECIAL: a press on each button must still be that button while she's there.
+  const failures = [];
+  s.where = 'aliens-touch-gwen';
+  // A replay of Chapter 2: she joins once Ben's on the ground.
+  await startLevel(s, { levelId: 'ch2', checkpoint: 'cp-canyon' });
+  await sleep(1500);
+  await s.skip(4);
+  await waitUntil(s.page, () => window.__game.scene.getScene('Touch').gwen.root.visible, 20000);
+  const L = await touchLayout(s.page);
+  if (!L.gwen.shown) failures.push('Gwen\'s button never showed (nothing to check)');
+  else {
+    await s.page.evaluate(() => {
+      const l = window.__level;
+      l.player.setInvulnerable(1e9, false);
+      if (l.omni.omnitrix.state === 'active') l.omni.forceRevert('forced');
+    });
+    await waitGame(s.page, 600);
+    // Ben: ATTACK punches, SPECIAL rolls; neither casts a spell. Pressed on the side of each button nearest Gwen's.
+    for (const [button, want] of [['attack', ['punch']], ['special', ['roll']]]) {
+      const b = L[button];
+      const towardGwen = Math.atan2(L.gwen.y - b.y, L.gwen.x - b.x);
+      const x = b.x + Math.cos(towardGwen) * b.r * 0.8;
+      const y = b.y + Math.sin(towardGwen) * b.r * 0.8;
+      await s.page.evaluate(() => {
+        window.__qaAliens.notes.length = 0;
+        window.__qaCasts = 0;
+        window.__qaCast = () => window.__qaCasts++;
+        window.__bus.on('gwen:cast', window.__qaCast);
+      });
+      await thumbs.down(2, x, y);
+      await waitGame(s.page, 120);
+      await thumbs.up(2);
+      await waitGame(s.page, 700);
+      const got = await s.page.evaluate(() => window.__qaAliens.notes.slice());
+      if (!want.some((n) => got.includes(n))) failures.push(`${button.toUpperCase()} pressed by Gwen's button didn't ${want[0]} (got ${got.join(',') || 'nothing'})`);
+      const casts = await s.page.evaluate(() => {
+        window.__bus.off('gwen:cast', window.__qaCast);
+        return window.__qaCasts;
+      });
+      if (casts > 0) failures.push(`${button.toUpperCase()} cast a spell`);
+    }
+  }
+  results.push({ name: 'aliens-touch-gwen', failures, note: `Gwen's button ${L.gwen.shown ? 'shown' : 'not shown'}` });
+  await cdp.detach();
+  return results;
+}
+
 // ------------------------------------------------------------------ main
 
 /** A file with every alien and Chapters 1-10 cleared: Training's dial is the file's, and every chapter is open. */
-function fullSave() {
+function fullSave(touch) {
   const now = Date.now();
   const chapter = { completed: true, clears: 1, cards: [], bests: {} };
   const chapters = Object.fromEntries(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'].map((id) => [id, chapter]));
   const aliens = ['heatblast', 'fourarms', 'xlr8', 'wildmutt', 'stinkfly', 'upgrade', 'diamondhead', 'ghostfreak', 'greymatter', 'ripjaws', 'ricochet', 'bramble'];
-  const slot = { createdAt: now, lastPlayedAt: now, playTimeMs: 1, difficulty: 'normal', chapters, unlockedAliens: aliens, resume: null, achievements: {}, lifetime: {}, jokes: [] };
-  return { version: 4, muted: true, settings: { reduceFlashing: false, shake: 1, touchControls: 'off', ghost: false, finds: false }, lastSlot: 0, slots: [slot, null, null] };
+  // On touch, Gwen knows her spells and comes along on replays (her button sits by SPECIAL: the touch section checks it).
+  const slot = { createdAt: now, lastPlayedAt: now, playTimeMs: 1, difficulty: 'normal', chapters, unlockedAliens: aliens, resume: null, achievements: {}, lifetime: {}, jokes: [], seen: touch ? ['spell:shield', 'spell:stun', 'spell:reveal'] : [] };
+  return { version: 4, muted: true, settings: { reduceFlashing: false, shake: 1, touchControls: touch ? 'on' : 'off', ghost: false, finds: false, gwenInReplays: touch }, lastSlot: 0, slots: [slot, null, null] };
 }
 
 export async function alienPass(s, args, installFreezeWatch) {
   const only = args.aliens ? String(args.aliens).split(',') : null;
   const onlyLevels = args.levels ? String(args.levels).split(',') : null;
-  const sections = new Set(String(args['alien-parts'] ?? 'demos,changes,races,chapters').split(','));
-  await s.context.addInitScript(`try { localStorage.setItem('ben10-omnitrix-summer', ${JSON.stringify(JSON.stringify(fullSave()))}); } catch {}`);
+  // On a touch size only the touch section runs (the rest is the same on every size).
+  const sections = new Set(String(args['alien-parts'] ?? (s.touch ? 'touch' : 'demos,changes,races,chapters')).split(','));
+  await s.context.addInitScript(`try { localStorage.setItem('ben10-omnitrix-summer', ${JSON.stringify(JSON.stringify(fullSave(s.touch)))}); } catch {}`);
   await s.context.addInitScript(AUDIO_TRACKER);
   await s.goto('training=1&mute=1', 'aliens-boot');
   await s.waitScene('Level');
@@ -537,6 +737,7 @@ export async function alienPass(s, args, installFreezeWatch) {
   if (sections.has('demos')) for (const r of await demos(s, only, args)) log(r);
   if (sections.has('races')) for (const r of await races(s)) log(r);
   if (sections.has('changes')) for (const r of await changes(s, only, aliens, args)) log(r);
-  if (sections.has('chapters')) for (const r of await chapters(s, onlyLevels, only, !!args['alien-full'])) log(r);
+  if (sections.has('touch') && s.touch) for (const r of await touchSection(s, only ?? aliens)) log(r);
+  if (sections.has('chapters')) for (const r of await chapters(s, onlyLevels, only, !!args['alien-full'], !!args.debug)) log(r);
   return results;
 }

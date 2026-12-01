@@ -36,6 +36,7 @@ Upgrade timing out in every machine; Ghostfreak's phase ending in a phase wall; 
 - **changes:** each form in the middle of a move (J held, K held, Up+K, in the air, K in the air, Down) swapped, timed out, broken and killed. Afterwards Ben must be visible and unfaded, his body the form's size, gravity on out of the water, nothing locked, phased or held, the camera's zoom back, and the HUD's form his. Over each form's run: no held sound left playing as Ben, no shot left in flight, no event listeners added.
 - **races:** a cutscene, a story revert and a roll during the wind-up.
 - **chapters:** three checkpoints of every chapter, each form on the dial doing J held, K, K held, Up+J, Up+K, a double jump and Down there; the same checks, plus page errors and a long hit-stop.
+- **touch** (on a touch size, `--sizes=phone`): real multi-touch through the DevTools protocol, the left thumb on the stick and the right on a button: every form's ATTACK and SPECIAL held, the stick variants (Four Arms' clap, Diamondhead's platform by the trench, XLR8's up-dash, Wildmutt's high pounce, Bramble's root), a jump in the air (Heatblast's rocket, Stinkfly's wings), and, with Gwen along on a replay, ATTACK and SPECIAL pressed on the side nearest her button still punch and roll and cast nothing.
 
 By default the changes rotate (each form meets each change once) and the dial is shared out across a chapter's checkpoints; `--alien-full` runs everything. `--aliens=` and `--levels=` narrow it.
 
@@ -49,4 +50,4 @@ By default the changes rotate (each form meets each change once) and the dial is
 6. **Frame rate (a 120 Hz phone, or a throttled one):** XLR8's held flurry, Stinkfly's and Heatblast's glides, Ghostfreak's sink: the same as at 60 Hz.
 7. **T12:** as Ben, punch a barricade in Chapter 1: one thunk a punch.
 8. **Touch:** each form's Up variants with the stick up, the holds on the buttons, Bramble's root with the stick straight down.
-9. `npm test` (`tests/alienPass.test.ts`, `tests/alienPassLevel.test.ts`) and `npm run qa -- --parts=aliens`.
+9. `npm test` (`tests/alienPass.test.ts`, `tests/alienPassLevel.test.ts`), `npm run qa -- --parts=aliens` and `npm run qa -- --parts=aliens --sizes=phone` (touch).
