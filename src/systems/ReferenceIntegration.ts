@@ -33,6 +33,28 @@ export function installReferenceIntegration(world: Phaser.Physics.Arcade.World):
     updateMotion(body, delta);
     if (body.directControl) return;
     body.position.x += referenceOffset(vx, body.velocity.x, delta);
-    body.position.y += referenceOffset(vy, body.velocity.y, delta);
+    const cap = (body as FallCapped).fallCap;
+    // Falling at its cap: a steady speed (no acceleration to correct for this step).
+    if (cap !== undefined && body.velocity.y >= cap - 1e-6) body.velocity.y = cap;
+    else body.position.y += referenceOffset(vy, body.velocity.y, delta);
   };
 }
+
+/**
+ * A falling speed cap (a form's max fall: Ghostfreak's slow sink, the glides) was tuned at 60 Hz, where the
+ * Player caps the speed before the physics step and the step then adds a frame of gravity: the body really falls
+ * at the cap plus one 60 Hz frame of gravity. Capped that way at another frame length it fell at another speed
+ * (8-11% faster at 30 fps, a little slower at 120 Hz), so glides and sinks carried different distances.
+ * `fallCap` is the speed a 60 Hz frame falls at; the step holds a body there (`fallCap` on the body), and
+ * `fallCapBefore` is the cap before the step that lands on it after this frame's gravity. 60 Hz is unchanged.
+ */
+export function fallCap(maxFall: number, gravity: number): number {
+  return maxFall + gravity * REFERENCE_DT;
+}
+
+export function fallCapBefore(maxFall: number, gravity: number, dtMs: number): number {
+  return fallCap(maxFall, gravity) - gravity * (dtMs / 1000);
+}
+
+/** A body the step holds at a falling speed (the player: see `fallCap`). */
+export type FallCapped = Phaser.Physics.Arcade.Body & { fallCap?: number };

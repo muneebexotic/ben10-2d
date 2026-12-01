@@ -27,6 +27,7 @@ import { BREATH, SWIM_BEN, SWIM_FEEL, type SwimStats } from '../config/swim';
 import { createSwimState, enterWater, stepSwim, type SwimWater } from '../systems/swim/SwimMotor';
 import { Breath, type BreathEvent } from '../systems/swim/Breath';
 import { PlayerVisual } from './PlayerVisual';
+import { fallCap, fallCapBefore, type FallCapped } from '../systems/ReferenceIntegration';
 import type { Rect } from './types';
 
 export interface PlayerServices {
@@ -467,6 +468,7 @@ export class Player implements PlayerHandle {
         this.swimState.vy = this.body.velocity.y;
       }
       this.body.setGravityY(0);
+      (this.body as FallCapped).fallCap = undefined;
     } else {
       if (!locked) {
         const res = stepMotor(
@@ -487,7 +489,11 @@ export class Player implements PlayerHandle {
       const scale = (custom ?? gravityScale(this.body.velocity.y, jumpHeld, GRAVITY_TUNING) * this.form.feel.gravityScale) * (heavy?.gravityScale ?? 1);
       this.body.setGravityY(PHYSICS.gravity * (scale - 1));
       const maxFall = heavy?.maxFall ?? this.abilities.maxFallSpeed?.(this.ctx) ?? PLAYER.maxFallSpeed;
-      if (this.body.velocity.y > maxFall) this.body.setVelocityY(maxFall);
+      // The fall speed a 60 Hz frame gives, at any frame length (glides and slow sinks carry the same at 30 or 120 Hz).
+      const g = PHYSICS.gravity * scale;
+      const before = fallCapBefore(maxFall, g, dtMs);
+      if (this.body.velocity.y > before) this.body.setVelocityY(before);
+      (this.body as FallCapped).fallCap = fallCap(maxFall, g);
     }
 
     this.trackSafeGround(dtMs, grounded);

@@ -6,6 +6,8 @@ import type { Projectiles } from '../src/entities/Projectiles';
 import type { Hit, HitKind, HitResult, Rect } from '../src/entities/types';
 import { ShadeBrain } from '../src/entities/enemies/vesper/brains';
 import type { Drone } from '../src/entities/enemies/Drone';
+import type Phaser from 'phaser';
+import { fallCap, fallCapBefore, installReferenceIntegration } from '../src/systems/ReferenceIntegration';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -221,4 +223,39 @@ describe('swap-in moves', () => {
       else expect(rig.count('swapStrike'), a.id).toBeGreaterThanOrEqual(1);
     }
   });
+});
+
+describe('glides and slow falls', () => {
+  /**
+   * A body sinking at a form's slow fall (Ghostfreak, Heatblast's glide, Stinkfly gliding): the Player's cap before
+   * the step, then Arcade's step (gravity, then the move) through the 60 Hz path correction. Returns its speed (px/s).
+   */
+  const sinkSpeed = (hz: number, maxFall: number, gravity: number): number => {
+    const dt = 1 / hz;
+    const body = { velocity: { x: 0, y: 0 }, position: { x: 0, y: 0 }, directControl: false } as unknown as Phaser.Physics.Arcade.Body & { fallCap?: number };
+    const world = {
+      updateMotion: (b: typeof body, delta: number) => {
+        b.velocity.y += gravity * delta;
+      },
+    } as unknown as Phaser.Physics.Arcade.World;
+    installReferenceIntegration(world);
+    let y0 = 0;
+    for (let i = 0; i < hz * 3; i++) {
+      if (i === hz * 2) y0 = body.position.y;
+      body.velocity.y = Math.min(body.velocity.y, fallCapBefore(maxFall, gravity, dt * 1000));
+      body.fallCap = fallCap(maxFall, gravity);
+      world.updateMotion(body, dt);
+      body.position.y += body.velocity.y * dt;
+    }
+    return body.position.y - y0;
+  };
+
+  for (const [name, maxFall, gravity] of [['Ghostfreak', 115, 1150 * 0.75 * 1.5], ['Stinkfly gliding', 105, 1150 * 1.5], ['Heatblast gliding', 140, 1150 * 1.5]] as const) {
+    it(`${name} sinks as fast at 30, 90, 120 and 144 Hz as at 60 Hz (a slow frame sank him faster, a fast screen slower)`, () => {
+      const at60 = sinkSpeed(60, maxFall, gravity);
+      // At 60 Hz it is what it always was: the cap plus one frame of gravity.
+      expect(at60).toBeCloseTo(maxFall + gravity / 60, 0);
+      for (const hz of [30, 90, 120, 144]) expect(sinkSpeed(hz, maxFall, gravity), `${hz} Hz`).toBeCloseTo(at60, 0);
+    });
+  }
 });
