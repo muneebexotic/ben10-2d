@@ -585,3 +585,21 @@ The full gate (2 alternating rounds against main 728da1c) flagged five older sce
 The Chapter 10 scenarios against main's heaviest, alone over four rounds: ch10-bailey 14.42 and ch10-forge 14.59 against ch9-firstlight 16.13 (main) and 15.9 (this). In the two-round full gate the bailey had measured 18.69 against 18.66.
 
 **ch9-hill: +15% against main, accepted.** That four-round run flagged the hill (16.33 against main's 14.2, every round about 2 ms slower). Against the commit from before this work (c06c5e8) it is 2.6% faster, so the ideas didn't cause it. Benched alone, Chapter 9's enemy fix (d297bd7, from the visual bug hunt) costs +20.6% on the hill (16.99 against its parent's 14.09). Main's hill never spawned its 22 shades, gloom crows, rockers and orreries, though the scenario's own title names them; now it simulates them. The hill now costs about what main's heaviest scene does (16.33 against ch9-firstlight's 16.13), and the phone's `?autobench=1` report is the check that matters. Leak check: 63 bus listeners, 17 game event listeners, 429 textures and 40 tweens flat over seven cycles, heap 16.8-18.6 MB, one held sound per restart and none in the menu. The takedown cam's canvas texture is made at a level's first takedown and removed with the level, and its frame listener is only on while frames are being taken.
+
+## Chapter 11 check (Milestone 4 part 10)
+
+**The gate** (`npm run bench`, this build against main 46ecd4c, 4x on the emulated wide phone, two rounds; Chapter 11 plays in bench builds only, so its three scenes are held to main's heaviest scenario). This build also moved every chapter to a WebGL 2 context, so the older scenes were watched for that.
+
+Chapter 11's scenes, mean CPU ms per frame (main's heaviest in the same run: ch9-hill, 20.65):
+
+| Scenario | this | p95 | GC/s |
+|---|---|---|---|
+| ch11-crossing (new) | 9.58 | 15.2 | 0.67 |
+| ch11-heart (new) | 17.23 | 27.7 | 1.46 |
+| ch11-lightsout (new) | 16.65 | 24.7 | 1.08 |
+
+The 3D pass itself is cheap on the CPU (three.js's render and the GL hand-over cost about 0.5-1 ms of a frame in headless Chromium); the world renders on the GPU into its own target, which the phone's report has to measure. **No leaks:** flat over seven chapter cycles (64 EventBus listeners, 429 textures, 7-10 audio sources with none held, heap 16.7 to 18.7 MB).
+
+The first full run flagged four older scenes, during which other work was running on the machine: ch6-fair p95, ch8-bighead p95, ch10-bailey mean and ch6-hex mean. **A quiet rerun (three rounds)** cleared three: ch6-fair +5.2%, ch8-bighead +0.1%, ch6-hex -15.7%. ch10-bailey failed again, but on its p95 (45.3 against 31.4) after failing on the mean before: its frames swing on both builds (p99 from 55 to 103 ms in single rounds). Across its five WebGL 2 rounds it averaged 20.1 ms against main's 18.8 (+7%, inside the 10% margin).
+
+**Is it the WebGL 2 context?** The same scene with this build forced onto WebGL 1 (`--query=ctx=webgl1`, three rounds): 17.53 against main's 18.54 (-5.4%), "No regression against main at 4x, and no leaks." So in headless Chromium (SwiftShader, software GL) WebGL 2 costs the bailey at most a few per cent of a noisy frame; nothing else in the build does. Kept: Chapters 11-12 need WebGL 2, and a real GPU decides. **The phone's `?autobench=1` is the final word:** it plays THE BAILEY, THE CROSSING, THE HEART and LIGHTS OUT, and `?ctx=webgl1` lets the owner compare the old context on the same phone.
