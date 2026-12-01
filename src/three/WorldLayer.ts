@@ -45,6 +45,11 @@ export class WorldLayer {
   private disposed = false;
   /** Runs right before each render with the camera set (billboards, light follow). */
   onBeforeRender: (() => void) | null = null;
+  /**
+   * A camera of its own instead of the lane's (a ride seen from behind: THE CROSSING). Its aspect follows the view;
+   * nothing on the lane lines up with it, so the scene drawing it shows no lane.
+   */
+  freeCamera: THREE.PerspectiveCamera | null = null;
 
   constructor(scene: Phaser.Scene) {
     this.game = scene.game;
@@ -73,16 +78,25 @@ export class WorldLayer {
     const h = Math.max(1, Math.round(vh * scale));
     const target = this.ensureTarget(w, h, THREE_LAYER.samples[q]);
 
-    const f = laneFrustum(cam.worldView, this.eye, THREE_LAYER.near, THREE_LAYER.far, this.frustum);
-    const c = this.camera;
-    c.position.set(f.eyeX, f.eyeY, f.eyeZ);
-    c.quaternion.identity();
-    c.updateMatrix();
-    c.updateMatrixWorld(true);
-    c.near = f.near;
-    c.far = f.far;
-    c.projectionMatrix.makePerspective(f.left, f.right, f.top, f.bottom, f.near, f.far);
-    c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+    let c: THREE.PerspectiveCamera = this.camera;
+    if (this.freeCamera) {
+      c = this.freeCamera;
+      if (Math.abs(c.aspect - vw / vh) > 1e-3) {
+        c.aspect = vw / vh;
+        c.updateProjectionMatrix();
+      }
+      c.updateMatrixWorld(true);
+    } else {
+      const f = laneFrustum(cam.worldView, this.eye, THREE_LAYER.near, THREE_LAYER.far, this.frustum);
+      c.position.set(f.eyeX, f.eyeY, f.eyeZ);
+      c.quaternion.identity();
+      c.updateMatrix();
+      c.updateMatrixWorld(true);
+      c.near = f.near;
+      c.far = f.far;
+      c.projectionMatrix.makePerspective(f.left, f.right, f.top, f.bottom, f.near, f.far);
+      c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+    }
     this.onBeforeRender?.();
 
     renderer.resetState();

@@ -6,6 +6,14 @@ import type { Line } from '../story/Dialogue';
  * with portraits painted in code.
  */
 
+/** THE CROSSING's lift-off from Ravenspire at dawn: the Vigil's skiff, never flown in four hundred years. */
+export const CH11_LAUNCH: readonly Line[] = [
+  { who: 'max', text: 'FORTY-EIGHT HOURS. THE VIGIL KEPT THIS BOAT FOR FOUR HUNDRED YEARS. NOBODY EVER FLEW IT.', ms: 3000, mood: 'neutral' },
+  { who: 'gwen', text: 'THAT IS NOT REASSURING, GRANDPA.', ms: 1800, mood: 'shocked' },
+  { who: 'ben', text: 'I\'LL RIDE UP FRONT. ANYTHING IN THE WAY, I BLAST IT.', ms: 2200, mood: 'happy' },
+  { who: 'max', text: 'STEER WITH THE STICK. THE RINGS ARE THE SAFE LANES. AND BEN... DUCK.', ms: 2600, mood: 'neutral' },
+];
+
 /** The cold open, on the dock: the skiff has landed on the shell of the Lantern. */
 export const CH11_DOCK: readonly Line[] = [
   { who: 'max', text: 'LANDED. MOSTLY. THE VIGIL\'S LITTLE BOAT FLIES BETTER THAN IT LOOKS.', ms: 2600, mood: 'neutral' },

@@ -91,6 +91,11 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'nobody-was-here', title: 'NOBODY WAS HERE', text: 'A SHADOW RUN OF RAVENSPIRE WITHOUT ONE TAKEDOWN', icon: 'star' },
   { id: 'bush', title: 'WAS THAT BUSH ALWAYS THERE?', text: 'LET A GUARD WALK RIGHT PAST BRAMBLE ROOTED AS A SHRUB', icon: 'bramble' },
   { id: 'disarmed', title: 'DISARMED', text: "TEAR IRONCROWN'S SHIELD AWAY WITH A SNAG", icon: 'boss' },
+  // Chapter 11 (the Lantern).
+  { id: 'flight-school', title: 'FLIGHT SCHOOL', text: 'FLY THE CROSSING WITHOUT A SCRATCH', icon: 'star' },
+  { id: 'random-access', title: 'RANDOM ACCESS', text: 'CLEAR ALL THREE ROOMS OF THE HEART WITHOUT A HIT', icon: 'omnitrix' },
+  { id: 'five-in-a-room', title: 'FIVE IN A ROOM', text: 'BE FIVE DIFFERENT FORMS IN ONE ROOM OF THE HEART', icon: 'omnitrix' },
+  { id: 'lights-out', title: 'LIGHTS OUT', text: "LONGWATCH'S LAST STAGE WITHOUT TAKING A HIT", icon: 'boss' },
 ];
 
 /** Thrown enemies that bowl over this many in one throw: STEE-RIKE! */

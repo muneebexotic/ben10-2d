@@ -20,7 +20,9 @@ import { HUD_ICONS } from '../scenes/preload/cartoon/cutout/hudIcons';
 import { HUD_PROPS } from '../scenes/preload/cartoon/cutout/hudProps';
 import { FAMILY_PORTRAITS } from '../scenes/preload/cartoon/cutout/familyPortraits';
 import { ENGINE } from '../systems/audio/tracks/karachi';
-import { HUNTERS, MINE } from '../systems/audio/tracks/bounty';
+import { DIVE, HUNTERS, MINE } from '../systems/audio/tracks/bounty';
+import { CROSSING_SCENE, CrossingScene } from '../scenes/level/lantern/crossing/CrossingScene';
+import { SCENES } from '../scenes/SceneKeys';
 import { LongwatchBoss } from '../entities/bosses/longwatch/LongwatchBoss';
 import { buildLanternStory } from '../scenes/level/lantern/story';
 import type { ChapterModule } from './types';
@@ -57,6 +59,7 @@ export const CHAPTER: ChapterModule = {
   },
   // Until the owner's recordings arrive: Chapter 5's mine on the shell, Chapter 6's clockwork engine inside, the
   // hunters' drive in the Heart, the shared boss theme for LONGWATCH.
-  tracks: { mine: MINE, engine: ENGINE, hunters: HUNTERS },
+  tracks: { mine: MINE, engine: ENGINE, hunters: HUNTERS, dive: DIVE },
+  scenes: [{ key: CROSSING_SCENE, scene: CrossingScene, below: SCENES.ui }],
   track: (tileX) => (tileX !== null && tileX >= HEART_X ? 'hunters' : tileX !== null && tileX >= LANTERN_GATE_X ? 'engine' : 'mine'),
 };

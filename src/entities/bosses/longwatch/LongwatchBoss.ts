@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH, FX } from '../../../config/constants';
+import { CH7_HD } from '../../../config/chapter7';
+import { cameraZoom } from '../../../systems/CameraZoom';
 import { LONGWATCH as L, type LongwatchMove } from '../../../config/longwatch';
 import { PALETTE } from '../../../config/palette';
 import { TELL } from '../../../config/tells';
@@ -146,6 +148,9 @@ export class LongwatchBoss implements ArenaBoss {
     this.extraTargets = [this.coat, this.lamp];
     this.extraHazards = [this.coat, this.beam, this.slamZone, this.waveL, this.waveR];
     lanternEnv.boss = { stage: 0, drift: 0, dark: false, down: false, lampX: this.x, lampY: this.y - L.lamp.y };
+    // The ring is wider than a screen at the chapter's zoom: the camera pulls back for the fight (the 3D world with it).
+    cameraZoom.base = CH7_HD.arenaZoom;
+    scene.tweens.add({ targets: scene.cameras.main, zoom: CH7_HD.arenaZoom, duration: 700, ease: 'Sine.InOut' });
     if (w.resumeStage) this.resume(w.resumeStage as LongwatchStage);
     else this.intro();
   }

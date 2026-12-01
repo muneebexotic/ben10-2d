@@ -16,6 +16,7 @@ import type { SetPiece, StoryKit } from '../story/StoryKit';
 import type { UnlockBeat } from '../story/UnlockBeat';
 import { formatCountdown } from './countdown';
 import { FormRoller } from './heart/FormRoller';
+import { Crossing } from './crossing/Crossing';
 import { Heart } from './heart/Heart';
 import { LanternSystems } from './LanternSystems';
 import { loseGhost } from '../vesper/story/ghost';
@@ -232,6 +233,8 @@ class BossLink implements SetPiece {
   readonly storyLock = false;
   private stage = -1;
   private dark = false;
+  /** Damage Ben had taken when LIGHTS OUT began (LIGHTS OUT: none more by the end). */
+  private darkFrom = -1;
 
   constructor(
     private readonly kit: StoryKit,
@@ -251,6 +254,7 @@ class BossLink implements SetPiece {
       this.systems.framing = false;
       this.world.aim(env.stage >= 1 ? { dist: 64, lift: 6, side: 0 } : { dist: 40, lift: 4, side: 0 }, 1.2);
       if (env.stage === 2) {
+        this.darkFrom = kit.runStats().damageTaken;
         this.systems.onPulse = () => this.roller.roll();
         kit.omni.omnitrix.setTimerFrozen(true);
         this.systems.pulseIn(1500);
@@ -264,6 +268,7 @@ class BossLink implements SetPiece {
     if (env.drift !== 0 && p.grounded && !p.dead) p.setVelocityX(p.vx + env.drift * 0.5);
     this.roller.update(dtMs);
     if (env.down && this.stage !== 99) {
+      if (this.darkFrom >= 0 && kit.runStats().damageTaken === this.darkFrom) kit.achievement('lights-out');
       this.stage = 99;
       this.systems.onPulse = null;
       this.systems.pulsing = false;
@@ -352,7 +357,9 @@ export function buildLanternStory(world: LanternWorld) {
     loseGhost(kit, false);
     const systems = new LanternSystems(kit, world, plan, resumeX, fresh);
     const roller = new FormRoller(kit);
-    const intro = fresh ? new Dock(kit, systems) : null;
+    // A fresh start flies THE CROSSING, then the dock's cold open; a death in the ride retries it (its checkpoint).
+    const ride = fresh || kit.startCheckpoint === 'cp-crossing';
+    const intro = ride ? new Crossing(kit, () => new Dock(kit, systems)) : null;
     const boss = kit.level.entities.find((e) => e.type === 'boss');
     const arena = boss && boss.type === 'boss' ? { from: boss.arenaFrom, to: boss.arenaTo } : { from: 324, to: 368 };
     const music = new MusicZones(kit, [
@@ -360,7 +367,7 @@ export function buildLanternStory(world: LanternWorld) {
       { x: plan.gate.x, track: 'engine' },
       { x: plan.rooms[0].from, track: 'hunters' },
     ]);
-    if (!fresh) kit.playMusic(resumeX >= plan.rooms[0].from ? 'hunters' : resumeX >= plan.gate.x ? 'engine' : 'mine');
+    if (!ride) kit.playMusic(resumeX >= plan.rooms[0].from ? 'hunters' : resumeX >= plan.gate.x ? 'engine' : 'mine');
     return {
       intro,
       pieces: [

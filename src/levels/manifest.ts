@@ -320,6 +320,7 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'ch11-card-leap' },
     ],
     checkpoints: [
+      { id: 'cp-crossing', label: 'THE CROSSING' },
       { id: 'cp-shell', label: 'THE SHELL' },
       { id: 'cp-gate', label: 'THE GATE' },
       { id: 'cp-inner', label: 'THE INNER WALL' },

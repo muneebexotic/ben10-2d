@@ -146,7 +146,8 @@ platforms.push({ x: 302, y: 33, w: 4 }, { x: 311, y: 33, w: 4 }, { x: 299, y: 36
 wall(370, 0, 2, H);
 
 const entities: EntitySpawn[] = [
-  // ---- The dock and THE SHELL
+  // ---- THE CROSSING (the ride lands at the dock; a death in it retries the ride) and THE SHELL
+  { type: 'checkpoint', id: 'cp-crossing', x: 8, y: 36, density: 'sparse', label: 'THE CROSSING', hidden: true },
   { type: 'checkpoint', id: 'cp-shell', x: 12, y: 36, density: 'sparse', label: 'THE SHELL' },
   { type: 'lantern', kind: 'tinker', x: 28, y: 36 },
   { type: 'lantern', kind: 'tinker', x: 31, y: 36 },
