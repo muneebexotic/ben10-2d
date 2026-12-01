@@ -93,6 +93,8 @@ export class Omnitrix {
   private holdRolled = false;
   /** Out of time and waiting for room to change back (reported once). */
   private crampedWait = false;
+  /** The shield broke where there was no room to change back (Grey Matter in a vent): the revert waits for him to get out. */
+  private revertOwed = false;
   /** Aliens on the dial that can't be used right now (Kevin stole their DNA). */
   private readonly blocked = new Set<string>();
 
@@ -395,8 +397,11 @@ export class Omnitrix {
   /** Ends the transformation early (heavy damage, jammer field) and starts the full cooldown. */
   revert(reason: RevertReason): OmnitrixEvent[] {
     if (this._state !== 'active' || this.activeAlien === null) return [];
-    // No room to change back (a vent): a broken shield waits like the timer does. Story reverts still happen.
-    if (reason === 'damage' && this.config.cramped?.()) return [];
+    // No room to change back (a vent): a broken shield waits like the timer does, and happens the moment he's out. Story reverts still happen.
+    if (reason === 'damage' && this.config.cramped?.()) {
+      this.revertOwed = true;
+      return [];
+    }
     return this.enterCooldown(reason, 0);
   }
 
@@ -406,6 +411,7 @@ export class Omnitrix {
 
     if (this._state === 'active') {
       this.sinceChangeMs += dtMs;
+      if (this.revertOwed && !this.config.cramped?.()) return this.enterCooldown('damage', 0);
       if (this.frozen) return events;
       if (this.holdLeftMs > 0) {
         this.holdLeftMs -= dtMs;
@@ -518,6 +524,8 @@ export class Omnitrix {
   private setMisfire(wantedId: string | null, gotId: string | null): void {
     this.misfire = wantedId !== null && gotId !== null ? { wantedId, gotId, improvised: false } : null;
     this.fixOwed = this.misfire !== null;
+    // Every change of form passes through here: a revert owed by the form before is void.
+    this.revertOwed = false;
   }
 
   private enterCooldown(reason: RevertReason, overflowMs: number): OmnitrixEvent[] {

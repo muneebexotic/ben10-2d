@@ -13,6 +13,7 @@ import { TRAINING_ARENA } from '../src/levels/training';
 import { GAME_OVER_TIPS } from '../src/ui/gameOverTips';
 import { BAT } from '../src/config/mutants';
 import { TRAINING_ENEMIES } from '../src/systems/TrainingState';
+import { Omnitrix } from '../src/systems/Omnitrix';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -306,5 +307,50 @@ describe("the game's promises about the forms", () => {
     expect(tip!.text).toContain(`${words[BAT.slimeGroundsAt]} QUICK GLOBS`);
     // Training's line for the bat says the same.
     expect(TRAINING_ENEMIES.find((e) => e.kind === 'bat')!.hint).toContain(`${words[BAT.slimeGroundsAt]} GLOBS`);
+  });
+});
+
+describe('Grey Matter in a vent (no room to change back)', () => {
+  const watch = (cramped: { on: boolean }) =>
+    new Omnitrix({ transformDurationMs: 10_000, cooldownMs: 5_000, warningMs: 5_000, wrongTransformChance: 0, swapEnabled: true, swapCostMs: 3_000, cramped: () => cramped.on }, ['greymatter', 'fourarms']);
+
+  it('a timeout in a vent waits, says so once, and changes him back as soon as he is out', () => {
+    const room = { on: false };
+    const o = watch(room);
+    o.select('greymatter');
+    o.transform();
+    room.on = true;
+    const events = [...o.update(10_000), ...o.update(500), ...o.update(500)];
+    expect(events.filter((e) => e.type === 'cramped')).toHaveLength(1);
+    expect(o.state).toBe('active');
+    room.on = false;
+    expect(o.update(16).some((e) => e.type === 'reverted')).toBe(true);
+  });
+
+  it('a shield broken in a vent changes him back as soon as he is out (it was forgotten: he carried on with no shield)', () => {
+    const room = { on: false };
+    const o = watch(room);
+    o.select('greymatter');
+    o.transform();
+    room.on = true;
+    expect(o.revert('damage')).toEqual([]);
+    expect(o.update(500)).toEqual([]);
+    room.on = false;
+    const out = o.update(16);
+    expect(out.find((e) => e.type === 'reverted')).toEqual({ type: 'reverted', alienId: 'greymatter', reason: 'damage' });
+    expect(o.state).toBe('cooldown');
+  });
+
+  it('a waiting revert is dropped when something else changes him first (a swap out of the vent, a story revert)', () => {
+    const room = { on: true };
+    const o = watch(room);
+    o.select('greymatter');
+    o.transform();
+    o.revert('damage');
+    room.on = false;
+    o.select('fourarms');
+    o.forceInto('fourarms');
+    expect(o.update(16).some((e) => e.type === 'reverted')).toBe(false);
+    expect(o.activeAlienId).toBe('fourarms');
   });
 });
