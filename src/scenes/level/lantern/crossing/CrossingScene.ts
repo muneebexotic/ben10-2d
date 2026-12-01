@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import * as THREE from 'three';
 import { CROSSING as C } from '../../../../config/crossing';
-import { LANTERN_WORLD } from '../../../../config/lantern';
 import { WorldLayer } from '../../../../three/WorldLayer';
 import { glowTexture, toonRamp } from '../world/textures';
 import { makeSkiff, makeStar } from '../world/props';
@@ -253,6 +252,5 @@ export class CrossingScene extends Phaser.Scene {
     for (let i = n; i < 12; i++) this.boltMesh.setMatrixAt(i, this.hide);
     this.boltMesh.instanceMatrix.needsUpdate = true;
     if (this.boltMesh.instanceColor) this.boltMesh.instanceColor.needsUpdate = true;
-    void LANTERN_WORLD;
   }
 }

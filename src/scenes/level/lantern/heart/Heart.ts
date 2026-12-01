@@ -75,7 +75,6 @@ export class Heart implements SetPiece {
   private machines: Drone[] = [];
   private readonly spares: Array<{ x: number; y: number; img: Phaser.GameObjects.Arc; backAt: number }> = [];
   private inHeart = false;
-  private hits = 0;
   private hitAtStart = 0;
   private said = false;
   /** Five forms in one room (FIVE IN A ROOM). */
@@ -191,7 +190,6 @@ export class Heart implements SetPiece {
     kit.fx.popText(kit.player.x, kit.player.y - 50, 'ROOM CLEAR!', PALETTE.lantern, 1.2);
     // RANDOM ACCESS: all three rooms without a hit.
     if (this.cleared.size === this.plan.rooms.length && (kit.runStats().damageTaken) === this.hitAtStart) kit.achievement('random-access');
-    void this.hits;
   }
 
   destroy(): void {
