@@ -43,6 +43,8 @@ const PERFECT_QUIPS = ['NAILED IT!', 'TOO SLOW, TIN CAN!', 'PERFECT TIMING!', 'D
  */
 export class TransformSequence {
   private busyUntil = 0;
+  /** Counts every form change; a wind-up that finishes after another one (a story revert, a Heart roll) stands down. */
+  private changes = 0;
   private zoomTween: Phaser.Tweens.Tween | null = null;
   private concealUntilGag = false;
 
@@ -65,7 +67,8 @@ export class TransformSequence {
     const windupMs = (opts.first ? 520 : 240) + (misfire ? MISFIRE.glitchWindupMs : 0);
     const cam = scene.cameras.main;
 
-    player.controlsEnabled = false;
+    const change = ++this.changes;
+    player.transformHeld = true;
     player.visual.play('watch');
     player.setInvulnerable(windupMs + PLAYER.transformInvulnMs);
     time.slowMo(0.12, windupMs, 180);
@@ -88,10 +91,16 @@ export class TransformSequence {
     this.busyUntil = scene.time.now + windupMs + 200;
 
     scene.time.delayedCall(windupMs, () => {
+      player.transformHeld = false;
+      if (change !== this.changes || player.dead) {
+        // The watch moved on during the wind-up (the story reverted him, the Heart rolled him, he went down): nothing to become.
+        this.concealUntilGag = false;
+        this.zoomTo(cameraZoom.base, CAMERA.transformZoomMs, 'Quad.easeOut');
+        return;
+      }
       const px = player.x;
       const py = player.centerY;
       player.setForm(alien);
-      player.controlsEnabled = true;
       player.setInvulnerable(PLAYER.transformInvulnMs);
       player.squash(1.55, 0.6);
 
@@ -171,6 +180,7 @@ export class TransformSequence {
    */
   swap(alien: FormDefinition, opts: { perfect: boolean; fix: boolean; misfire?: MisfireInfo }): void {
     const { scene, player, fx, time } = this.d;
+    this.changes++;
     const px = player.x;
     const py = player.centerY;
     player.setForm(alien, player.shieldRatio);
@@ -231,6 +241,7 @@ export class TransformSequence {
 
   revert(reason: 'timeout' | 'damage' | 'jammed' | 'forced'): void {
     const { scene, player, fx, time } = this.d;
+    this.changes++;
     const x = player.x;
     const y = player.centerY;
     player.setForm(HUMAN_FORM);

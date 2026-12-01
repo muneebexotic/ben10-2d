@@ -67,7 +67,13 @@ export class Player implements PlayerHandle {
   formHp = 0;
   facing: 1 | -1 = 1;
   hasWatch = false;
-  controlsEnabled = true;
+  /** Set by cutscenes and set pieces: false while the story holds Ben. */
+  private storyControls = true;
+  /**
+   * The transformation's wind-up holds him too, separately, so a cutscene that
+   * starts during it keeps its own hold when the wind-up lets go.
+   */
+  transformHeld = false;
   dead = false;
   now = 0;
   /** Cutscene auto-walk direction; overrides input when set. */
@@ -266,6 +272,15 @@ export class Player implements PlayerHandle {
   }
 
   // ------------------------------------------------------------ State
+
+  /** False while anything holds Ben (a cutscene, a set piece, the transformation's wind-up). */
+  get controlsEnabled(): boolean {
+    return this.storyControls && !this.transformHeld;
+  }
+
+  set controlsEnabled(on: boolean) {
+    this.storyControls = on;
+  }
 
   get inputEnabled(): boolean {
     return this.controlsEnabled && !this.dead && this.now >= this.stunUntil;
