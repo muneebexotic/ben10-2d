@@ -1829,6 +1829,7 @@ export class LevelScene extends Phaser.Scene {
     this.emitHealth(0);
     this.emitFormHealth(0);
     EventBus.emit('stats:update', this.statsPayload());
+    this.dialogue.resend();
     if (arena?.fighting && arena.boss) {
       EventBus.emit('boss:show', { name: arena.boss.name, subtitle: arena.boss.subtitle });
       EventBus.emit('boss:health', { ratio: arena.boss.hp / arena.boss.maxHp, phase: arena.boss.phase });

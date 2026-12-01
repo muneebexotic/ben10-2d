@@ -123,6 +123,8 @@ export interface GameEvents {
   'story:cue': { cue: string };
   /** A whisper in the corner of the screen (Ghostfreak). */
   'hud:whisper': { text: string; color: number };
+  /** The watch's self-destruct countdown under the dial (Chapter 11): null hides it; `warn` fills the ring (0-1) before a pulse. */
+  'hud:countdown': { text: string | null; warn: number; pulse: boolean };
   'hud:visible': { visible: boolean; omnitrix?: boolean };
   /** Control prompts held back while a full-screen overlay (a puzzle, the tower) has the screen. */
   'hud:promptMute': { muted: boolean };

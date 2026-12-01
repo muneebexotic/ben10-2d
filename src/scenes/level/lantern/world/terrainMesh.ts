@@ -9,7 +9,8 @@ type Palette = { top: number; front: number; side: number };
 /** Which plating a stretch of the level uses (tiles): the shell outside, the inner wall, the Heart. */
 export function platingAt(x: number, gateX: number, heartX: number): Palette {
   const P = LANTERN_WORLD.plating;
-  return x < gateX ? P.shell : x < heartX ? P.inner : P.heart;
+  // The shell is thick: its wall round the doorway (a few tiles past the gate's line) is still the outside's plating.
+  return x < gateX + 4 ? P.shell : x < heartX ? P.inner : P.heart;
 }
 
 /** Tiny per-block variation so neighbouring plates don't read as one sheet. */

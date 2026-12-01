@@ -136,3 +136,47 @@ export const ANVIL = {
   restMs: [1300, 1900] as const,
   contactDamage: 1,
 } as const;
+
+/** The story's numbers (scenes/level/lantern/). Countdown times are story seconds. */
+export const CH11_STORY = {
+  /** The countdown when the skiff lands (the watch then skips: time runs strange this near the star). */
+  countdownArrive: 47 * 3600 + 12 * 60,
+  countdownAfterSkip: 31 * 3600,
+  /** Story seconds that pass per real second, by stretch (tiles from): the nearer the star, the faster. */
+  countdownRate: [
+    { from: 0, rate: 60 },
+    { from: 96, rate: 150 },
+    { from: 252, rate: 900 },
+    { from: 320, rate: 40 },
+  ] as ReadonlyArray<{ from: number; rate: number }>,
+  /** Where a restart picks the countdown up (tiles from, story seconds). */
+  countdownAt: [
+    { from: 0, left: 31 * 3600 },
+    { from: 70, left: 29 * 3600 },
+    { from: 100, left: 26 * 3600 },
+    { from: 158, left: 21 * 3600 },
+    { from: 252, left: 9 * 3600 },
+    { from: 320, left: 50 * 60 },
+  ] as ReadonlyArray<{ from: number; left: number }>,
+  /** It never reaches zero in play (story time, not a fail timer). */
+  countdownFloor: 9 * 60 + 59,
+  /** The pulse's beat by stretch (tiles from, ms between pulses). */
+  pulseEvery: [
+    { from: 0, ms: 6800 },
+    { from: 96, ms: 5600 },
+    { from: 252, ms: 3600 },
+    { from: 320, ms: 4400 },
+  ] as ReadonlyArray<{ from: number; ms: number }>,
+  /** Forms too heavy for a bellows' gust (Bramble rooted is too: he's cloaked). */
+  heavyForms: ['fourarms', 'diamondhead'] as readonly string[],
+  /** The gate's reveal: how long the camera holds pulled back (ms) before it eases home, and how far it zooms out. */
+  revealMs: 4200,
+  revealZoom: 1,
+  /** THE LEAP: standing in the tube this long fires it (ms); the arc's peak above the higher end (tiles). */
+  leapChargeMs: 450,
+  leapApex: 13,
+  /** Falling this far under the tube's floor (tiles) is a fall into the hollow: the catch-net puts Ben back. */
+  leapCatchRows: 7,
+  /** The eye while flying across. */
+  leapEye: { dist: 95, lift: -6, side: -10 },
+} as const;

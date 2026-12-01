@@ -1,4 +1,5 @@
 import type { EntitySpawn, LevelData, PlatformSpan, SolidRect, WaterSpan } from './types';
+import { CH11_OUTRO } from '../scenes/level/lantern/lines';
 
 /**
  * Chapter 11: Self-Destruct (GAME_DESIGN.md, Act 4), played in 3D: the lane is
@@ -133,14 +134,14 @@ carve(232, 0, 20, H - 1);
 
 // ---- THE HEART (floor row 38): three rooms on the rings.
 hill(252, 38, 120);
-// Room A: a gap in the ring, a high ledge.
-carve(262, 38, 4, 4);
+// Room A: a gap in the ring (shallow enough to jump out of), a high ledge.
+carve(262, 38, 4, 3);
 platforms.push({ x: 267, y: 34, w: 4 }, { x: 258, y: 34, w: 3 });
 // Room B: a step too high for a plain jump (a plate up to it), a bellows on top.
 wall(286, 33, 10, 5);
 platforms.push({ x: 283, y: 35, w: 2 });
-// Room C: two lamplighters on ledges.
-platforms.push({ x: 302, y: 33, w: 4 }, { x: 311, y: 33, w: 4 });
+// Room C: two lamplighters on ledges, plates up to each so any form can reach them.
+platforms.push({ x: 302, y: 33, w: 4 }, { x: 311, y: 33, w: 4 }, { x: 299, y: 36, w: 2 }, { x: 315, y: 36, w: 2 });
 // The end wall.
 wall(370, 0, 2, H);
 
@@ -191,7 +192,7 @@ const entities: EntitySpawn[] = [
   // ---- LONGWATCH
   { type: 'checkpoint', id: 'cp-longwatch', x: 321, y: 38, density: 'sparse', label: 'LONGWATCH' },
   { type: 'smoothy', x: 319, y: 38 },
-  // BOSS-TODO { type: 'boss', kind: 'longwatch', x: 358, y: 38, arenaFrom: 324, arenaTo: 368, triggerX: 327, floor: 38, stages: ['cp-turning', 'cp-lightsout'] },
+  { type: 'boss', kind: 'longwatch', x: 358, y: 38, arenaFrom: 324, arenaTo: 368, triggerX: 327, floor: 38, stages: ['cp-turning', 'cp-lightsout'] },
   { type: 'checkpoint', id: 'cp-turning', x: 325, y: 38, density: 'sparse', label: 'THE TURNING', hidden: true },
   { type: 'checkpoint', id: 'cp-lightsout', x: 326, y: 38, density: 'sparse', label: 'LIGHTS OUT', hidden: true },
 ];
@@ -237,5 +238,7 @@ export const CHAPTER_11: LevelData = {
       leap: { x: 229, floor: 38 },
       rooms: HEART_ROOMS,
     },
+    // The ending (GAME_DESIGN.md, Chapter 11, beat 8): the lamp opens, the Thousand, the star dims, the fleet.
+    outro: [...CH11_OUTRO],
   },
 };

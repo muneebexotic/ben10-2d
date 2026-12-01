@@ -19,12 +19,17 @@ import { RIPJAWS_FRAMES } from '../scenes/preload/cartoon/cutout/ripjawsFrames';
 import { HUD_ICONS } from '../scenes/preload/cartoon/cutout/hudIcons';
 import { HUD_PROPS } from '../scenes/preload/cartoon/cutout/hudProps';
 import { FAMILY_PORTRAITS } from '../scenes/preload/cartoon/cutout/familyPortraits';
-import { MANOR } from '../systems/audio/tracks/karachi';
-import { MINE } from '../systems/audio/tracks/bounty';
+import { ENGINE } from '../systems/audio/tracks/karachi';
+import { HUNTERS, MINE } from '../systems/audio/tracks/bounty';
+import { LongwatchBoss } from '../entities/bosses/longwatch/LongwatchBoss';
+import { buildLanternStory } from '../scenes/level/lantern/story';
 import type { ChapterModule } from './types';
 
 /** Where THE HEART starts (tiles): its plating and light. */
 const HEART_X = 252;
+
+/** The world the backdrop made for this level (the story's set pieces move its camera and light). */
+let world: LanternWorld | null = null;
 
 /** Chapter 11, Self-Destruct: the Lantern, in 3D around the lane (HD). */
 export const CHAPTER: ChapterModule = {
@@ -35,11 +40,14 @@ export const CHAPTER: ChapterModule = {
   enter: (scene) => {
     enterLantern(scene, LANTERN_ANIMS);
   },
-  backdrop: (scene, level, world) => {
+  backdrop: (scene, level, lane) => {
     // The 3D world draws the ground; the tile layer stays for collision.
-    world.layer.setVisible(false);
-    return new LanternWorld(scene, level, LANTERN_GATE_X, HEART_X);
+    lane.layer.setVisible(false);
+    world = new LanternWorld(scene, level, LANTERN_GATE_X, HEART_X);
+    return world;
   },
+  story: (kit, resumeX, beats) => buildLanternStory(world!)(kit, resumeX, beats),
+  bosses: { longwatch: { music: 'boss', hologram: [], create: (scene, bw, x) => new LongwatchBoss(scene, bw, x) } },
   art: [{ assets: LANTERN_ASSETS, anims: LANTERN_ANIMS }],
   brains: {
     tinker: () => new TinkerBrain(),
@@ -47,6 +55,8 @@ export const CHAPTER: ChapterModule = {
     bellows: (o) => new BellowsBrain(o),
     anvil: (o) => new AnvilBrain(o),
   },
-  tracks: { manor: MANOR, mine: MINE },
-  track: () => 'manor',
+  // Until the owner's recordings arrive: Chapter 5's mine on the shell, Chapter 6's clockwork engine inside, the
+  // hunters' drive in the Heart, the shared boss theme for LONGWATCH.
+  tracks: { mine: MINE, engine: ENGINE, hunters: HUNTERS },
+  track: (tileX) => (tileX !== null && tileX >= HEART_X ? 'hunters' : tileX !== null && tileX >= LANTERN_GATE_X ? 'engine' : 'mine'),
 };

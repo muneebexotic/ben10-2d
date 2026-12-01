@@ -146,6 +146,18 @@ export class Dialogue {
     EventBus.emit('hud:dialog', { speaker: c.name, text: line.text, color: c.color, voicePitch: c.voicePitch, skip: r.skippable, portrait: c.portrait, mood: line.mood });
   }
 
+  /**
+   * The HUD (re)started (it starts after the level, so a cold open's first line can go out before it listens): the
+   * line on screen now, sent again.
+   */
+  resend(): void {
+    const r = this.run;
+    const line = r && r.index >= 0 ? r.lines[r.index] : undefined;
+    if (!r || !line || line.bubble || !isCastId(line.who)) return;
+    const c = CAST[line.who];
+    EventBus.emit('hud:dialog', { speaker: c.name, text: line.text, color: c.color, voicePitch: c.voicePitch, skip: r.skippable, portrait: c.portrait, mood: line.mood });
+  }
+
   /** Lines without a picture say nothing unless one is up (the older chapters' conversations never send this). */
   private showStill(key: string | null): void {
     if (key === this.still) return;

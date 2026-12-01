@@ -28,12 +28,14 @@ import { AchievementToast } from '../ui/AchievementToast';
 import { achievementById } from '../systems/Achievements';
 import { GwenHud } from '../ui/GwenHud';
 import { Whisper } from '../ui/Whisper';
+import { CountdownHud } from '../ui/CountdownHud';
 import { whisper as whisperSound } from '../aliens/ghostfreak/audio';
 import { CardReveal } from '../ui/CardReveal';
 
 /** HUD overlay. Knows nothing about the Level; everything arrives through the EventBus. */
 export class UIScene extends Phaser.Scene {
   private dial!: OmnitrixDial;
+  private countdown!: CountdownHud;
   private health!: HealthDisplay;
   private bossBar!: BossBar;
   private banner!: Banner;
@@ -79,6 +81,7 @@ export class UIScene extends Phaser.Scene {
     this.comic = new ComicPanel(this, frame);
     this.unlockCard = new UnlockCard(this);
     this.whisper = new Whisper(this);
+    this.countdown = new CountdownHud(this);
     this.gwen = new GwenHud(this);
     this.reveal = new CardReveal(this);
     const toast = new AchievementToast(this, 104);
@@ -92,6 +95,7 @@ export class UIScene extends Phaser.Scene {
       this.splits.setRight(frame.right);
       this.dialog.setRight(frame.right);
       this.whisper.setLeft(frame.left);
+      this.countdown.setLeft(frame.left);
       this.gwen.setLeft(frame.left);
       toast.setLeft(frame.left);
     });
@@ -106,6 +110,7 @@ export class UIScene extends Phaser.Scene {
       this.stats.setVisible(p.visible);
       this.splits.setVisible(p.visible);
       this.gwen.setVisible(p.visible);
+      this.countdown.setVisible(p.visible);
       if (p.omnitrix !== undefined) this.dial.setVisible(p.omnitrix && p.visible, false);
     }, this);
     on('omnitrix:acquired', () => this.dial.setVisible(true, true), this);
@@ -169,6 +174,7 @@ export class UIScene extends Phaser.Scene {
     on('player:formHealth', (p) => this.health.setForm(p.hp, p.max, p.visible, p.delta, getForm(p.formId).theme), this);
     on('player:died', () => (this.dead = true), this);
     on('hud:reset', () => {
+      this.countdown.set(null, 0, false);
       this.dead = false;
       this.alien = false;
       this.prompts.clearAll();
@@ -212,6 +218,7 @@ export class UIScene extends Phaser.Scene {
     on('hud:dialogClear', () => this.dialog.clear(), this);
     on('hud:still', (p) => (p.key ? this.feed.show(p.key) : this.feed.hide()), this);
     on('hud:dialogFill', () => this.dialog.fill(), this);
+    on('hud:countdown', (p) => this.countdown.set(p.text, p.warn, p.pulse), this);
     on('hud:whisper', (p) => {
       this.whisper.show(p.text, p.color);
       playSfx(whisperSound, 0.7);
@@ -269,6 +276,7 @@ export class UIScene extends Phaser.Scene {
     this.comic.update(delta);
     this.unlockCard.update(delta);
     this.whisper.update(delta, now);
+    this.countdown.update(delta);
     this.gwen.update(delta);
 
     const low = !this.alien && this.hp <= 1.5 && this.hp > 0;

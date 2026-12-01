@@ -8,4 +8,6 @@ export const HD_PORTRAITS = {
   umbra: 'hd-portrait-umbra',
   ironcrown: 'hd-portrait-ironcrown',
   squire: 'hd-portrait-squire',
+  longwatch: 'hd-portrait-longwatch',
+  thousand: 'hd-portrait-thousand',
 } as const;

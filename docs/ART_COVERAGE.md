@@ -55,6 +55,7 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | LAMPLIGHTER | 4 | 0 | 0 | 0 | 4 |
 | BELLOWS | 4 | 0 | 0 | 0 | 4 |
 | ANVIL | 5 | 0 | 0 | 0 | 5 |
+| LONGWATCH | 12 | 0 | 0 | 0 | 12 |
 
 ## BEN TENNYSON (`ben`)
 
@@ -776,3 +777,20 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | raise | hammer high, eye red (the tell) | painted |  |
 | slam | hammer down on the floor | painted |  |
 | dazed | staggered, the plate dented | painted |  |
+
+## LONGWATCH (`longwatch`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | standing tall, the lens turning | painted |  |
+| walk | striding, heavy | painted |  |
+| sweepTell | lamp tipped down, burning red (the tell) | painted |  |
+| sweep | lamp sweeping, white-hot | painted |  |
+| raise | key raised high (the tell) | painted |  |
+| slam | key driven into the floor | painted |  |
+| lungeTell | leaning back, lamp red | painted |  |
+| lunge | charging, coat flying | painted |  |
+| overheat | lamp glowing white, steaming, slumped | painted |  |
+| hurt | recoiling | painted |  |
+| defeat | kneeling, the lamp opening | painted |  |
+| talk | leaning down to look | painted |  |

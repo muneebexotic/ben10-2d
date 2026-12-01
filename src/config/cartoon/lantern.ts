@@ -41,3 +41,23 @@ export const ANVIL_CARTOON: CartoonManifest = {
   colors: { iron: 0x4a4e5a, ironLight: 0x7a8090, ironDark: 0x24262e, plate: 0xd8a24a, plateLight: 0xffd88a, eye: 0x6af0e0, eyeTell: 0xff3a3a, hammer: 0x5a5e6a },
   clips: { idle: 'planted, hammer resting on its shoulder', walk: 'stomping', raise: 'hammer high, eye red (the tell)', slam: 'hammer down on the floor', dazed: 'staggered, the plate dented' },
 };
+
+/**
+ * LONGWATCH: a towering brass watchman. His head is a lighthouse lamp-room (a glass lantern on a brass collar under a
+ * domed cap, a great lens turning inside), a long coat of riveted plates, broad boots, and an iron key as long as a
+ * lamppost for a staff. Gentle by build: he swept the Lantern for ten thousand years.
+ */
+export const LONGWATCH_CARTOON: CartoonManifest = {
+  id: 'longwatch',
+  name: 'LONGWATCH',
+  sheets: [],
+  colors: {
+    coat: 0x8a5a2a, coatLight: 0xc88a48, coatDark: 0x4a2e16, plate: 0xd8a24a, plateLight: 0xffd88a, boot: 0x3a2a1e,
+    glass: 0xbfe8f0, lens: 0xfff2c8, lensTell: 0xff3a3a, lensHot: 0xffffff, cap: 0x2a5a5a, key: 0x5a5e6a, keyLight: 0x9aa0aa,
+  },
+  clips: {
+    idle: 'standing tall, the lens turning', walk: 'striding, heavy', sweepTell: 'lamp tipped down, burning red (the tell)', sweep: 'lamp sweeping, white-hot',
+    raise: 'key raised high (the tell)', slam: 'key driven into the floor', lungeTell: 'leaning back, lamp red', lunge: 'charging, coat flying',
+    overheat: 'lamp glowing white, steaming, slumped', hurt: 'recoiling', defeat: 'kneeling, the lamp opening', talk: 'leaning down to look',
+  },
+};

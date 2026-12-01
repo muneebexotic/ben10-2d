@@ -144,19 +144,20 @@ export function makeGate(ramp: THREE.Texture, x: number, centerY: number): THREE
   const g = new THREE.Group();
   const brass = new THREE.MeshToonMaterial({ color: 0xb8843c, gradientMap: ramp });
   const dark = new THREE.MeshToonMaterial({ color: 0x3a2a20, gradientMap: ramp });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(9, 1.6, 10, 48), brass);
+  // A ring round the doorway, set into the shell's face; its blades drawn back into the wall behind it.
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.7, 8, 40), brass);
   g.add(ring);
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.4, 0.5), dark);
-    blade.position.set(Math.cos(a) * 9.8, Math.sin(a) * 9.8, -0.4);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.8, 0.3), dark);
+    blade.position.set(Math.cos(a) * 5.6, Math.sin(a) * 5.6, -0.2);
     blade.rotation.z = a + Math.PI / 2.4;
     g.add(blade);
   }
-  const lamp = new THREE.Mesh(new THREE.TorusGeometry(9, 0.35, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
-  lamp.position.z = 1.4;
+  const lamp = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.18, 6, 40), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+  lamp.position.z = 0.7;
   g.add(lamp);
-  g.position.set(x, centerY, LANTERN_WORLD.terrainFront + 0.2);
+  g.position.set(x, centerY, LANTERN_WORLD.terrainFront + 0.15);
   return g;
 }
 

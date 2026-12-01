@@ -12,7 +12,8 @@ export type CastId =
   | 'deepmaw' | 'korr'
   | 'cacklejack' | 'ironjaw' | 'tangle'
   | 'umbra'
-  | 'ironcrown' | 'squire';
+  | 'ironcrown' | 'squire'
+  | 'longwatch' | 'thousand';
 
 export interface CastMember {
   name: string;
@@ -59,6 +60,9 @@ export const CAST: Record<CastId, CastMember> = {
   // Chapter 10: the Iron Vigil's Grand Marshal and one of his squires (portraits painted from their rigs).
   ironcrown: { name: 'IRONCROWN', color: PALETTE.vigil, portrait: HD_PORTRAITS.ironcrown, voicePitch: 0.45 },
   squire: { name: 'SQUIRE', color: 0xd04a58, portrait: HD_PORTRAITS.squire, voicePitch: 1 },
+  // Chapter 11: the Lantern's watchman (painted from his rig) and the watch's makers (a swarm of lights, painted in code).
+  longwatch: { name: 'LONGWATCH', color: PALETTE.lantern, portrait: HD_PORTRAITS.longwatch, voicePitch: 0.38 },
+  thousand: { name: 'THE THOUSAND', color: 0xfff0b0, portrait: HD_PORTRAITS.thousand, voicePitch: 1.8 },
 };
 
 export function isCastId(id: string): id is CastId {
