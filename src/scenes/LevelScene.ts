@@ -23,7 +23,7 @@ import type { Damageable, Hit, HitResult, Rect } from '../entities/types';
 import { ComboCounter } from '../systems/Combo';
 import { EventBus } from '../systems/EventBus';
 import { Fx } from '../systems/Fx';
-import { InputMap, type Controls } from '../systems/InputMap';
+import { InputMap, emptyControls, type Controls } from '../systems/InputMap';
 import { DEV_TOOLS, launchParams } from '../systems/LaunchParams';
 import { setFrameLength } from '../systems/Pacing';
 import { physicsSteps } from '../systems/PhysicsSteps';
@@ -240,6 +240,9 @@ export class LevelScene extends Phaser.Scene {
   private demo: AlienDemoPilot | null = null;
   private demoAlien = '';
   private readonly demoEnemies: Drone[] = [];
+  /** A demo loop waiting for the transformation's wind-up before it puts Ben in place (he's still Ben during it). */
+  private demoPlaceAfter: MoveDemo | null = null;
+  private readonly demoIdle = emptyControls();
   private story: StoryDirector | null = null;
   private dialogue!: Dialogue;
   private highway: HighwayBackdrop | null = null;
@@ -345,6 +348,8 @@ export class LevelScene extends Phaser.Scene {
     this.demo = null;
     this.demoAlien = demo?.alienId ?? '';
     this.demoEnemies.length = 0;
+    // Phaser keeps the scene object across restarts: a placement left over from the last demo mustn't move Ben here.
+    this.demoPlaceAfter = null;
     if (demo) {
       // The demo's alien, plus whoever it swaps from or to.
       const wanted = [demo.alienId, demoSpec?.dial, demoSpec?.swapFrom];
@@ -1103,7 +1108,12 @@ export class LevelScene extends Phaser.Scene {
     if (perf.governor && quality.sample(delta)) this.onQualityChanged();
     const realDt = Math.min(delta, PHYSICS.maxFrameMs);
     setFrameLength(realDt);
-    const controls = this.demo ? this.demo.read(realDt) : this.inputMap.read();
+    if (this.demoPlaceAfter && !this.sequence.busy) {
+      this.placeDemo(this.demoPlaceAfter);
+      this.demoPlaceAfter = null;
+    }
+    // The demo's bot waits for Ben to be in place (its clock would run on through a slow first frame or two).
+    const controls = this.demo ? (this.demoPlaceAfter ? this.demoIdle : this.demo.read(realDt)) : this.inputMap.read();
 
     // During cinematics the pause button skips instead.
     if (controls.pause && this.state === 'play' && !this.cinematic) {
@@ -1661,7 +1671,8 @@ export class LevelScene extends Phaser.Scene {
     this.player.setInvulnerable(1e9);
     const o = this.omni.omnitrix;
     o.setTimerFrozen(true);
-    o.setConfig({ ...o.settings, cooldownMs: 0, wrongTransformChance: 0 });
+    // No swap lockout: a swap-in demo swaps 0.5 s into its loop (the lockout refused every other loop's).
+    o.setConfig({ ...o.settings, cooldownMs: 0, wrongTransformChance: 0, swapLockoutMs: 0 });
     this.droneWorld.aggressive = spec.enemy !== undefined;
     this.demo = new AlienDemoPilot(spec, (d) => this.restartDemo(d));
     this.restartDemo(spec);
@@ -1671,15 +1682,22 @@ export class LevelScene extends Phaser.Scene {
   private restartDemo(spec: MoveDemo): void {
     for (const d of this.demoEnemies) if (d.alive) d.vanish();
     this.demoEnemies.length = 0;
-    const x = spec.x * TILE + TILE / 2;
-    const ground = this.world.groundBelow(x, 0);
-    this.benchTeleport(x, ground);
-    this.player.setVelocity(0, 0);
     const first = spec.swapFrom ?? this.demoAlien;
     if (this.player.form.id !== first) this.omni.forceInto(first);
     if (spec.swapFrom) this.omni.omnitrix.select(this.demoAlien);
     else if (spec.dial) this.omni.omnitrix.select(spec.dial);
     this.omni.recharge();
+    // The first loop transforms from Ben: he's still Ben through the wind-up (the arena's pool would take him as a pit), so he's put in place after it.
+    this.demoPlaceAfter = this.sequence.busy ? spec : null;
+    if (!this.demoPlaceAfter) this.placeDemo(spec);
+  }
+
+  /** Ben at the demo's start as its alien, with the move's enemy in front of him. */
+  private placeDemo(spec: MoveDemo): void {
+    const x = spec.x * TILE + TILE / 2;
+    const ground = this.world.groundBelow(x, 0);
+    this.benchTeleport(x, ground);
+    this.player.setVelocity(0, 0);
     if (this.player.isAlien) this.player.formHp = this.player.form.maxFormHealth;
     if (spec.enemy) {
       const ex = x + spec.enemy.dx * TILE;
