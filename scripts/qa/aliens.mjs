@@ -304,7 +304,8 @@ async function changes(s, only, aliens, args) {
   await startLevel(s, { levelId: 'training' });
   await sleep(1500);
   await s.skip(2);
-  const baseBus = (await snap(s.page)).bus;
+  const base = await snap(s.page);
+  const baseBus = base.bus;
   for (const alienId of aliens) {
     if (only && !only.includes(alienId)) continue;
     const failures = [];
@@ -359,7 +360,7 @@ async function changes(s, only, aliens, args) {
     });
     await waitGame(s.page, 3500);
     const end = await snap(s.page);
-    if (end.held > 0) failures.push(`${end.held} held sound(s) still playing as human Ben`);
+    if (end.held > base.held) failures.push(`${end.held - base.held} held sound(s) left playing as human Ben`);
     if (end.shots > 0) failures.push(`${end.shots} of his shots still in flight after 3.5 s`);
     if (end.bus > baseBus) failures.push(`event listeners grew from ${baseBus} to ${end.bus}`);
     if (s.errors.length > errorsBefore) failures.push(`page errors: ${[...new Set(s.errors.slice(errorsBefore).map((e) => e.error))].join(' | ')}`);
@@ -467,7 +468,9 @@ async function chapters(s, onlyLevels, onlyAliens, full, debug) {
         lvl.player.setInvulnerable(1e9, false);
         return lvl.omni.omnitrix.unlockedAliens.filter((id) => !lvl.omni.omnitrix.isBlocked(id));
       });
-      const baseBus = (await snap(s.page)).bus;
+      // What's held before any form (Chapter 7's recorded music loops on its own): a form may only add nothing.
+      const base = await snap(s.page);
+      const baseBus = base.bus;
       let played = 0;
       // The dial is shared out across the chapter's checkpoints (each form once a chapter); --alien-full plays every form at each.
       for (const [ai, alienId] of dial.entries()) {
@@ -508,7 +511,7 @@ async function chapters(s, onlyLevels, onlyAliens, full, debug) {
       });
       await waitGame(s.page, 2500);
       const end = await snap(s.page);
-      if (end.held > 0 && end.form === 'ben') failures.push(`${end.held} held sound(s) still playing as human Ben`);
+      if (end.held > base.held && end.form === 'ben') failures.push(`${end.held - base.held} held sound(s) left playing as human Ben`);
       if (end.bus > baseBus + 2) failures.push(`event listeners grew from ${baseBus} to ${end.bus}`);
       if (s.errors.length > errorsBefore) failures.push(`page errors: ${[...new Set(s.errors.slice(errorsBefore).map((e) => e.error))].join(' | ')}`);
       results.push({ name, failures: [...new Set(failures)], note: `${played} forms` });
