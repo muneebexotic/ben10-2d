@@ -21,7 +21,7 @@ import { Heart } from './heart/Heart';
 import { LanternSystems } from './LanternSystems';
 import { loseGhost } from '../vesper/story/ghost';
 import { CH11_DOCK, CH11_FIRST_PULSE, CH11_FURNACES, CH11_RADIO, CH11_REVEAL, CH11_TUBE } from './lines';
-import type { LanternWorld } from './world/LanternWorld';
+import type { LanternView } from './world/view';
 
 /** The dock (the cold open, a fresh start only): the skiff has landed on the shell; the watch skips; the first pulse. */
 class Dock implements StoryIntro {
@@ -102,7 +102,7 @@ class Gate implements SetPiece {
     private readonly kit: StoryKit,
     private readonly plan: LanternPlan,
     private readonly systems: LanternSystems,
-    private readonly world: LanternWorld,
+    private readonly world: LanternView,
     resumeX: number,
   ) {
     this.passed = resumeX > plan.gate.x;
@@ -239,7 +239,7 @@ class BossLink implements SetPiece {
   constructor(
     private readonly kit: StoryKit,
     private readonly systems: LanternSystems,
-    private readonly world: LanternWorld,
+    private readonly world: LanternView,
     private readonly roller: FormRoller,
     private readonly arena: { from: number; to: number },
   ) {}
@@ -290,7 +290,7 @@ class Ending implements SetPiece {
   constructor(
     private readonly kit: StoryKit,
     private readonly systems: LanternSystems,
-    private readonly world: LanternWorld,
+    private readonly world: LanternView,
   ) {
     EventBus.on('story:cue', (e) => this.cue(e.cue), kit.scene);
   }
@@ -347,7 +347,7 @@ class Ending implements SetPiece {
 }
 
 /** Chapter 11's story: the Lantern's systems and its set pieces in play order. */
-export function buildLanternStory(world: LanternWorld) {
+export function buildLanternStory(world: LanternView) {
   return (kit: StoryKit, resumePx: number, _unlockBeats: ReadonlyMap<string, UnlockBeat>): ChapterStory => {
     const resumeX = resumePx / TILE;
     const plan = kit.level.story?.lantern;
@@ -358,8 +358,8 @@ export function buildLanternStory(world: LanternWorld) {
     const systems = new LanternSystems(kit, world, plan, resumeX, fresh);
     const roller = new FormRoller(kit);
     // A fresh start flies THE CROSSING, then the dock's cold open; a death in the ride retries it (its checkpoint).
-    const ride = fresh || kit.startCheckpoint === 'cp-crossing';
-    const intro = ride ? new Crossing(kit, () => new Dock(kit, systems)) : null;
+    const ride = world.has3D && (fresh || kit.startCheckpoint === 'cp-crossing');
+    const intro = ride ? new Crossing(kit, () => new Dock(kit, systems)) : fresh ? new Dock(kit, systems) : null;
     const boss = kit.level.entities.find((e) => e.type === 'boss');
     const arena = boss && boss.type === 'boss' ? { from: boss.arenaFrom, to: boss.arenaTo } : { from: 324, to: 368 };
     const music = new MusicZones(kit, [

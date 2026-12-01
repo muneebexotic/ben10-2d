@@ -1,5 +1,8 @@
 import { CHAPTER_11, LANTERN_GATE_X } from '../levels/chapter11';
 import { LanternWorld } from '../scenes/level/lantern/world/LanternWorld';
+import { FlatLanternWorld } from '../scenes/level/lantern/world/FlatLanternWorld';
+import type { LanternView } from '../scenes/level/lantern/world/view';
+import { threeAvailable } from '../three/renderer';
 import { AnvilBrain, BellowsBrain, LamplighterBrain, TinkerBrain } from '../entities/enemies/lantern/brains';
 import { LANTERN_ANIMS, LANTERN_ASSETS } from '../scenes/preload/cartoon/lantern/lanternSheets';
 import { enterLantern } from '../scenes/level/lantern/presentation';
@@ -31,7 +34,7 @@ import type { ChapterModule } from './types';
 const HEART_X = 252;
 
 /** The world the backdrop made for this level (the story's set pieces move its camera and light). */
-let world: LanternWorld | null = null;
+let world: LanternView | null = null;
 
 /** Chapter 11, Self-Destruct: the Lantern, in 3D around the lane (HD). */
 export const CHAPTER: ChapterModule = {
@@ -44,6 +47,11 @@ export const CHAPTER: ChapterModule = {
   },
   backdrop: (scene, level, lane) => {
     // The 3D world draws the ground; the tile layer stays for collision.
+    if (!threeAvailable(scene.game)) {
+      // No WebGL 2 (three.js needs it): the lane's own tiles over a plain sky.
+      world = new FlatLanternWorld(scene, LANTERN_GATE_X);
+      return world;
+    }
     lane.layer.setVisible(false);
     world = new LanternWorld(scene, level, LANTERN_GATE_X, HEART_X);
     return world;

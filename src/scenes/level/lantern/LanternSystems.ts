@@ -8,7 +8,7 @@ import { a11y } from '../../../systems/Accessibility';
 import { EventBus } from '../../../systems/EventBus';
 import { playSfx } from '../../../systems/audio/Sfx';
 import type { SetPiece, StoryKit } from '../story/StoryKit';
-import type { LanternWorld } from './world/LanternWorld';
+import type { LanternView } from './world/view';
 import { formatCountdown, stretchAt } from './countdown';
 
 type LaunchSpawn = Extract<LevelData['entities'][number], { type: 'launcher' }>;
@@ -45,7 +45,7 @@ export class LanternSystems implements SetPiece {
 
   constructor(
     private readonly kit: StoryKit,
-    private readonly world: LanternWorld,
+    private readonly world: LanternView,
     plan: LanternPlan,
     resumeX: number,
     fresh: boolean,

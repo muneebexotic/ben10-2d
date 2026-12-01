@@ -2,13 +2,13 @@ import type Phaser from 'phaser';
 import * as THREE from 'three';
 import { TILE } from '../../../../config/constants';
 import { LANTERN_WORLD } from '../../../../config/lantern';
-import type { Backdrop } from '../../../../chapters/types';
 import type { LevelData } from '../../../../levels/types';
 import { WorldLayer } from '../../../../three/WorldLayer';
 import type { LaneEye } from '../../../../three/laneCamera';
 import { glowTexture, plateTexture, toonRamp } from './textures';
 import { buildTerrain } from './terrainMesh';
 import { hullSurface, landAxis, landSurface, makeNebula, makePlanet, starfield, type Surface } from './surfaces';
+import type { LanternView } from './view';
 import { makeGate, makePylons, makeRings, makeSkiff, makeStar, makeTowers, makeTube } from './props';
 
 export type LanternEnv = 'shell' | 'inner';
@@ -21,7 +21,8 @@ export type LanternEnv = 'shell' | 'inner';
  * haze. The story moves the eye (`aim`) and the watch's pulse tints it all red
  * (`pulse`).
  */
-export class LanternWorld implements Backdrop {
+export class LanternWorld implements LanternView {
+  readonly has3D = true;
   readonly layer: WorldLayer;
   /** The skiff (the dock's, and THE CROSSING's landing): the story moves it. */
   readonly skiff: THREE.Group;
