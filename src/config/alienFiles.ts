@@ -48,8 +48,8 @@ export const ALIEN_DEMOS: Readonly<Record<string, readonly MoveDemo[]>> = {
   fourarms: [
     { x: 38, steps: [...tap('attack', 240), ...tap('attack', 240), ...tap('attack', 700), s(['up', 'attack'], 90), wait(900)] },
     { x: 37, steps: [...tap('special', 1000), ...tap('jump', 260), ...tap('special', 1200)] },
-    // The dummy is the readiest thing to lift (a downed drone or a boulder works the same).
-    { x: 39, steps: [...tap('attack', 600), s(['right'], 300), ...tap('attack', 1300)] },
+    // A slam knocks the dummy down (only something downed can be lifted, like a downed drone), then J lifts it and J throws it.
+    { x: 38, steps: [...tap('special', 700), s(['right'], 180), ...tap('attack', 500), ...tap('attack', 1300)] },
   ],
   xlr8: [
     { x: 39, steps: [s(['attack'], 1600), wait(500)] },
