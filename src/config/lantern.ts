@@ -176,7 +176,7 @@ export const CH11_STORY = {
   leapChargeMs: 450,
   leapApex: 13,
   /** Falling this far under the tube's floor (tiles) is a fall into the hollow: the catch-net puts Ben back. */
-  leapCatchRows: 7,
+  leapCatchRows: 5,
   /** The eye while flying across. */
   leapEye: { dist: 95, lift: -6, side: -10 },
 } as const;

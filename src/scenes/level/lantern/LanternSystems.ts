@@ -38,6 +38,8 @@ export class LanternSystems implements SetPiece {
   private readonly launcher: LaunchSpawn | null;
   private launchHeld = 0;
   private flying = false;
+  /** THE LEAP's horizontal speed (px/s), held every frame of the flight. */
+  private flyVx = 0;
   private stretch = '';
   private hudShown = true;
 
@@ -152,17 +154,22 @@ export class LanternSystems implements SetPiece {
     const kit = this.kit;
     const p = kit.player;
     if (this.flying) {
+      // A ballistic arc: the controls are off and the speed across is held (the motor would bleed it away).
+      p.setVelocityX(this.flyVx);
       if (p.grounded && p.x > (L.x + 4) * TILE) {
         this.flying = false;
         this.framing = true;
+        p.controlsEnabled = true;
+        p.setVelocityX(0);
         kit.fx.burst('dust', p.x, p.y, 10);
         kit.fx.shake(0.004, 160);
       }
     }
     // Into the hollow below the tube's floor: caught and put back.
-    if (p.y > (L.y + CH11_STORY.leapCatchRows) * TILE && p.x > (L.x + 2) * TILE && p.x < (L.toX - 3) * TILE) {
+    if (p.y >= (L.y + CH11_STORY.leapCatchRows) * TILE && p.x > (L.x + 2) * TILE && p.x < (L.toX - 3) * TILE) {
       this.flying = false;
       this.framing = true;
+      p.controlsEnabled = true;
       kit.rescue((L.x - 2) * TILE, L.y * TILE);
       return;
     }
@@ -194,6 +201,8 @@ export class LanternSystems implements SetPiece {
     const vx = (x1 - x0) / (tUp + tDown);
     p.setVelocity(vx, -up);
     p.launch(-up, false);
+    p.controlsEnabled = false;
+    this.flyVx = vx;
     this.flying = true;
     this.framing = false;
     this.world.aim(CH11_STORY.leapEye, 1.4);

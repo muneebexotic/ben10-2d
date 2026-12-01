@@ -129,7 +129,8 @@ platforms.push({ x: 199, y: 35, w: 2 }, { x: 200, y: 32, w: 2 }, { x: 210, y: 34
 // The lamplighter's ledge before the tube.
 platforms.push({ x: 222, y: 34, w: 4 });
 
-// ---- THE LEAP: the void between the wall and the Heart (fall in and the tube's catch-net puts Ben back).
+// ---- THE LEAP: the tube's platform runs to the edge, then the void to the Heart (the tube's catch-net puts a fall back).
+hill(230, 38, 2);
 carve(232, 0, 20, H - 1);
 
 // ---- THE HEART (floor row 38): three rooms on the rings.

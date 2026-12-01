@@ -9,7 +9,7 @@ import type { LaneEye } from '../../../../three/laneCamera';
 import { glowTexture, plateTexture, toonRamp } from './textures';
 import { buildTerrain } from './terrainMesh';
 import { hullSurface, landAxis, landSurface, makeNebula, makePlanet, starfield, type Surface } from './surfaces';
-import { makeGate, makePylons, makeRings, makeSkiff, makeStar, makeTowers } from './props';
+import { makeGate, makePylons, makeRings, makeSkiff, makeStar, makeTowers, makeTube } from './props';
 
 export type LanternEnv = 'shell' | 'inner';
 
@@ -103,6 +103,8 @@ export class LanternWorld implements Backdrop {
     });
     this.spinTowers = towers.spin;
     this.insideGroup.add(towers.group);
+    const tube = level.entities.find((e) => e.type === 'launcher');
+    if (tube && tube.type === 'launcher') this.insideGroup.add(makeTube(ramp, glow, tube.x, -tube.y));
     const pylonXs: number[] = [];
     for (let x = gateX + 10; x < level.width; x += LANTERN_WORLD.pylonEvery) if (x < 230 || x > 252) pylonXs.push(x);
     this.insideGroup.add(makePylons(ramp, pylonXs, -level.height, floorInner - L.drop - 6, -LANTERN_WORLD.terrainBack + 1.5));

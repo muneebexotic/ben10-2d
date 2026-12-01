@@ -208,3 +208,36 @@ export function makeSkiff(ramp: THREE.Texture, glow: THREE.Texture): THREE.Group
   g.add(engine);
   return g;
 }
+
+/**
+ * THE LEAP's launch tube (an original design): a brass barrel on a cradle, angled up toward the star, light rings
+ * round its mouth and a glowing pad where Ben stands. Its foot at (x, floorY), its mouth toward +x.
+ */
+export function makeTube(ramp: THREE.Texture, glow: THREE.Texture, x: number, floorY: number): THREE.Group {
+  const g = new THREE.Group();
+  const brass = new THREE.MeshToonMaterial({ color: 0xc8923e, gradientMap: ramp });
+  const dark = new THREE.MeshToonMaterial({ color: 0x4a3420, gradientMap: ramp });
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.1, 9, 18, 1, true), brass);
+  barrel.material.side = THREE.DoubleSide;
+  barrel.position.set(2.2, 4.2, -2.4);
+  barrel.rotation.z = -0.75;
+  g.add(barrel);
+  for (let i = 0; i < 3; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.22, 6, 24), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+    ring.position.set(2.2 + Math.sin(0.75) * (1.5 + i * 1.6), 4.2 + Math.cos(0.75) * (1.5 + i * 1.6), -2.4);
+    ring.rotation.set(Math.PI / 2, 0.75, 0);
+    g.add(ring);
+  }
+  const cradle = new THREE.Mesh(new THREE.BoxGeometry(5, 2.2, 3), dark);
+  cradle.position.set(0.6, 1.1, -2.4);
+  g.add(cradle);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.12, 20), new THREE.MeshBasicMaterial({ color: 0x6af0e0 }));
+  pad.position.set(0.5, 0.06, 0);
+  g.add(pad);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0x6af0e0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  halo.scale.setScalar(4.5);
+  halo.position.set(0.5, 1, 0.2);
+  g.add(halo);
+  g.position.set(x, floorY, 0);
+  return g;
+}
