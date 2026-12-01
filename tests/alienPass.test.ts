@@ -10,6 +10,8 @@ import type Phaser from 'phaser';
 import { fallCap, fallCapBefore, installReferenceIntegration } from '../src/systems/ReferenceIntegration';
 import { ALIEN_DEMOS, type DemoKey, type MoveDemo } from '../src/config/alienFiles';
 import { TRAINING_ARENA } from '../src/levels/training';
+import { GAME_OVER_TIPS } from '../src/ui/gameOverTips';
+import { BAT } from '../src/config/mutants';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -292,5 +294,14 @@ describe('ALIEN FILES demos show their move', () => {
       expect(x >= pool.x && x < pool.x + pool.w, `move ${i} at ${x}`).toBe(true);
       for (const p of TRAINING_ARENA.platforms) expect(x >= p.x && x < p.x + p.w, `move ${i} at ${x} is on the platform at ${p.x}`).toBe(false);
     }
+  });
+});
+
+describe("the game's promises about the forms", () => {
+  it('the Game Over tip says how many globs of slime ground a mutant bat (it said one; it takes two)', () => {
+    const words = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR'];
+    const tip = GAME_OVER_TIPS.find((t) => /MUTANT BAT/.test(t.text) && /SLIME/.test(t.text));
+    expect(tip).toBeDefined();
+    expect(tip!.text).toContain(`${words[BAT.slimeGroundsAt]} QUICK GLOBS`);
   });
 });

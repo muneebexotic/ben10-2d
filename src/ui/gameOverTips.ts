@@ -27,7 +27,7 @@ export const GAME_OVER_TIPS: readonly GameOverTip[] = [
   { text: 'LURKERS ARE INVISIBLE, BUT A GLOB OF SLIME SHOWS THEM.', chapters: [3], needs: 'stinkfly' },
   { text: 'WILDMUTT SENSES INVISIBLE LURKERS.', chapters: [3], needs: 'wildmutt' },
   { text: "A BRUTE'S TUSKS BLOCK THE FRONT. LET IT CHARGE INTO A WALL.", chapters: [3] },
-  { text: 'A MUTANT BAT SCREECHES BEFORE IT SWOOPS. ONE GLOB OF SLIME GROUNDS IT.', chapters: [3], needs: 'stinkfly' },
+  { text: 'A MUTANT BAT SCREECHES BEFORE IT SWOOPS. TWO QUICK GLOBS OF SLIME GROUND IT.', chapters: [3], needs: 'stinkfly' },
   { text: 'TOKEN TOONS RAISE THEIR CYMBALS BEFORE THE SMASH. HIT THEM WHILE THEY BEND.', chapters: [4] },
   { text: 'TRACK-BOTS THROW SPARKS BEFORE THEY CHARGE. JUMP THEM, HIT THEIR BACKS.', chapters: [4] },
   { text: 'UPGRADE TAKES OVER ROBOTS: {K} INTO ONE AND IT BLOWS UP.', chapters: [4], needs: 'upgrade' },
