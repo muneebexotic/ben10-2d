@@ -4,6 +4,8 @@ Short on purpose. Decisions that still apply: [DECISIONS.md](DECISIONS.md). Each
 
 ## Status
 
+**Then an alien pass** ([history/alien-pass.md](history/alien-pass.md); BUGS.md A1-A16): every form's moves, the Omnitrix and the forms' promises checked against each other, 16 bugs fixed (T12's thunk among them) and one deferred. Among them: the transformation's wind-up could leave Ben an alien the watch had already reverted, Heatblast's Fire Burst did nothing to Chapter 9's shades at its edge, Diamondhead's platforms vanished under him on a timeout, five ALIEN FILES demos failed every other loop and three never showed their move, four forms jumped short of their Capabilities, and held attacks and glides changed with the refresh rate. A new QA part drives every form through every move: `npm run qa -- --parts=aliens`.
+
 **Milestone 4 part 10 built Chapter 11, Self-Destruct: the game's first chapter in 3D** ([history/milestone-4-part-10-chapter-11.md](history/milestone-4-part-10-chapter-11.md); the dev server opens it whatever the save says). Ben flies the Vigil's skiff to THE LANTERN, a hollow world of brass round a captive star where the watch was made. three.js draws the world inside Phaser's own canvas (the game now runs on WebGL 2) while gameplay stays on the same lane as every chapter. THE CROSSING (a flight from behind), the shell, the gate's reveal (the land curving up into the sky), the inner wall, THE LEAP across the hollow, THE HEART (every pulse the watch rolls Ben's form), LONGWATCH in three stages, the Thousand. The watch's **pulse** is the mechanic: every beat tells the machines where Ben is. Original cast (machines, LONGWATCH, the Thousand); the family and older aliens play their existing drawings.
 
 **Milestone 4 part 9 built Chapter 10, The Iron Vigil, and opens Act 4** (the dev server opens it whatever the save says). A night heist on Ravenspire Keep, an island castle built over a crashed starship, in the HD look: the cliff road, the causeway at low tide, the bailey, the cloister garden, the great hall, the vault in the wreck, the escape and the Starforge. **Stealth** is the chapter's mechanic: guards see along their lantern cones, a "?" fills while they see Ben (each form shows differently), hiding spots, torches to put out, takedowns from behind; being seen rings the ward's alarm (a harder fight, never a restart). **BRAMBLE** joins the dial (thorn lash and snag, seed bombs, the vine swing on grapple rings, rooting into a shrub); rings appear by the older chapters' vine cards once he's on the dial. Ten bosses: IRONCROWN is new, in three stages (THE CHALLENGE, THE FORGE, STARFALL). The new characters are original designs painted in code. Before the chapter, a visual bug hunt over Act 3: Chapter 8's big top has its own picture, Chapter 9's grass no longer grows indoors, and **Chapter 9's level enemies now spawn** (they never did). The full record is [history/milestone-4-part-9-chapter-10.md](history/milestone-4-part-9-chapter-10.md).
@@ -32,6 +34,7 @@ npm run typecheck
 npm test
 npm run bench      # performance gate: this build against a build of current main, plus the leak check (docs/PERFORMANCE.md)
 npm run qa         # screenshot sweep and text checks at 3 screen sizes (add -- --fuzz for random play at every checkpoint and every boss fight)
+npm run qa -- --parts=aliens   # the alien pass: every form through every move, form changes mid-move, every chapter (history/alien-pass.md)
 ```
 
 URL switches for playtesting:
@@ -113,7 +116,7 @@ On-screen controls show only on touch devices (Settings → TOUCH CONTROLS: AUTO
 - **Not tuned by hand.** Difficulty was tuned by reasoning, scripted playtests and a reachability test, not by human players. Boss HP (120), drone counts and the jammer ravine may need tuning after real playtests. All numbers are in `src/config/`.
 - **Touch controls are untested on real hardware.** They were tested with emulated phones and multi-touch in headless Chromium. Button sizes and positions live in `config/touch.ts`.
 - **Measured on one phone.** Every heavy scene runs at 60 FPS and Q0 on the owner's Android phone (Mali-G78, 60 Hz); other GPUs (Adreno, PowerVR, iOS) and 90/120 Hz screens haven't been measured. `?autobench=1` on any phone gives the same report.
-- **A blocked punch thunks a few times** (BUGS.md T12, deferred).
+- **Rooting as Bramble on touch** needs the stick pushed nearly straight down (BUGS.md A16, deferred).
 - **Boot generates the shared art in code:** about 3.3 s from a cold start to the title screen at 4x CPU throttle. A chapter's own art can be made when it loads instead (Chapter 5's is); the first load of Chapter 5 pays for it behind the fade. `docs/PERFORMANCE.md`.
 - **iOS Safari can't go fullscreen** or lock orientation from a web page; the game still fits the screen with the browser bars visible. Adding it to the home screen (web manifest) gives a fullscreen landscape launch.
 - **Phones wider than 21.6:9 still get thin side bars** (the view stops growing at 864 px wide so level design stays readable).
