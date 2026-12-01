@@ -8,6 +8,8 @@ import { ShadeBrain } from '../src/entities/enemies/vesper/brains';
 import type { Drone } from '../src/entities/enemies/Drone';
 import type Phaser from 'phaser';
 import { fallCap, fallCapBefore, installReferenceIntegration } from '../src/systems/ReferenceIntegration';
+import { ALIEN_DEMOS, type DemoKey, type MoveDemo } from '../src/config/alienFiles';
+import { TRAINING_ARENA } from '../src/levels/training';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -258,4 +260,37 @@ describe('glides and slow falls', () => {
       for (const hz of [30, 90, 120, 144]) expect(sinkSpeed(hz, maxFall, gravity), `${hz} Hz`).toBeCloseTo(at60, 0);
     });
   }
+});
+
+describe('ALIEN FILES demos show their move', () => {
+  /** How many separate presses of `key` a demo makes (held across steps, it's one press). */
+  const presses = (demo: MoveDemo, key: DemoKey): number => {
+    let n = 0;
+    let was = false;
+    for (const st of demo.steps) {
+      const on = st.keys.includes(key);
+      if (on && !was) n++;
+      was = on;
+    }
+    return n;
+  };
+
+  it('a move done "{JUMP} IN THE AIR" gets a second jump press in the air (Bramble\'s swing held one jump through both steps and never caught the ring)', () => {
+    for (const a of allAliens()) {
+      a.moves.forEach((line, i) => {
+        if (!/\{JUMP\} IN THE AIR/.test(line)) return;
+        // A jump, then the press in the air; a swing also lets go with a third.
+        expect(presses(ALIEN_DEMOS[a.id][i], 'jump'), `${a.id}: ${line}`).toBeGreaterThanOrEqual(/SWING/.test(line) ? 3 : 2);
+      });
+    }
+  });
+
+  it("Ripjaws' water demos start in the pool, not on the ledge over it (RIP DASH started dry and showed a tail whip)", () => {
+    const pool = TRAINING_ARENA.water[0];
+    for (const i of [2, 3]) {
+      const x = ALIEN_DEMOS.ripjaws[i].x;
+      expect(x >= pool.x && x < pool.x + pool.w, `move ${i} at ${x}`).toBe(true);
+      for (const p of TRAINING_ARENA.platforms) expect(x >= p.x && x < p.x + p.w, `move ${i} at ${x} is on the platform at ${p.x}`).toBe(false);
+    }
+  });
 });

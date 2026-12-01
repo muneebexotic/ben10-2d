@@ -100,8 +100,8 @@ export const ALIEN_DEMOS: Readonly<Record<string, readonly MoveDemo[]>> = {
   ripjaws: [
     { x: 39, steps: [s(['attack'], 1500), wait(500)] },
     { x: 38, enemy: { kind: 'gunner', dx: 6 }, steps: [...tap('special', 900), ...tap('special', 1100)] },
-    // In the arena's pool: a torpedo one way, then back along the stick.
-    { x: 8, steps: [wait(700), s(['right', 'special'], 90), wait(700), s(['left', 'special'], 90), wait(800)] },
+    // In the arena's pool (left of the ledge over it): a torpedo one way, then back along the stick.
+    { x: 6, steps: [wait(700), s(['right', 'special'], 90), wait(700), s(['left', 'special'], 90), wait(800)] },
     { x: 7, steps: [wait(500), s(['right'], 700), s(['right', 'down'], 500), s(['left', 'up'], 800), wait(300)] },
     { x: 26, steps: [s(['right'], 1500), wait(900)] },
     { x: 38, swapFrom: 'fourarms', enemy: { kind: 'scout', dx: 4 }, steps: [wait(500), ...tap('transform', 1800)] },
@@ -123,8 +123,9 @@ export const ALIEN_DEMOS: Readonly<Record<string, readonly MoveDemo[]>> = {
     // The third lash is the snag: it yanks the drone in.
     { x: 36, enemy: { kind: 'scout', dx: 3 }, steps: [s(['attack'], 900), wait(800)] },
     { x: 34, enemy: { kind: 'gunner', dx: 6 }, steps: [...tap('special', 1300), ...tap('special', 900)] },
-    // Over the trench on the ring: a jump, the vine catches, pump right, let go.
-    { x: 60, steps: [s(['jump'], 200), s(['jump', 'right'], 90), s(['right'], 700), s(['jump'], 90), s(['right'], 600), wait(400)] },
+    // Over the trench on the ring: a hop, Jump again on the way up (the ring must be above his hand) and the vine catches;
+    // pump right while climbing it (a full-length vine scrapes the trench floor), let go.
+    { x: 60, steps: [s(['jump'], 90), s([], 20), s(['jump', 'right'], 90), s(['right', 'up'], 700), s(['jump'], 90), s(['right'], 600), wait(400)] },
     { x: 44, enemy: { kind: 'scout', dx: 4 }, steps: [s(['down'], 900), wait(600), ...tap('attack', 600)] },
     { x: 36, swapFrom: 'fourarms', enemy: { kind: 'scout', dx: 3 }, steps: [wait(500), ...tap('transform', 1800)] },
   ],
