@@ -12,6 +12,7 @@ import { ALIEN_DEMOS, type DemoKey, type MoveDemo } from '../src/config/alienFil
 import { TRAINING_ARENA } from '../src/levels/training';
 import { GAME_OVER_TIPS } from '../src/ui/gameOverTips';
 import { BAT } from '../src/config/mutants';
+import { TRAINING_ENEMIES } from '../src/systems/TrainingState';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -303,5 +304,7 @@ describe("the game's promises about the forms", () => {
     const tip = GAME_OVER_TIPS.find((t) => /MUTANT BAT/.test(t.text) && /SLIME/.test(t.text));
     expect(tip).toBeDefined();
     expect(tip!.text).toContain(`${words[BAT.slimeGroundsAt]} QUICK GLOBS`);
+    // Training's line for the bat says the same.
+    expect(TRAINING_ENEMIES.find((e) => e.kind === 'bat')!.hint).toContain(`${words[BAT.slimeGroundsAt]} GLOBS`);
   });
 });
