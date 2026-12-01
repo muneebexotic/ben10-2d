@@ -56,8 +56,9 @@ export const XLR8_FORM: FormDefinition = {
   moves: ['HOLD {J}: BLUR STRIKES (6TH HIT KICKS)', '{K}: DASH THROUGH  ({UP}: UPWARD)', 'RUN FULL SPEED TO CROSS WATER'],
   audio: { transform: xlr8Transform, music: XLR8_MUSIC },
   art: { assets: XLR8_ASSETS, anims: XLR8_ANIMS },
-  // Ground jump only, but the dash and top speed carry him across wide gaps and water.
-  reach: { jumpUp: 3, jumpAcross: 11, canBurn: false, canSmash: false, canRunWater: true },
+  // The dash and top speed carry him across wide gaps and water, and an up-dash at the top of a jump climbs about
+  // seven rows (3.7 from the jump, 3.6 from the dash): over Chapter 4's depot wall, like a flyer.
+  reach: { jumpUp: 7, jumpAcross: 11, canBurn: false, canSmash: false, canRunWater: true },
   copy: { style: 'dash', tell: 'strikeA', attack: 'dash', cheer: 'WHOA, SPEEDY! I BLINKED AND MISSED IT!' },
   ride: { attack: 'strike', special: 'boost', back: XLR8_TEX.back, color: 0x52a4ff },
   swim: SWIM.xlr8,

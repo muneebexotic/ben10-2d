@@ -72,7 +72,8 @@ export const RICOCHET_FORM: FormDefinition = {
   ],
   audio: { transform: ricochetTransform, music: RICOCHET_MUSIC },
   art: { assets: RICOCHET_ASSETS, anims: RICOCHET_ANIMS },
-  reach: { jumpUp: 4, jumpAcross: 6, canBurn: false, canSmash: true, canRunWater: false, canRoll: true },
+  // Curled up, a bounce climbs four rows and perfect bounces in a row about eight (seven allowed for).
+  reach: { jumpUp: 7, jumpAcross: 6, canBurn: false, canSmash: true, canRunWater: false, canRoll: true },
   copy: { style: 'dash', tell: 'slam', attack: 'roll', cheer: 'DUDE, YOU TURNED INTO A BOWLING BALL!' },
   damageScale: { shot: 0.85, contact: 0.85 },
   ride: { attack: 'smash', special: 'brace', back: RICOCHET_TEX.back, color: PALETTE.ricochet },

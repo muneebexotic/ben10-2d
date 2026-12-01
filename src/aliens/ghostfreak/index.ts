@@ -69,8 +69,8 @@ export const GHOSTFREAK_FORM: FormDefinition = {
   ],
   audio: { transform: ghostfreakTransform, music: GHOSTFREAK_MUSIC },
   art: { assets: GHOSTFREAK_ASSETS, anims: GHOSTFREAK_ANIMS },
-  // A floaty jumper who sinks slowly (long glides across gaps), and walls are no wall to him.
-  reach: { jumpUp: 3, jumpAcross: 7, canBurn: false, canSmash: false, canRunWater: false, canPhase: true },
+  // A floaty jumper (four rows: his light gravity) who sinks slowly (long glides across gaps), and walls are no wall to him.
+  reach: { jumpUp: 4, jumpAcross: 7, canBurn: false, canSmash: false, canRunWater: false, canPhase: true },
   copy: { style: 'dash', tell: 'phase', attack: 'lashLong', cheer: "OKAY, THAT ONE'S CREEPY. ...I LOVE IT." },
   hesitate: { chance: GHOSTFREAK.hesitate.chance, minMs: GHOSTFREAK.hesitate.minMs, maxMs: GHOSTFREAK.hesitate.maxMs, lines: ['NOT YET...', 'STAY...', 'A LITTLE LONGER...', 'WHY GO BACK?'] },
   whispers: {

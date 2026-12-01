@@ -358,8 +358,8 @@ describe('Grey Matter in a vent (no room to change back)', () => {
 
 describe('Capabilities match the forms', () => {
   // Forms whose reach comes from their plain jump (the others' comes from a move: Heatblast's rocket, Stinkfly's
-  // wings, Diamondhead's platforms, Wildmutt's high pounce, Ricochet's bounce).
-  const PLAIN = ['ben', 'xlr8', 'fourarms', 'upgrade', 'ghostfreak', 'greymatter', 'ripjaws', 'bramble'];
+  // wings, Diamondhead's platforms, Wildmutt's high pounce, XLR8's up-dash, Ricochet's bounces).
+  const PLAIN = ['ben', 'fourarms', 'upgrade', 'ghostfreak', 'greymatter', 'ripjaws', 'bramble'];
 
   it("each form's plain jump clears the solid ledge its Capabilities promise (Four Arms and Bramble fell 2-4 px short of 4 rows, Ripjaws 3 px short of 3)", () => {
     for (const id of PLAIN) {

@@ -121,11 +121,13 @@ describe('chapter 4 progression', () => {
     only({ x: 263, y: 32 }, (p) => p.x >= 297 && p.x <= 302, [UPGRADE]);
   });
 
-  it('the power depot: Upgrade takes the lift or the shutter; flyers can go over the top; walkers are stuck', () => {
+  it('the power depot: Upgrade takes the lift or the shutter; flyers (and XLR8\'s up-dash) can go over the top; walkers are stuck', () => {
     const boss = entity('boss')[0];
     const hall = (p: Pos) => p.x >= boss.triggerX && p.y === (boss.floor ?? 33) - 1;
     expect(canReach(level, grid, { x: 337, y: 32 }, hall, UPGRADE)).toBe(true);
-    for (const caps of [HUMAN_CAPS, XLR8, FOURARMS]) expect(canReach(level, grid, { x: 337, y: 32 }, hall, caps), JSON.stringify(caps)).toBe(false);
+    // Going over the wall is allowed (DECISIONS.md); XLR8 does it with a jump and an up-dash (seen in play).
+    expect(canReach(level, grid, { x: 337, y: 32 }, hall, XLR8)).toBe(true);
+    for (const caps of [HUMAN_CAPS, FOURARMS]) expect(canReach(level, grid, { x: 337, y: 32 }, hall, caps), JSON.stringify(caps)).toBe(false);
   });
 
   it('the lair catwalk card: Upgrade rides the dead lift up (flyers can reach it too); walkers cannot', () => {
