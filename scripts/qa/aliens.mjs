@@ -452,14 +452,42 @@ async function chapters(s, onlyLevels, onlyAliens, full, debug) {
   const results = [];
   for (const level of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11']) {
     if (onlyLevels && !onlyLevels.includes(level)) continue;
-    const cps = await checkpointsFor(s, level);
+    const cps = await checkpointsFor(s, level).catch((e) => e);
+    if (cps instanceof Error) {
+      results.push({ name: `aliens-${level}`, failures: [`the chapter never started: ${cps.message.split('\n')[0]}`], note: 'not started' });
+      await s.goto('training=1&mute=1', 'aliens-recover');
+      await s.waitScene('Level');
+      await hookLevel(s.page);
+      continue;
+    }
     for (const [ci, cp] of cps.entries()) {
       const name = `aliens-${level}-${cp ?? 'start'}`;
       s.where = name;
       const failures = [];
       const errorsBefore = s.errors.length;
       if (debug) console.log(`    ${name}: starting`);
-      await startLevel(s, { levelId: level, checkpoint: cp ?? undefined });
+      const started = await startLevel(s, { levelId: level, checkpoint: cp ?? undefined }).then(
+        () => null,
+        (e) => e,
+      );
+      if (started) {
+        // The level never came up: say what the game was doing, then start the page over and carry on.
+        const state = await s.page
+          .evaluate(() => {
+            const m = window.__game.scene;
+            const keys = (f) => m.scenes.filter(f).map((x) => x.sys.settings.key).join(',');
+            const l = m.getScene('Level');
+            return `active ${keys((x) => x.sys.isActive())}; paused ${keys((x) => x.sys.isPaused())}; level ${l?.level?.id ?? '-'} state ${l?.state ?? '-'}`;
+          })
+          .catch((e) => `page gone: ${e.message}`);
+        failures.push(`the level never started (${started.message.split('\n')[0]}): ${state}`);
+        if (s.errors.length > errorsBefore) failures.push(`page errors: ${[...new Set(s.errors.slice(errorsBefore).map((e) => e.error))].join(' | ')}`);
+        results.push({ name, failures, note: 'not started' });
+        await s.goto('training=1&mute=1', 'aliens-recover');
+        await s.waitScene('Level');
+        await hookLevel(s.page);
+        continue;
+      }
       await sleep(1200);
       await s.skip(5);
       await waitGame(s.page, 800);
