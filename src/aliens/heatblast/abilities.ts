@@ -92,6 +92,15 @@ export class HeatblastAbilities implements FormAbilities {
       return;
     }
 
+    // A hit (or a cutscene) took the controls: the charge fizzles. Only letting go of K fires it.
+    if (!ctx.inputEnabled) {
+      this.chargeMs = -1;
+      this.hum.stop();
+      player.glow(PALETTE.fire0, 0);
+      ctx.fx.burst('smoke', player.x, player.centerY, 4);
+      return;
+    }
+
     if (holding) {
       this.chargeMs += dt;
       const t = Math.min(1, this.chargeMs / BURST.fullChargeMs);
