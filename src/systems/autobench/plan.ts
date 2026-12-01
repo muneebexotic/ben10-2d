@@ -44,6 +44,11 @@ export const BENCH_SCENARIOS: readonly BenchScenario[] = [
   // Chapter 10's heaviest moments: the bailey at night (torches, lantern cones, meters) and IRONCROWN's forge (channels, sentinels).
   { id: 'ch10-bailey', title: 'Ch10 THE BAILEY (STEALTH)', levelId: 'ch10', checkpoint: 'cp-bailey', driver: 'brawl' },
   { id: 'ch10-forge', title: 'Ch10 IRONCROWN: THE FORGE', levelId: 'ch10', checkpoint: 'cp-forge', driver: 'brawl' },
+  // Chapter 11's heaviest moments, all with three.js drawing a world into Phaser's canvas: THE CROSSING (a free camera
+  // behind the skiff), THE HEART (the Lantern round the lane, rolls, machines) and LONGWATCH in the dark.
+  { id: 'ch11-crossing', title: 'Ch11 THE CROSSING', levelId: 'ch11', checkpoint: 'cp-crossing', driver: 'brawlNoSwap' },
+  { id: 'ch11-heart', title: 'Ch11 THE HEART', levelId: 'ch11', checkpoint: 'cp-heart', driver: 'brawlNoSwap' },
+  { id: 'ch11-lightsout', title: 'Ch11 LONGWATCH: LIGHTS OUT', levelId: 'ch11', checkpoint: 'cp-lightsout', driver: 'brawlNoSwap' },
 ];
 
 export interface BenchVariant {

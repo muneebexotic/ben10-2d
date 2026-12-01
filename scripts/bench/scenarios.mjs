@@ -277,6 +277,38 @@ export const SCENARIOS = [
     play: (page, ms) => brawl(page, ms),
   },
   {
+    id: 'ch11-crossing',
+    title: 'Ch11 THE CROSSING (three.js: the skiff from behind, rocks, rings, wardens and their red rings, the Lantern ahead)',
+    query: 'level=ch11&start=cp-crossing',
+    setup: async (page) => {
+      // Past the lift-off's lines: the ride is flying by then.
+      await sleep(600);
+      await skipCinematics(page, 4);
+      await sleep(4000);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
+    id: 'ch11-heart',
+    title: 'Ch11 THE HEART (the 3D Lantern round the lane, every pulse rolling the form with the dial hologram, a room of machines)',
+    query: 'level=ch11&start=cp-heart',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 2);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
+    id: 'ch11-lightsout',
+    title: "Ch11 LONGWATCH, LIGHTS OUT (his rig, the dark ring lit by the pulse, rolls, the sweep's beam, tinkers)",
+    query: 'level=ch11&start=cp-lightsout',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
     id: 'ch6-hex',
     title: 'Ch6 HEX AND CHARMCASTER, phase 3 (illusions, ward threads, cataclysm, Max, rocklings)',
     query: 'level=ch6&start=cp-towertop',

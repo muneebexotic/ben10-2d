@@ -48,6 +48,8 @@ export function chapterArt(scene: Phaser.Scene, chapter: ChapterInfo, open: bool
     out.push(...mountVesper(scene, bg, w, h));
   } else if (open && chapter.number === 10) {
     out.push(...ravenspire(scene, bg, w, h));
+  } else if (open && chapter.number === 11) {
+    out.push(...theLantern(scene, bg, w, h));
   } else {
     const rim = ACT_COLORS[chapter.act] ?? PALETTE.omnitrix;
     bg.fillGradientStyle(0x05070f, 0x05070f, 0x141a33, 0x141a33, 1).fillRect(-w / 2, -h / 2, w, h);
@@ -628,6 +630,53 @@ function ravenspire(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: numb
   const lamp = scene.add.circle(lx, sea + 6, 1.5, 0xffd88a, 1);
   scene.tweens.add({ targets: [cone, lamp], x: lx - 30, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   out.push(cone, lamp);
+  return out;
+}
+
+/**
+ * Chapter 11's window: the Lantern hanging in space (a brass sphere banded with light, its gate glowing), the
+ * Vigil's skiff flying in with its teal wake, and the watch's red pulse ringing out across the stars.
+ */
+function theLantern(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
+  const left = -w / 2;
+  const top = -h / 2;
+  g.fillGradientStyle(0x05060f, 0x05060f, 0x1a1030, 0x1a1030, 1).fillRect(left, top, w, h);
+  const out: Phaser.GameObjects.GameObject[] = [];
+  const rng = seededRng(11);
+  const sky = scene.add.graphics();
+  for (let i = 0; i < 40; i++) sky.fillStyle(0xffffff, 0.3 + rng() * 0.6).fillRect(left + rng() * w, top + rng() * h, 1, 1);
+  // A violet band of nebula.
+  sky.fillStyle(0x6a3ab8, 0.12).fillEllipse(0, top + h * 0.3, w * 1.2, h * 0.3);
+  out.push(sky);
+  // The Lantern: a brass sphere, three bands of light, the star's glow through its gate.
+  const lx = left + w * 0.62;
+  const ly = top + h * 0.46;
+  const r = h * 0.34;
+  out.push(scene.add.image(lx, ly, TEX.light).setScale(2.4).setTint(0xffd27a).setAlpha(0.25).setBlendMode(Phaser.BlendModes.ADD));
+  const sphere = scene.add.graphics();
+  sphere.fillStyle(0x6a4a22, 1).fillCircle(lx, ly, r);
+  sphere.fillStyle(0x9a6a32, 1).fillCircle(lx - r * 0.18, ly - r * 0.18, r * 0.82);
+  sphere.fillStyle(0xc8923e, 1).fillCircle(lx - r * 0.3, ly - r * 0.3, r * 0.5);
+  sphere.lineStyle(1.5, 0xffd27a, 0.9);
+  for (const k of [-0.45, 0, 0.45]) sphere.strokeEllipse(lx, ly + k * r, r * 2 * Math.sqrt(1 - k * k), r * 0.36);
+  sphere.fillStyle(0xfff2c8, 1).fillCircle(lx + r * 0.32, ly + r * 0.1, r * 0.14);
+  out.push(sphere);
+  out.push(scene.add.image(lx + r * 0.32, ly + r * 0.1, TEX.light).setScale(0.6).setTint(0xfff2c8).setBlendMode(Phaser.BlendModes.ADD));
+  // The skiff flying in from the left, its wake.
+  const sx = left + w * 0.2;
+  const sy = top + h * 0.66;
+  const skiff = scene.add.graphics();
+  skiff.fillStyle(0x6af0e0, 0.35).fillTriangle(sx - 26, sy + 2, sx - 4, sy - 1, sx - 4, sy + 4);
+  skiff.fillStyle(0x46606e, 1).fillEllipse(sx, sy, 16, 6);
+  skiff.fillStyle(0x9aa8b0, 1);
+  for (let i = 0; i < 4; i++) skiff.fillRect(sx - 5 + i * 3, sy - 4, 1, 3);
+  skiff.fillStyle(0xffc86a, 1).fillRect(sx + 7, sy - 1, 2, 2);
+  out.push(skiff);
+  scene.tweens.add({ targets: skiff, x: 6, y: -4, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  // The watch's pulse: a red ring rippling out across the frame, on a beat.
+  const ring = scene.add.circle(sx, sy, 6, 0x000000, 0).setStrokeStyle(1.5, PALETTE.enemy, 0.9);
+  scene.tweens.add({ targets: ring, scale: { from: 0.4, to: 9 }, alpha: { from: 0.9, to: 0 }, duration: 1600, repeat: -1, ease: 'Quad.easeOut' });
+  out.push(ring);
   return out;
 }
 
