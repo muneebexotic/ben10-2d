@@ -285,7 +285,7 @@ async function changeForm(s, how, alienId, other) {
   void alienId;
 }
 
-async function changes(s, only, aliens) {
+async function changes(s, only, aliens, args) {
   const results = [];
   await startLevel(s, { levelId: 'training' });
   await sleep(1500);
@@ -298,8 +298,10 @@ async function changes(s, only, aliens) {
     s.where = name;
     const errorsBefore = s.errors.length;
     let combos = 0;
+    // Each mid-move meets one change in turn (every form gets all four); --alien-full tries every pair.
+    const ai = aliens.indexOf(alienId);
     for (let mi = 0; mi < MID_MOVES.length; mi++) {
-      for (const how of CHANGES) {
+      for (const how of args['alien-full'] ? CHANGES : [CHANGES[(mi + ai) % CHANGES.length]]) {
         const mid = MID_MOVES[mi];
         const other = aliens.find((a) => a !== alienId && a !== 'ghostfreak') ?? 'heatblast';
         // A clean start: human, the watch ready, on the arena floor at the start.
@@ -431,12 +433,12 @@ const MOVE_SCRIPT = [
   { keys: [], ms: 400 },
 ];
 
-async function chapters(s, onlyLevels, onlyAliens) {
+async function chapters(s, onlyLevels, onlyAliens, full) {
   const results = [];
   for (const level of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11']) {
     if (onlyLevels && !onlyLevels.includes(level)) continue;
     const cps = await checkpointsFor(s, level);
-    for (const cp of cps) {
+    for (const [ci, cp] of cps.entries()) {
       const name = `aliens-${level}-${cp ?? 'start'}`;
       s.where = name;
       const failures = [];
@@ -452,8 +454,10 @@ async function chapters(s, onlyLevels, onlyAliens) {
       });
       const baseBus = (await snap(s.page)).bus;
       let played = 0;
-      for (const alienId of dial) {
+      // The dial is shared out across the chapter's checkpoints (each form once a chapter); --alien-full plays every form at each.
+      for (const [ai, alienId] of dial.entries()) {
         if (onlyAliens && !onlyAliens.includes(alienId)) continue;
+        if (!full && !onlyAliens && ai % cps.length !== ci) continue;
         // In a cutscene or a set piece that holds Ben, the watch waits: skip on.
         const free = await s.page.evaluate((id) => {
           const lvl = window.__level;
@@ -532,7 +536,7 @@ export async function alienPass(s, args, installFreezeWatch) {
   };
   if (sections.has('demos')) for (const r of await demos(s, only, args)) log(r);
   if (sections.has('races')) for (const r of await races(s)) log(r);
-  if (sections.has('changes')) for (const r of await changes(s, only, aliens)) log(r);
-  if (sections.has('chapters')) for (const r of await chapters(s, onlyLevels, only)) log(r);
+  if (sections.has('changes')) for (const r of await changes(s, only, aliens, args)) log(r);
+  if (sections.has('chapters')) for (const r of await chapters(s, onlyLevels, only, !!args['alien-full'])) log(r);
   return results;
 }
