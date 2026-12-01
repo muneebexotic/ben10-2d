@@ -96,6 +96,11 @@ export interface Hazard {
   onHitPlayer?(): void;
 }
 
+/** Fire of any kind (fireballs, bursts, rocket blasts): what sets stink clouds off, and light in the dark (Chapter 9). */
+export function isFlame(kind: HitKind): boolean {
+  return kind === 'fire' || kind === 'burst' || kind === 'rocket';
+}
+
 export function overlaps(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }

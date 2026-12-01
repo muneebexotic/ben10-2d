@@ -4,6 +4,7 @@ import type { DamageOutcome, Player } from '../../entities/Player';
 import type { Projectile, Projectiles } from '../../entities/Projectiles';
 import {
   circleRect,
+  isFlame,
   overlaps,
   rectCenterX,
   rectCenterY,
@@ -59,10 +60,7 @@ interface Thrown {
   pins: Damageable[];
 }
 
-/** Fire of any kind (fireballs, bursts, rocket blasts): what sets stink clouds off. */
-export function isFlame(kind: HitKind): boolean {
-  return kind === 'fire' || kind === 'burst' || kind === 'rocket';
-}
+export { isFlame };
 
 /** Resolves every hit in the level: melee, projectiles, blasts, contact hazards, thrown objects, stink clouds. */
 export class Combat implements CombatApi {

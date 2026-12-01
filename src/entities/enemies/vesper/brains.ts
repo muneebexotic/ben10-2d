@@ -4,7 +4,7 @@ import { VESPER_TEX } from '../../../scenes/preload/cartoon/vesper/vesperSheets'
 import { pace } from '../../../systems/Difficulty';
 import { damp } from '../../../systems/Pacing';
 import { playSfx } from '../../../systems/audio/Sfx';
-import type { Hit } from '../../types';
+import { isFlame, type Hit } from '../../types';
 import { rand } from '../brainKit';
 import type { Drone, DroneBrain, DroneWorld } from '../Drone';
 import { show } from '../magic/kit';
@@ -130,8 +130,9 @@ export class ShadeBrain implements DroneBrain {
     return SHADE.contactDamage;
   }
 
-  immuneTo(d: Drone): string | null {
-    return d.memo.lit ? null : 'IN THE DARK!';
+  /** Fire lights what it touches: a Fire Burst or a rocket blast reaching past Heatblast's own glow still lands. */
+  immuneTo(d: Drone, hit: Hit): string | null {
+    return d.memo.lit || isFlame(hit.kind) ? null : 'IN THE DARK!';
   }
 
   onHurt(d: Drone, w: DroneWorld): void {

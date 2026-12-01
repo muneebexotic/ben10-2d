@@ -19,7 +19,7 @@ import { RigActor } from '../../../systems/hd/RigActor';
 import { playSfx } from '../../../systems/audio/Sfx';
 import { LIT, vesperEnv } from '../../enemies/vesper/kit';
 import { VESPER_SFX } from '../../enemies/vesper/sfx';
-import type { Damageable, Hazard, Hit, HitResult, Liftable, Rect } from '../../types';
+import { isFlame, type Damageable, type Hazard, type Hit, type HitResult, type Liftable, type Rect } from '../../types';
 import type { ArenaBoss } from '../ArenaBoss';
 import type { BossWorld } from '../HunterDrone';
 import { UMBRA_AGAIN, UMBRA_COVER_TAUNTS, UMBRA_FIRST_LIGHT, UMBRA_INTRO, UMBRA_POSSESSION } from './lines';
@@ -360,7 +360,8 @@ export class UmbraBoss implements ArenaBoss {
     if (this.state === 'intro' || this.state === 'transition' || this.state === 'dive' || this.state === 'possess') return 'none';
     // Mid-rush he's see-through: hits pass through.
     if (this.state === 'act' && this.move === 'rush') return 'none';
-    const lit = this.lit;
+    // Fire lights what it touches: Heatblast's burst or rocket blast lands in full past his own glow.
+    const lit = this.lit || isFlame(hit.kind);
     if (this.state === 'hidden' && !lit) return 'none';
     const mult = damageMultiplier({ lit, spent: this.state === 'spent', dazed: this.state === 'dazed', covering: this.state === 'cover' && this.stateT >= U.firstLight.coverTellMs });
     if (mult <= U.multiplier.dark) {

@@ -4,6 +4,8 @@ import { nextRepeat, repeatReady, repeatStep, REFERENCE_FRAME_MS } from '../src/
 import { Combat } from '../src/scenes/level/Combat';
 import type { Projectiles } from '../src/entities/Projectiles';
 import type { Hit, HitKind, HitResult, Rect } from '../src/entities/types';
+import { ShadeBrain } from '../src/entities/enemies/vesper/brains';
+import type { Drone } from '../src/entities/enemies/Drone';
 import { AbilityRig } from './support/abilityHarness';
 
 /**
@@ -172,5 +174,16 @@ describe('Stinkfly in the water', () => {
     expect(rig.rec.sounds).toBe(sounds);
     expect(rig.abilities.meter?.()?.value ?? 0).toBeGreaterThanOrEqual(stamina);
     expect(rig.rec.pops).not.toContain('TIRED!');
+  });
+});
+
+describe("Chapter 9's light", () => {
+  it("Heatblast's fire lights what it hits: a shade outside his glow takes a Fire Burst, a rocket blast or a lit stink cloud", () => {
+    const shade = new ShadeBrain();
+    const dark = { memo: { lit: 0 } } as unknown as Drone;
+    const hit = (kind: HitKind): Hit => ({ damage: 4, kind, x: 0, y: 0, knockback: 0 });
+    for (const kind of ['fire', 'burst', 'rocket'] as const) expect(shade.immuneTo(dark, hit(kind)), kind).toBeNull();
+    // Anything else still needs light.
+    for (const kind of ['melee', 'smash', 'slime', 'tech'] as const) expect(shade.immuneTo(dark, hit(kind)), kind).toBe('IN THE DARK!');
   });
 });
