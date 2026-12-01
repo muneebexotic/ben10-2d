@@ -14,7 +14,7 @@ The audit matrix was every form's moves (J, K, the Up variants, the air variants
 
 ## What was found and fixed
 
-By severity: 7 major (A1-A6, counting A4's three faults as one), 10 minor (A7-A15 and T12), and one deferred (A16). Every one reproduced first (a failing test, or a headless repro for the scene-level ones), then fixed and checked again.
+By severity: 6 major (A1-A6), 10 minor (A7-A15 and T12), and one minor deferred (A16); no critical ones. Every one reproduced first (a failing test, or a headless repro for the scene-level ones), then fixed and checked again.
 
 - **The wind-up races (A1).** The transformation's wind-up took Ben's controls and set its form when it ended, whatever had happened during it: a story revert left him an alien with the watch in cooldown (never timing out), a Heart roll left him the old alien while the watch and HUD said the new one, and a cutscene that started in the wind-up lost its hold on him. All three reproduced headless; the wind-up now holds him with its own flag and stands down if the watch moved on. The QA part checks all three.
 - **Chapter 9 and fire (A2).** The Fire Burst reaches 88 px, Heatblast's glow 72; shades at its edge said IN THE DARK! and UMBRA took a quarter. A flame hit now counts as light.
