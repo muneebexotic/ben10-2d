@@ -13,6 +13,10 @@
 //   npm run qa -- --fuzz --only-fuzz --seconds=25 --levels=ch4,training   (--levels limits the sweep too)
 //   npm run qa -- --no-build           reuse the last QA build
 //   npm run qa -- --parts=menus        only some of menus,levels,hud (bosses: only the boss pass)
+//   npm run qa -- --parts=aliens       the alien pass (scripts/qa/aliens.mjs): every form through every move, form
+//                                      changes mid-move, the wind-up races, and every form at checkpoints of every
+//                                      chapter (--aliens=heatblast,xlr8 and --levels=ch7 narrow it,
+//                                      --alien-parts=demos,changes,races,chapters picks sections)
 //   npm run qa -- --out=<dir>          results somewhere else (run sizes in parallel)
 //   npm run qa -- --dist=<dir>         build into (or serve) another directory than .qa-dist
 //
@@ -25,6 +29,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { alienPass } from './qa/aliens.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
@@ -658,6 +663,7 @@ async function main() {
       }
       if (args.fuzz && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await fuzz(s, Number(args.seconds ?? 15))));
       if ((args.fuzz || parts.has('bosses')) && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await bossFights(s)));
+      if (parts.has('aliens') && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await alienPass(s, args, installFreezeWatch)));
       report.issues.push(...s.issues);
       report.errors.push(...s.errors.map((e) => ({ size, ...e })));
       await s.close();

@@ -81,7 +81,7 @@ import { compareSplit, FINISH_SPLIT } from '../systems/Splits';
 import { STORY_BEATS } from '../config/story';
 import { saveSystem } from '../systems/SaveSystem';
 import { CARDS } from '../levels/cards';
-import { ALIEN_DEMOS, type MoveDemo } from '../config/alienFiles';
+import { ALIEN_DEMOS, demoLoopMs, type MoveDemo } from '../config/alienFiles';
 import { AlienDemoPilot } from './level/AlienDemo';
 import { session } from '../systems/Session';
 import { activeDifficulty, activeDifficultyId } from '../systems/Difficulty';
@@ -542,7 +542,10 @@ export class LevelScene extends Phaser.Scene {
       frameStats(this.game);
       this.debugRefreshIn = 0;
     }
-    if (DEV_TOOLS) (window as unknown as { __level: LevelScene }).__level = this;
+    if (DEV_TOOLS) {
+      // QA's alien pass drives every ALIEN FILES demo (scripts/qa/aliens.mjs).
+      Object.assign(window, { __level: this, __alienDemos: { list: ALIEN_DEMOS, loopMs: demoLoopMs } });
+    }
   }
 
   // ------------------------------------------------------------ Setup helpers
