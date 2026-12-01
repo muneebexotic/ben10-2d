@@ -187,3 +187,22 @@ describe("Chapter 9's light", () => {
     for (const kind of ['melee', 'smash', 'slime', 'tech'] as const) expect(shade.immuneTo(dark, hit(kind)), kind).toBe('IN THE DARK!');
   });
 });
+
+describe("Diamondhead's platforms", () => {
+  it('changing form (a timeout over a pit) lets his platforms go with their warning flicker instead of breaking them under him', () => {
+    const rig = new AbilityRig('diamondhead');
+    rig.run(200);
+    rig.hold({ up: true, special: true });
+    rig.step();
+    rig.hold({});
+    rig.run(500);
+    rig.hold({ up: true, special: true });
+    rig.step();
+    rig.hold({});
+    rig.step();
+    expect(rig.count('platform')).toBe(2);
+    rig.exit();
+    expect(rig.rec.platformsBroken).toEqual([]);
+    expect(rig.rec.platformsLetGo).toHaveLength(2);
+  });
+});

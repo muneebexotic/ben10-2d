@@ -188,8 +188,9 @@ export class DiamondheadAbilities implements FormAbilities {
     ctx.notify(hits > 0 ? 'swapStrike' : 'swap');
   }
 
+  /** His platforms outlast him by their warning flicker: a timeout or a swap standing on one over a pit doesn't drop Ben at once. */
   onExit(ctx: AbilityContext): void {
-    for (const id of this.platforms) ctx.world.breakPlatform(id);
+    for (const id of this.platforms) ctx.world.letGoPlatform(id);
     this.platforms.length = 0;
     this.shielding = false;
   }

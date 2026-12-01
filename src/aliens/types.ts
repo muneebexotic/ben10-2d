@@ -214,6 +214,8 @@ export interface WorldApi {
   growPlatform(x: number, topY: number, width: number, lifeMs: number, warnMs: number): number | null;
   /** Shatters a platform grown earlier (the oldest goes when a third grows). */
   breakPlatform(id: number): void;
+  /** Lets a platform go (Diamondhead changed form): it flickers its warning, then shatters, so nobody drops through it at once. */
+  letGoPlatform(id: number): void;
   /**
    * The grapple point Bramble's vine would catch from (x, y): the nearest within `reach` px, ahead (in `facing`)
    * or overhead and above the hand, or null when there's none.

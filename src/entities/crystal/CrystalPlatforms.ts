@@ -73,6 +73,12 @@ export class CrystalPlatforms {
     p.image.destroy();
   }
 
+  /** Its owner left (Diamondhead changed form): it goes into its warning flicker now and shatters after it. */
+  letGo(id: number): void {
+    const p = this.list.find((it) => it.id === id);
+    if (p) p.lifeMs = Math.min(p.lifeMs, this.now - p.bornAt + p.warnMs);
+  }
+
   /** Standing on one at (x, feetY): never a safe spot to respawn. */
   under(x: number, feetY: number): boolean {
     return this.list.some((p) => x >= p.left - 6 && x <= p.right + 6 && Math.abs(feetY - p.top) <= 3);
@@ -80,7 +86,8 @@ export class CrystalPlatforms {
 
   update(now: number): void {
     this.now = now;
-    for (const p of [...this.list]) {
+    for (let i = this.list.length - 1; i >= 0; i--) {
+      const p = this.list[i];
       const age = now - p.bornAt;
       if (age >= p.lifeMs) {
         this.shatter(p.id);

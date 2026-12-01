@@ -105,6 +105,9 @@ export interface Recorded {
   pops: string[];
   notes: string[];
   sounds: number;
+  /** Crystal platforms shattered on the spot, and ones let go (they flicker, then shatter). */
+  platformsBroken: number[];
+  platformsLetGo: number[];
 }
 
 export class AbilityRig {
@@ -115,7 +118,7 @@ export class AbilityRig {
   /** What every melee and blast reports back (how many targets it hit). */
   meleeHits: (area: Rect, hit: Hit) => number = () => 0;
   solid: (x: number, y: number) => boolean = () => false;
-  readonly rec: Recorded = { melee: [], blasts: [], shots: [], hitStops: [], pops: [], notes: [], sounds: 0 };
+  readonly rec: Recorded = { melee: [], blasts: [], shots: [], hitStops: [], pops: [], notes: [], sounds: 0, platformsBroken: [], platformsLetGo: [] };
   readonly form: FormDefinition;
   abilities: FormAbilities;
   /** The combat the form talks to: a recorder by default, or a real `Combat` (`useCombat`). */
@@ -189,7 +192,8 @@ export class AbilityRig {
       groundBelow: () => rig.floorY,
       merge: () => null,
       growPlatform: () => ++platformId,
-      breakPlatform: () => {},
+      breakPlatform: (id) => rec.platformsBroken.push(id),
+      letGoPlatform: (id) => rec.platformsLetGo.push(id),
       grapple: () => null,
     };
     this.ctx = {
