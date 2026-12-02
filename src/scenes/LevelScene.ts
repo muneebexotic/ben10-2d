@@ -290,6 +290,12 @@ export class LevelScene extends Phaser.Scene {
   private gameNow = 0;
   private checkpointId: string | null = null;
   private state: 'play' | 'dead' | 'complete' = 'play';
+  /**
+   * The level has asked to pause and it hasn't happened yet: Phaser pauses a scene at its next update, so until then
+   * it still reads as running. A second pause asked for in that gap (the page hidden or the phone turned the moment a
+   * card flips over) would open the pause menu over the card or the Game Over screen.
+   */
+  private pausePending = false;
   private statsTimer = 0;
   /** Play time not yet added to the save file. */
   private playMsUnsaved = 0;
@@ -324,6 +330,7 @@ export class LevelScene extends Phaser.Scene {
     this.combo = new ComboCounter(COMBO.windowMs);
     this.gameNow = 0;
     this.state = 'play';
+    this.pausePending = false;
     this.alarm = false;
     this.desaturate = null;
     this.darkZone = null;
@@ -519,7 +526,7 @@ export class LevelScene extends Phaser.Scene {
       else this.tutorial.tip('misfire', `WRONG ALIEN! {T} SWAPS BACK FOR HALF PRICE... OR KO SOMETHING: +${bonus}S`, 7000, 6);
     }, this);
     EventBus.on('system:pause', () => {
-      if (this.state === 'play' && this.scene.isActive() && !this.cinematic) this.openPause();
+      if (this.state === 'play' && this.scene.isActive() && !this.cinematic && !this.pausePending) this.openPause();
     }, this);
     if (demo && demoSpec) this.startDemo(demoSpec);
     else {
@@ -536,8 +543,10 @@ export class LevelScene extends Phaser.Scene {
     if (this.training && !demo) this.showTrainingPrompt();
 
     this.events.on(Phaser.Scenes.Events.RESUME, this.onResume);
+    this.events.on(Phaser.Scenes.Events.PAUSE, this.onPaused);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.events.off(Phaser.Scenes.Events.RESUME, this.onResume);
+      this.events.off(Phaser.Scenes.Events.PAUSE, this.onPaused);
       EventBus.offContext(this);
       this.shutdown();
     });
@@ -941,7 +950,7 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
     audio.setLoopsMuted(true);
-    this.scene.pause();
+    this.pauseSelf();
     this.scene.launch(SCENES.arcade, {
       onDone: (won: boolean) => {
         this.scene.resume();
@@ -1560,7 +1569,7 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
     this.time.delayedCall(1500, () => {
-      this.scene.pause();
+      this.pauseSelf();
       this.scene.launch(SCENES.gameOver, { levelId: this.level.id, checkpoint: this.checkpointId, stats: cloneRunStats(this.stats), aliens: [...this.dialAliens] });
     });
   }
@@ -1708,7 +1717,7 @@ export class LevelScene extends Phaser.Scene {
 
   /** A find can stop the game: in play, not mid-cinematic, not in Training, nothing else already open. */
   private canReveal(): boolean {
-    return getSettings().finds && this.state === 'play' && !this.cinematic && this.mode !== 'training' && !this.revealing && !this.player.dead;
+    return getSettings().finds && this.state === 'play' && !this.cinematic && this.mode !== 'training' && !this.revealing && !this.player.dead && !this.pausePending;
   }
 
   /** Pauses the level under a full-screen card; the HUD sends `reveal:done` when the player closes it. */
@@ -1716,8 +1725,18 @@ export class LevelScene extends Phaser.Scene {
     this.revealing = true;
     EventBus.emit('hud:modal', { open: true });
     show();
+    this.pauseSelf();
+  }
+
+  /** Pauses the level (at Phaser's next update) and remembers it's on its way. */
+  private pauseSelf(): void {
+    this.pausePending = true;
     this.scene.pause();
   }
+
+  private readonly onPaused = (): void => {
+    this.pausePending = false;
+  };
 
   private closeReveal(): void {
     if (!this.revealing) return;
@@ -1818,11 +1837,11 @@ export class LevelScene extends Phaser.Scene {
   }
 
   private openPause(): void {
-    // ALIEN FILES' demo has no pause menu: the screen around it is the menu.
-    if (this.demo) return;
+    // ALIEN FILES' demo has no pause menu: the screen around it is the menu. Nor a second one on its way.
+    if (this.demo || this.pausePending) return;
     this.flushPlayTime();
     audio.setLoopsMuted(true);
-    this.scene.pause();
+    this.pauseSelf();
     const data: PauseData = {
       levelId: this.level.id,
       checkpoint: this.checkpointId,
