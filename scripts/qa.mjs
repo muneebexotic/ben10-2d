@@ -632,6 +632,37 @@ async function bossFight(s, fight) {
   return { name, failures: [...new Set(failures)], note: `phases ${[...phases].join(',') || 'none'}${defeatedAt ? ', defeated' : ', not defeated'}` };
 }
 
+/**
+ * A pause asked for while the level's own pause is still on its way (Phaser pauses a scene at its next update): a
+ * card flips over and the page is hidden in the same moment. Only one pause may land, with no pause menu over the
+ * card (BUGS.md S1).
+ */
+async function pauseRace(s) {
+  const name = 'pause-race';
+  await s.goto('level=ch1&start=cp-cliff&mute=1', name);
+  await s.waitScene('Level');
+  await s.skip(5);
+  await sleep(1000);
+  const before = s.errors.length;
+  await s.page.evaluate(() => {
+    window.__level.openReveal(() => undefined);
+    window.__bus.emit('system:pause');
+  });
+  await sleep(800);
+  const failures = [];
+  const menu = await s.page.evaluate(() => window.__game.scene.isActive('Pause'));
+  if (menu) failures.push('the pause menu opened over the card');
+  if (s.errors.slice(before).some((e) => /Cannot pause/.test(e.error))) failures.push('the level was paused twice');
+  // The card closes and a pause opens the menu as usual.
+  await s.page.evaluate(() => window.__bus.emit('reveal:done'));
+  await sleep(600);
+  await s.page.evaluate(() => window.__bus.emit('system:pause'));
+  await sleep(600);
+  if (!(await s.page.evaluate(() => window.__game.scene.isActive('Pause')))) failures.push('no pause menu after the card closed');
+  console.log(`  ${name}: ${failures.length ? failures.join(' | ') : 'ok'}`);
+  return [{ name, failures }];
+}
+
 async function bossFights(s) {
   const only = args.levels ? String(args.levels).split(',') : null;
   const results = [];
@@ -665,6 +696,7 @@ async function main() {
       }
       if (args.fuzz && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await fuzz(s, Number(args.seconds ?? 15))));
       if ((args.fuzz || parts.has('bosses')) && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await bossFights(s)));
+      if (args.fuzz && (size === sizes[0] || args['fuzz-all'])) report.fuzz.push(...(await pauseRace(s)));
       // The alien pass on the first size, and its touch section on the first touch size (phone, by default).
       const firstTouch = sizes.find((n) => SIZES[n].hasTouch);
       if (parts.has('aliens') && (size === sizes[0] || size === firstTouch || args['fuzz-all'])) report.fuzz.push(...(await alienPass(s, args, installFreezeWatch)));

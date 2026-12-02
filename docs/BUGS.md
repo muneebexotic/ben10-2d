@@ -172,6 +172,12 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 
 **Checked and fine (alien pass):** every form swapped, timed out, broken and killed in the middle of each move (held J, held K, Up+K, in the air, Down): 288 changes left nothing behind (visible, solid, gravity on, nothing held, the HUD and Ben agreeing); Upgrade timing out in every kind of machine (the ceiling turret's anchor is below its ceiling); a phase wall ejects Ghostfreak sideways when his phase ends in it; THE HEART never rolls a form in a vent (its rooms have none); Chapter 10's sight table covers every form (XLR8 blurs during his dash too); Chapter 11's anvils take tech, rolls and smashes without a CLANG, and Upgrade's takeover works on them; the Gwen button only competes for a touch where it lands (a held button can't slide onto it); every move is reachable on touch (stick up for the Up variants, held buttons for the holds); every unlock card's traits, ALIEN FILES line and Game Over tip naming a form does what it says (A14 aside).
 
+## Found during the skiff update
+
+| # | Severity | Where | Bug | Cause | Status |
+|---|---|---|---|---|---|
+| S1 | minor | Every chapter's card and first-drink reveals, Chapter 4's SUMO SLAMMERS cabinet | If the page was hidden or the phone turned to portrait in the frame a card flipped over (or the cabinet started), the pause menu opened on top of it, and Phaser warned "Cannot pause non-running Scene Level" (the QA fuzz hit it once at Chapter 1's cliff; C16 saw the same warning) | Phaser 4 pauses a scene at its next update, so the level still read as running and took the second pause | fixed: the level remembers a pause on its way and refuses another until it lands; QA's fuzz pass replays the race (`pause-race`) |
+
 ## Needs your decision
 
 | # | Where | Question |
@@ -190,6 +196,7 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 - `tests/spawns.test.ts`: no checkpoint of Chapters 1-4 spawns Ben inside a cart, lift, shutter, hidden door or vines.
 - `tests/cabinet.test.ts`: an arcade cabinet fires GAME OVER once through a real hit-stop and the world carries on.
 - The autobench flags a row `frozen` when gameplay sat in one hit-stop for over 1.5 s.
+- `npm run qa -- --fuzz` replays a pause asked for while a card's pause is still on its way (`pause-race`, S1).
 - `tests/sourceRules.test.ts`: no `frame.name` compared without converting it (frame names are numbers), no scene event listener without a matching `off` (U2), and no pick, skip or back key bound without ignoring a held key's repeats (U1, U8-U10).
 - `tests/dialogue.test.ts`: cinematic dialogue reads on a line per press (typing first), skips on Enter or pause, ignores presses in its first moments, runs on its timers when left alone.
 - `tests/textfit.test.ts` (rank lines): every Chapter Complete rank line wraps without a stranded word.
