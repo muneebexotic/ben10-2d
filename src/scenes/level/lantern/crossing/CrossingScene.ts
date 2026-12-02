@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { CROSSING as C } from '../../../../config/crossing';
 import { WorldLayer } from '../../../../three/WorldLayer';
 import { glowTexture, toonRamp } from '../world/textures';
-import { makeSkiff, makeStar } from '../world/props';
+import { makeStar } from '../world/props';
+import { Skiff } from '../world/skiff/Skiff';
 import { starfield } from '../world/surfaces';
 import type { CourseThing, RideState, Rock, Shot, Warden } from './rules';
 
@@ -36,7 +37,7 @@ export class CrossingScene extends Phaser.Scene {
   private view!: CrossingView;
   private layer!: WorldLayer;
   private readonly cam = new THREE.PerspectiveCamera(58, 16 / 9, 0.5, 4000);
-  private skiff!: THREE.Group;
+  private skiff!: Skiff;
   private rocks!: THREE.InstancedMesh;
   private rings: THREE.Mesh[] = [];
   private wardens!: THREE.InstancedMesh;
@@ -96,10 +97,10 @@ export class CrossingScene extends Phaser.Scene {
     w.add(key, key.target);
 
     // The skiff (its prow ahead, away from the camera).
-    this.skiff = makeSkiff(ramp, glow);
-    this.skiff.rotation.y = -Math.PI / 2;
-    this.skiff.scale.setScalar(0.55);
-    w.add(this.skiff);
+    this.skiff = new Skiff(ramp, glow, C.skiff);
+    this.skiff.group.rotation.y = -Math.PI / 2;
+    this.skiff.group.scale.setScalar(C.skiff.scale);
+    w.add(this.skiff.group);
     // The form's glow at the prow, where its bolts come from.
     this.aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
     this.aura.scale.setScalar(4);
@@ -150,9 +151,14 @@ export class CrossingScene extends Phaser.Scene {
     const z0 = -s.z;
     // The skiff and the camera behind it, leaning into its turns.
     const lift = (1 - v.launch) * -18;
-    this.skiff.position.set(s.x, s.y + lift, z0);
-    this.skiff.rotation.z = -s.vx * 0.04;
-    this.skiff.rotation.x = s.vy * 0.03;
+    const sk = this.skiff.group;
+    sk.position.set(s.x, s.y + lift, z0);
+    sk.rotation.z = -s.vx * 0.04;
+    sk.rotation.x = s.vy * 0.03;
+    // The legs fold away as it climbs off the pad; the engines burn the whole way.
+    const [g0, g1] = C.skiff.gearUp;
+    this.skiff.setGear(1 - (v.launch - g0) / (g1 - g0));
+    this.skiff.setThrust(1, s.t);
     const shake = s.t < s.hurtUntil ? Math.sin(s.t * 0.09) * 0.25 : 0;
     this.cam.position.set(s.x * 0.55 + shake, s.y * 0.55 + 3.2 + lift * 0.8, z0 + 13);
     this.cam.lookAt(s.x * 0.8, s.y * 0.8 + 1 + lift * 0.6, z0 - 30);

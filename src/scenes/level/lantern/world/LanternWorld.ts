@@ -9,7 +9,8 @@ import { glowTexture, plateTexture, toonRamp } from './textures';
 import { buildTerrain } from './terrainMesh';
 import { hullSurface, landAxis, landSurface, makeNebula, makePlanet, starfield, type Surface } from './surfaces';
 import type { LanternView } from './view';
-import { makeGate, makePylons, makeRings, makeSkiff, makeStar, makeTowers, makeTube } from './props';
+import { makeGate, makePylons, makeRings, makeStar, makeTowers, makeTube } from './props';
+import { Skiff } from './skiff/Skiff';
 
 export type LanternEnv = 'shell' | 'inner';
 
@@ -25,7 +26,7 @@ export class LanternWorld implements LanternView {
   readonly has3D = true;
   readonly layer: WorldLayer;
   /** The skiff (the dock's, and THE CROSSING's landing): the story moves it. */
-  readonly skiff: THREE.Group;
+  readonly skiff: Skiff;
   /** 0..1: the watch's red pulse right now (the chapter's systems set it every frame). */
   pulse = 0;
   /** Inside the Lantern: the story sets it at the gate; a restart inside starts there. */
@@ -73,10 +74,16 @@ export class LanternWorld implements LanternView {
     const stars = starfield(LANTERN_WORLD.space.stars, 1400);
     stars.position.x = gateX / 2;
     this.outside.add(stars, makeNebula(gateX / 2), makePlanet(ramp, glow, gateX * 0.2));
-    this.skiff = makeSkiff(ramp, glow);
+    // The skiff on its legs at the berth, engines idling, behind the lane.
+    const S = LANTERN_WORLD.skiff;
+    this.skiff = new Skiff(ramp, glow, S);
     const dock = level.story?.lantern?.dock;
-    this.skiff.position.set((dock?.skiffX ?? 5) + 0.5, floorShell + 1.2, -3.2);
-    this.outside.add(this.skiff);
+    this.skiff.group.position.set((dock?.skiffX ?? 5) + S.nudge, floorShell, -S.back);
+    this.skiff.group.scale.setScalar(S.scale);
+    this.skiff.group.rotation.y = S.yaw;
+    this.skiff.setGear(1);
+    this.skiff.setThrust(S.idle);
+    this.outside.add(this.skiff.group);
     // The shell rising behind the gate (the wall the doorway goes through) and the iris round the doorway.
     const shellWall = new THREE.Mesh(new THREE.BoxGeometry(14, 260, 40), new THREE.MeshToonMaterial({ color: 0x34446c, map: plates, gradientMap: ramp }));
     shellWall.position.set(gateX + 1, floorShell + 128, -LANTERN_WORLD.terrainBack - 20.5);

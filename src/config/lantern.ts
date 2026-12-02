@@ -46,6 +46,13 @@ export const LANTERN_WORLD = {
   },
   /** How fast the eye eases to a new place (per second, exponential). */
   eyeEase: 1.6,
+  /**
+   * The skiff at its berth on the dock: its size, how far right of the dock's mark and behind the lane it stands
+   * (tiles), its turn toward the
+   * eye (radians: the nose comes round so the windscreen shows), its paint's brightness under the shell's light,
+   * the ink line's width and the engines' idle glow (0-1).
+   */
+  skiff: { scale: 0.78, nudge: 1, back: 4.3, yaw: 0.2, tone: 0.85, outline: 0.07, idle: 0.3 },
 } as const;
 
 /** The watch's pulse (the chapter's mechanic): every beat it tells every machine in the Lantern where Ben is. */

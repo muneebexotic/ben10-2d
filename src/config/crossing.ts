@@ -34,4 +34,10 @@ export const CROSSING = {
   damage: 1,
   /** Rings that give back a heart. */
   ringsPerHeal: 5,
+  /**
+   * The skiff seen from behind: its size (its wings just clear a ring, and the hull and pods stay near the hit
+   * circle), its paint's brightness under the dawn light, the ink line's width, and when its legs fold away during
+   * the lift-off (from and to, as parts of the lift).
+   */
+  skiff: { scale: 0.4, tone: 0.6, outline: 0.09, gearUp: [0.1, 0.55] as const },
 } as const;

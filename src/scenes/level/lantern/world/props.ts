@@ -162,54 +162,6 @@ export function makeGate(ramp: THREE.Texture, x: number, centerY: number): THREE
 }
 
 /**
- * THE SKIFF: the lifeboat of the Vigil's crashed starship (an original design): a long ribbed hull like an upturned
- * shell, the wreck's teal light glowing between the ribs, a stubby wing each side and a lantern at the prow the
- * Vigil hung there four hundred years ago. Roughly 12 tiles long; its keel at y = 0, prow toward -x.
- */
-export function makeSkiff(ramp: THREE.Texture, glow: THREE.Texture): THREE.Group {
-  const g = new THREE.Group();
-  const hull = new THREE.MeshToonMaterial({ color: 0x46606e, gradientMap: ramp });
-  const rib = new THREE.MeshToonMaterial({ color: 0x9aa8b0, gradientMap: ramp });
-  const teal = new THREE.MeshBasicMaterial({ color: 0x5af0d8 });
-  // The hull: a lathe profile laid along x.
-  const pts: THREE.Vector2[] = [];
-  for (let i = 0; i <= 12; i++) {
-    const t = i / 12;
-    pts.push(new THREE.Vector2(Math.sin(t * Math.PI) * 2.3 * (0.6 + 0.4 * t), t * 12 - 6));
-  }
-  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), hull);
-  body.rotation.z = Math.PI / 2;
-  body.scale.set(1, 1, 0.7);
-  body.position.y = 2;
-  g.add(body);
-  for (let i = 0; i < 6; i++) {
-    const rx = -4 + i * 1.6;
-    const r = new THREE.Mesh(new THREE.TorusGeometry(2.1 - Math.abs(i - 2.5) * 0.18, 0.18, 6, 20, Math.PI), rib);
-    r.rotation.y = Math.PI / 2;
-    r.position.set(rx, 2, 0);
-    g.add(r);
-    const light = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.15, 2.6), teal);
-    light.position.set(rx + 0.8, 3.3, 0);
-    g.add(light);
-  }
-  for (const side of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.25, 2.2), hull);
-    wing.position.set(1.5, 1.6, side * 1.9);
-    wing.rotation.x = side * 0.35;
-    g.add(wing);
-  }
-  const lamp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffc86a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  lamp.scale.setScalar(4);
-  lamp.position.set(-6.4, 3, 0);
-  g.add(lamp);
-  const engine = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0x5af0d8, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  engine.scale.setScalar(5);
-  engine.position.set(6.4, 2, 0);
-  g.add(engine);
-  return g;
-}
-
-/**
  * THE LEAP's launch tube (an original design): a brass barrel on a cradle, angled up toward the star, light rings
  * round its mouth and a glowing pad where Ben stands. Its foot at (x, floorY), its mouth toward +x.
  */
