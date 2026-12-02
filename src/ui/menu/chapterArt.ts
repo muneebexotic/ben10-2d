@@ -635,7 +635,7 @@ function ravenspire(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: numb
 
 /**
  * Chapter 11's window: the Lantern hanging in space (a brass sphere banded with light, its gate glowing), the
- * Vigil's skiff flying in with its teal wake, and the watch's red pulse ringing out across the stars.
+ * Vigil's skiff flying in with its cyan wake, and the watch's red pulse ringing out across the stars.
  */
 function theLantern(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: number, h: number): Phaser.GameObjects.GameObject[] {
   const left = -w / 2;
@@ -665,12 +665,20 @@ function theLantern(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, w: numb
   // The skiff flying in from the left, its wake.
   const sx = left + w * 0.2;
   const sy = top + h * 0.66;
+  // The owner's design side-on: a cream hull, the dark windscreen, a teal flash, the engine pod high at the tail.
   const skiff = scene.add.graphics();
-  skiff.fillStyle(0x6af0e0, 0.35).fillTriangle(sx - 26, sy + 2, sx - 4, sy - 1, sx - 4, sy + 4);
-  skiff.fillStyle(0x46606e, 1).fillEllipse(sx, sy, 16, 6);
-  skiff.fillStyle(0x9aa8b0, 1);
-  for (let i = 0; i < 4; i++) skiff.fillRect(sx - 5 + i * 3, sy - 4, 1, 3);
-  skiff.fillStyle(0xffc86a, 1).fillRect(sx + 7, sy - 1, 2, 2);
+  skiff.fillStyle(0x5af0e8, 0.35).fillTriangle(sx - 30, sy - 2, sx - 10, sy - 5, sx - 10, sy);
+  skiff.fillStyle(0xdccdb2, 1).beginPath();
+  const hull: Array<[number, number]> = [[11, 1], [7, -2], [3, -4], [-7, -4], [-8, 2], [9, 3]];
+  hull.forEach(([x, y], i) => (i === 0 ? skiff.moveTo(sx + x, sy + y) : skiff.lineTo(sx + x, sy + y)));
+  skiff.closePath().fillPath();
+  skiff.fillStyle(0x0e3441, 1).fillTriangle(sx + 3, sy - 4, sx + 8, sy - 1, sx + 3, sy - 1);
+  skiff.fillStyle(0x2c7a76, 1).fillTriangle(sx - 1, sy - 1, sx + 2, sy - 1, sx - 1, sy + 3);
+  skiff.fillStyle(0xdccdb2, 1).fillRect(sx - 10, sy - 6, 7, 4);
+  skiff.fillStyle(0x2c7a76, 1).fillRect(sx - 9, sy - 6, 2, 4);
+  skiff.fillStyle(0x2a2e31, 1).fillRect(sx - 11, sy - 6, 1, 4);
+  skiff.fillStyle(0x2a2e31, 1).fillRect(sx - 7, sy + 2, 15, 1);
+  skiff.fillStyle(0xf7b02a, 1).fillRect(sx + 6, sy + 1, 2, 1);
   out.push(skiff);
   scene.tweens.add({ targets: skiff, x: 6, y: -4, duration: 2400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   // The watch's pulse: a red ring rippling out across the frame, on a beat.
