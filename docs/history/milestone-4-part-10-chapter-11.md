@@ -49,9 +49,23 @@ Chapter 11's new characters are original designs made in code: the Lantern's mac
 ## What's not built (cut or left for later)
 
 - The camera swinging round corners (the plan's cut list): the eye's moves (pull-backs, the reveal, the leap, the boss's stages) do that job.
-- Outlines on 3D hero objects (toon shading alone).
+- Outlines on 3D objects (toon shading alone), except the skiff since the owner's drawing of it (below).
 - Per-form ride specials in THE CROSSING (every form gets the same guard; the bolt takes its ride colour).
 
 ## How to test
 
 See PROGRESS.md, "How to test the latest chapter".
+
+## Later: the owner's skiff
+
+The owner sent a turnaround of the skiff (front, side, back, top) and an angled render; both are in `docs/art-refs/` (`skiff-turnaround.webp`, `skiff-render.webp`). The ribbed hull made in code is replaced by a 3D model of that design (DECISIONS.md, "The owner's skiff"):
+
+- **The model** (`scenes/level/lantern/world/skiff/`): a cream and teal shuttle about 12 units long. A lofted hull with a blunt nose and chin grille, a cabin with the wraparound windscreen, a side window and a skylight, two engine pods high on the tail (a fan in each intake, stepped nozzles), swept wings with amber lamps on the tips, intakes under the wing roots, lamps on the nose's cheeks, a hatch in the tail, six landing legs (cream covers on the middle pair). `model.ts` is geometry only (tested in Node); `paint.ts` paints the atlas; `Skiff.ts` puts it together with its ink outline (`three/inkHull.ts`), the legs and the exhaust.
+- **THE CROSSING:** seen from behind, engines burning cyan; the legs fold away as it climbs off the pad. Shown at 0.4 of full size so its wings clear the rings.
+- **The dock:** standing on its legs on the deck behind the lane, turned a little toward the eye, engines idling.
+- **Chapter Select:** Chapter 11's card draws the new ship side-on.
+- **Cost:** two draws for the ship (paint and ink), two more for the legs while they are down and a sprite per engine, where the old skiff took 17; about 6,200 triangles (as many again for the ink), built once per level.
+- **Tests** (`tests/skiff.test.ts`): its size and footing, no face inside out, the legs folding under the hull, the wings clearing a ring, the dock placement behind the lane, the outline pushing a box out evenly.
+
+How to test: `?level=ch11&start=cp-crossing` (the lift-off with the legs folding, then the ride from behind) and `?level=ch11&start=cp-shell` (the skiff at the dock, left of Ben). Chapter Select's Chapter 11 card shows it small.
+

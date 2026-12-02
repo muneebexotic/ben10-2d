@@ -334,7 +334,16 @@ than before (23 up, from 18).
 - **The gate's reveal zooms the camera to 1.0, not further:** at 0.6 the level's lightmap (sized for the chapter's zoom) left a dark rectangle with visible edges. The eye's pull-back does the rest.
 - **THE LEAP is ballistic:** the controls are off in the air and the speed across is held each frame (the motor would bleed it away and drop Ben into the hollow).
 - **A dialogue line said before the HUD listens is sent again when the HUD reports ready** (every chapter). Chapter 11's cold open lost its first line without it.
-- **Cut from the plan:** the camera swinging round corners (the eye's moves do that job) and outlines on 3D objects (toon shading alone).
+- **Cut from the plan:** the camera swinging round corners (the eye's moves do that job) and outlines on 3D objects (toon shading alone; the skiff since has one, below).
+
+### The owner's skiff
+
+- **The skiff is the owner's design** (a turnaround and an angled render, `docs/art-refs/skiff-turnaround.webp`, `skiff-render.webp`), replacing the ribbed hull made in code. The owner's views disagree a little on width (the top view is about two thirds as wide as the front and back views); the model follows the side view for lengths and heights, the front and back views for widths, and the top view for the wings' sweep.
+- **Modelled in code, not imported:** the art is 2D, so the ship is built from its views (lofted hull and cabin, lathed engine pods, plate wings, boxes for lamps and legs, `world/skiff/`) and painted from one canvas atlas: the drawing's flat cream and teal, ink panel lines, scuffs, and a glow map for the amber lamps. One material, so the ship is two draws (paint and ink) plus two for the legs and a sprite per engine, where the old one was 17.
+- **An ink outline on the skiff** (the inverted hull, `three/inkHull.ts`): the owner's drawing has a heavy ink line and the ship is the chapter's hero object, so it gets the HD chapters' line. The rest of the 3D world keeps toon shading alone. The outline is pushed out along angle-weighted normals so it stays closed and even at hard corners.
+- **The prow lantern is gone:** the owner's ship has amber running lamps instead, so the story's "lantern the Vigil hung at the prow" was dropped from the model (no line mentions it).
+- **THE CROSSING shows it smaller (0.4 of full size, was 0.55):** its wings are about twice as wide as the old skiff's, and the ride's hits are measured from one point (rocks within their radius plus 0.9, rings within 2.4). At 0.4 the wings just clear a ring flown through the middle and the hull stays near the hit circle, so nothing looks like it passes through the ship. It still looks bigger on screen than the old skiff did.
+- **The legs fold up during the lift-off** (half a lift's worth) and stay down at the dock, where it stands on the deck behind the lane, turned a little toward the eye so the windscreen shows. Its brightness under each scene's light (`tone`), size, placement and outline width are in `config/crossing.ts` and `config/lantern.ts`.
 
 ## Alien pass (bugs in `BUGS.md`, "Alien pass"; the record in `history/alien-pass.md`)
 

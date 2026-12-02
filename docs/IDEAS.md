@@ -214,7 +214,7 @@ The owner handed these calls over ("do as you wish"); all five were taken as pla
 
 Still open, from Chapter 11:
 
-- **The owner's recordings for Chapter 11** (the shell, the inner wall, THE CROSSING, THE HEART, LONGWATCH) and turnarounds of the skiff and LONGWATCH, if wanted: models could replace the code-made ones through the world's props.
+- **The owner's recordings for Chapter 11** (the shell, the inner wall, THE CROSSING, THE HEART, LONGWATCH) and a turnaround of LONGWATCH, if wanted: a model could replace the code-made one through the world's props, as the skiff's did (DECISIONS.md, "The owner's skiff").
 - **Per-form ride specials in THE CROSSING** (Heatblast's rocket, Diamondhead's shield...) like THE DEEP DIVE's, instead of one shared guard.
 - **The camera swinging round corners** (cut from the plan): the lane bending through the Lantern, the 2D lane drawn on a card in 3D for the second the camera turns.
 - **A CROSSING score run** with a share line and a best per difficulty, like the SHADOW RUN.
