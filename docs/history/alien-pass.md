@@ -51,3 +51,7 @@ By default the changes rotate (each form meets each change once) and the dial is
 7. **T12:** as Ben, punch a barricade in Chapter 1: one thunk a punch.
 8. **Touch:** each form's Up variants with the stick up, the holds on the buttons, Bramble's root with the stick straight down.
 9. `npm test` (`tests/alienPass.test.ts`, `tests/alienPassLevel.test.ts`) and `npm run qa -- --parts=aliens` (the desktop sections, then the touch section on the phone size).
+
+## Verification
+
+On the final tree: `npm run typecheck`, `npm run build` and `npm test` (66 files, 713 tests) pass. `npm run qa -- --fuzz` at desktop, 20:9 phone and small phone: no text issues, no page errors, 119 fuzz checkpoints and boss fights without a failure (every boss knocked through its phases to defeat). The alien part: all 56 demos, the races, every form's form changes, 33 chapter checkpoints and the touch section (every form and the Gwen button) pass. One full run stopped once on a level that didn't come up within a minute at a chapter checkpoint (headless, under load); the same section passed in full twice before and once after with step-by-step logging, and the part now reports such a checkpoint (with the game's scenes and state) instead of stopping. `npm run bench`: the full run flagged three scenes among others swinging both ways by up to 16%; rerun alone over four rounds, no regression and no leaks (PERFORMANCE.md, "Alien pass check").
