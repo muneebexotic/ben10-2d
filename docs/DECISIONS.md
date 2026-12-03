@@ -345,6 +345,13 @@ than before (23 up, from 18).
 - **THE CROSSING shows it smaller (0.4 of full size, was 0.55):** its wings are about twice as wide as the old skiff's, and the ride's hits are measured from one point (rocks within their radius plus 0.9, rings within 2.4). At 0.4 the wings just clear a ring flown through the middle and the hull stays near the hit circle, so nothing looks like it passes through the ship. It still looks bigger on screen than the old skiff did.
 - **The legs fold up during the lift-off** (half a lift's worth) and stay down at the dock, where it stands on the deck behind the lane, turned a little toward the eye so the windscreen shows. Its brightness under each scene's light (`tone`), size, placement and outline width are in `config/crossing.ts` and `config/lantern.ts`.
 
+
+## Act 4 / Chapter 12 (Nightfall)
+
+- **The owner handed every call over** ("you're on your own, do as you wish"), so the Chapter 12 plan's six calls were taken as planned (https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2fkjg): Vilgax is heard, never seen, and the boss is his flagship NIGHTFALL; the giant is an original alien, ZENITH (finale only); the owner's robot drawing is the fleet's trooper; Kevin's team-up is the chapter's mechanic, in the drawings the game already has; the ending closes the story (ACT 4 COMPLETE, THE END, credits) and the post-game waits for its milestone; the chapter plays in 3D like Chapter 11. GAME_DESIGN.md's outline line and roster are updated.
+- **Why Vilgax isn't on screen:** the game makes no new pictures of the show's characters (the rule since Chapter 7), and a kaiju-scale final boss would need far more than the small story drawing the older chapters use. So he speaks over the fleet's broadcast (the dialogue box shows the fleet's sigil, not a face), and the thing Ben fights is his ship. Chapter 11's "...VILGAX." stands.
+- **Why ZENITH instead of the outline's giant:** the same rule (Bramble did the same in Chapter 10). Chapter Select's Chapter 12 card shows NIGHTFALL and ZENITH, not the old silhouettes, and its title is NIGHTFALL.
+
 ## Alien pass (bugs in `BUGS.md`, "Alien pass"; the record in `history/alien-pass.md`)
 
 - **Held repeats keep the 60 Hz beat.** A held attack's interval (auto-fire, flurries) is what it was at 60 Hz: the configured interval rounded up to whole 60 Hz frames (XLR8's 70 ms strikes come every 5 frames, 83 ms, as they always played), counted from when the last one was due rather than from the frame that fired (`Pacing.repeatStep`, `nextRepeat`, `repeatReady`). Every refresh rate and slow frames now give the 60 Hz rate. New held attacks should use them.

@@ -229,7 +229,7 @@ Found while checking every form's moves (history/alien-pass.md); each changes ho
 
 ### From Chapter 12's plan
 
-Waiting for the owner (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2fkjg). The first two change GAME_DESIGN.md's one-line outline for Chapter 12:
+The owner handed these calls over ("you're on your own, do as you wish", 2026-12-03); all were taken as planned and are being built (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2fkjg; DECISIONS.md, "Act 4 / Chapter 12"):
 
 - **Vilgax is heard, never seen:** he speaks over the fleet's broadcast; the boss is **NIGHTFALL**, his flagship (an original design), which tears loose and stands up as a colossus. The game makes no new pictures of the show's characters (the rule since Chapter 7). The other way: an original warlord leads the fleet, and Ben's "...VILGAX." at the end of Chapter 11 changes.
 - **The giant for the last stage is an original alien, ZENITH** (finale only): DNA the Thousand kept from the giants who built the Lantern's shell.
