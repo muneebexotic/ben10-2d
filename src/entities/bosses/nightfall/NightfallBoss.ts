@@ -254,7 +254,7 @@ export class NightfallBoss implements ArenaBoss {
     if (!h) return 'none';
     if (h.state !== 'open') {
       this.armourPop(h.x, this.floorY - 40);
-      this.w.tip('nightfall-hearts', 'THE HEARTS ARE ARMOURED. HIT THEM AFTER THEY VENT', 5000);
+      this.w.tip('nightfall-hearts', 'THE HEARTS ARE ARMORED. HIT THEM AFTER THEY VENT', 5000);
       return this.hurt(hit, hit.damage * B.armour);
     }
     this.w.fx.popText(h.x, this.floorY - 44, 'HEART!', 0xffc070);
