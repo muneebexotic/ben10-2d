@@ -60,7 +60,11 @@ export const NIGHTFALL_BOSS = {
     chest: { dx: 150, y: 80, w: 80, h: 70 },
     cannon: { tellMs: 1000, ms: 700, y: 70, height: 24, damage: 2 },
     stomp: { tellMs: 1000, zoneW: 120, damage: 3, waveH: 26, waveSpeed: 330, waveDamage: 2 },
-    siphon: { tellMs: 900, holdMs: 3200, mashes: 10, damage: 1, everyMs: 900 },
+    /**
+     * The tether drags Ben toward the chest (`pull` px/s); its grab point (what he hits to tear free) rides just in
+     * front of him, toward the chest, at ZENITH's chest height, so every punch on it lands.
+     */
+    siphon: { tellMs: 900, holdMs: 3600, mashes: 8, damage: 1, everyMs: 900, pull: 70, grab: { ahead: 30, atY: 52 } },
     openMs: 2600,
     chestMultiplier: 1,
     addsEvery: 8000,

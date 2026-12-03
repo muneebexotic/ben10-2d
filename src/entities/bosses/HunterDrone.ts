@@ -28,7 +28,7 @@ export interface BossWorld {
   projectiles: Projectiles;
   hazards: BossHazards;
   time: TimeController;
-  player: { x: number; y: number; centerY: number; dead: boolean };
+  player: { x: number; y: number; centerY: number; dead: boolean; readonly facing?: 1 | -1 };
   arena: { left: number; right: number; floorY: number; top: number };
   spawnAdd(kind: EnemyKind, x: number, y: number): void;
   aliveAdds(): number;

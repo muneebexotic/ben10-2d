@@ -52,7 +52,7 @@ export class ZenithAbilities implements FormAbilities {
       this.holdMs = -1;
       return;
     }
-    if (controls.attackHeld && this.holdMs < NV.minMs && repeatReady(ctx.now, this.nextPunchAt)) this.punch(ctx, dt);
+    if ((controls.attackPressed || controls.attackHeld) && this.holdMs < NV.minMs && repeatReady(ctx.now, this.nextPunchAt)) this.punch(ctx, dt);
 
     if (controls.specialPressed) this.holdMs = 0;
     if (this.holdMs >= 0) {

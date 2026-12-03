@@ -546,7 +546,7 @@ export class NightfallBoss implements ArenaBoss {
         break;
       case 'siphon':
         this.mashes = 0;
-        fleetEnv.boss!.pull = Z.siphon.damage > 0 ? 70 : 0;
+        fleetEnv.boss!.pull = Z.siphon.pull;
         fleetEnv.boss!.pullX = this.chest.x;
         this.tether.on = true;
         this.w.tip('nightfall-tether', 'HIT THE TETHER TO TEAR FREE', 4000);
@@ -612,8 +612,13 @@ export class NightfallBoss implements ArenaBoss {
         return;
       case 'siphon': {
         const p = this.w.player;
-        this.tether.x = (p.x + this.chest.x) / 2;
-        this.tether.y = (p.centerY + this.chest.y) / 2;
+        const G = Z.siphon.grab;
+        // On the chest's side of him (the red line shows which way to face), always within a punch; once he stands
+        // on the chest itself, in front of him (the side would flip with every step).
+        const dx = this.chest.x - p.x;
+        const side = Math.abs(dx) < G.ahead ? (p.facing ?? 1) : dx < 0 ? -1 : 1;
+        this.tether.x = p.x + side * G.ahead;
+        this.tether.y = p.y - G.atY;
         this.tether.harmful = Math.floor(this.stateT / Z.siphon.everyMs) !== Math.floor((this.stateT - dtMs) / Z.siphon.everyMs);
         if (this.stateT >= Z.siphon.holdMs) this.toIdle(this.rest());
         return;
