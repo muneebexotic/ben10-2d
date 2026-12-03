@@ -124,7 +124,8 @@ class Session {
     await this.context.addInitScript(`try { localStorage.setItem('ben10-omnitrix-summer', ${JSON.stringify(save)}); } catch {}`);
     await this.context.addInitScript(TEXTCHECK);
     this.page = await this.context.newPage();
-    this.page.on('pageerror', (e) => this.errors.push({ where: this.where, error: e.message }));
+    // The first frames of the stack too: a message alone can take a long hunt to place.
+    this.page.on('pageerror', (e) => this.errors.push({ where: this.where, error: e.message, stack: (e.stack ?? '').split('\n').slice(1, 4).map((l) => l.trim()).join(' | ') }));
     this.page.on('console', (m) => {
       if (m.type() !== 'error' && m.type() !== 'warning') return;
       const t = m.text();
@@ -725,7 +726,10 @@ async function main() {
     }
   }
   console.log(`Page errors: ${report.errors.length}`);
-  for (const e of report.errors.slice(0, 30)) console.log(`  [${e.size} ${e.where}] ${e.error}`);
+  for (const e of report.errors.slice(0, 30)) {
+    console.log(`  [${e.size} ${e.where}] ${e.error}`);
+    if (e.stack) console.log(`      ${e.stack}`);
+  }
   const fuzzFails = report.fuzz.filter((f) => f.failures.length);
   if (report.fuzz.length) console.log(`Fuzz: ${report.fuzz.length} checkpoints and boss fights, ${fuzzFails.length} with failures`);
   console.log(`Screenshots and report.json in ${path.relative(ROOT, RESULTS)}/`);
