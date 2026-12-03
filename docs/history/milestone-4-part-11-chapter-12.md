@@ -38,7 +38,7 @@ The last stage was played by a driver that walks in, holds J on the tether and c
 - `npm run dev`, then `/?level=ch12` (the dev server opens it whatever the save says). Start anywhere with `&start=<checkpoint>`; `&god=1` for no damage.
 - THE RUN: `/?level=ch12&start=cp-run`. Skip the lines aboard, then steer with the arrows (or the stick), J to fire, K to guard. The gold ring comes about two thirds of the way in, high on the left.
 - The last stage: `/?level=ch12&start=cp-zenith`. Wait for the SIPHON (its tip: HIT THE TETHER TO TEAR FREE), hold J, then hold K and let go at the open chest.
-- Tests: `tests/zenith.test.ts` (the form, its moves, it stays off the dial), `tests/theRun.test.ts` (the ride's course, gaps, the gold ring), `tests/nightfallRules.test.ts` (stages, floors, armour, telegraphs, the last stage's fit to ZENITH), the lent form in `tests/omnitrix.test.ts`.
+- Tests: `tests/zenith.test.ts` (the form, its moves, it stays off the dial), `tests/teamUp.test.ts` (TEAM-UP!'s rule), `tests/theRun.test.ts` (the ride's course, gaps, the gold ring), `tests/nightfallRules.test.ts` (stages, floors, armour, telegraphs, the last stage's fit to ZENITH), the lent form in `tests/omnitrix.test.ts`.
 - Bench: `ch12-siege`, `ch12-run`, `ch12-ship`, `ch12-zenith` in `scripts/bench/scenarios.mjs` and the autobench plan.
 
 ## Owner slots (left empty on purpose)
@@ -52,6 +52,11 @@ The chapter's own cast is original: NIGHTFALL, ZENITH, IRONCROWN, the fleet, the
 ## THE RUN, played headless
 
 Flown by a driver that weaves and holds J (`?level=ch12&start=cp-run`): the lines aboard, the drop out of the hangar's mouth, the ride to its end and the landing in the bay, IRONCROWN beside Ben, no page errors. Two hits took two hearts. First pass: the flagship's stream was drawn so wide that the ship flew inside it and the whole sky washed beige; the flagship now hangs off to one side of the lane so its stream runs beside it.
+
+## IRONCROWN, checked headless
+
+- **The shield vault never offered:** it looked for a ledge with `isSolid`, and its own ledge (the card's, tiles 250-252, ten rows up) is a one-way platform. It now counts one-way platforms. Then the throw only cleared that ledge by 10 px, and he knelt on the far side of Ben from the ledge, so Ben had to turn away from it to hop on, and turning away cancelled the vault. Now he kneels between Ben and the ledge a step short of its edge, the throw is 700 px/s up with a push toward the ledge, and the vault holds while Ben moves. Checked: Ben hops on, is thrown over the edge and takes the card (86) in the air.
+- **TEAM-UP!** couldn't be shown by a scripted driver (the troopers keep their distance to line up shots, and IRONCROWN leaves the fighting to Ben while he forces a door, by design), so its rule has unit tests now (`tests/teamUp.test.ts`): the window in either order, the two sides, what doesn't count, the shared blow.
 
 ## Still open
 
