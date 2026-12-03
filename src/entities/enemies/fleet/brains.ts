@@ -490,8 +490,13 @@ export class LensBrain implements DroneBrain {
     const p = w.player;
     d.vx = 0;
     d.vy = 0;
-    d.x = d.homeX;
-    d.y = d.homeY + Math.sin(w.now * 0.002 + d.seed) * 2;
+    // A boss's add has no home (-1): it holds where it was put.
+    if (d.memo.hx === undefined) {
+      d.memo.hx = d.homeX >= 0 ? d.homeX : d.x;
+      d.memo.hy = d.homeX >= 0 ? d.homeY : d.y;
+    }
+    d.x = d.memo.hx;
+    d.y = d.memo.hy + Math.sin(w.now * 0.002 + d.seed) * 2;
     feelRally(d, w);
     if (d.stunLeft > 0) {
       show(d, 'lens-dazed');

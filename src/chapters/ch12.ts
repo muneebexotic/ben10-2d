@@ -10,6 +10,7 @@ import { loadCutouts, type CutoutMeta } from '../scenes/preload/cartoon/cutout/c
 import { ENGINE } from '../systems/audio/tracks/karachi';
 import { HUNTERS, MINE } from '../systems/audio/tracks/bounty';
 import { buildNightfallStory } from '../scenes/level/nightfall/story';
+import { NightfallBoss } from '../entities/bosses/nightfall/NightfallBoss';
 import type { ChapterModule } from './types';
 
 /**
@@ -41,6 +42,8 @@ export const CHAPTER: ChapterModule = {
     return world;
   },
   story: (kit, resumeX, beats) => buildNightfallStory(world!)(kit, resumeX, beats),
+  // SLOT (owner): `hologram` holds the villain's broadcast before the fight (he is heard, never seen); empty, it plays nothing.
+  bosses: { nightfall: { music: 'boss', hologram: [], create: (scene, bw, x) => new NightfallBoss(scene, bw, x) } },
   art: [{ assets: FLEET_ASSETS, anims: FLEET_ANIMS }],
   brains: {
     trooper: (o) => new TrooperBrain(o),

@@ -9,6 +9,7 @@ import { makeRigPortrait } from '../../preload/cartoon/portrait';
 import { HD_PORTRAITS } from '../../preload/cartoon/portraitKeys';
 import { makeHdFont } from '../../preload/cartoon/font';
 import { makeIroncrownGear } from '../../preload/cartoon/keep/keepArt';
+import { makeNightfallArt } from '../../preload/cartoon/fleet/nightfallArt';
 import type { AnimDef } from '../../preload/assetTypes';
 import { makeThousandPortrait } from '../lantern/presentation';
 import { plumberArtRes } from '../plumber/presentation';
@@ -30,6 +31,7 @@ export function enterNightfall(scene: Phaser.Scene, anims: readonly AnimDef[]): 
   const res = plumberArtRes(scene.game);
   makeCastArtOf(scene, res, CH12_CAST);
   makeIroncrownGear(scene, res);
+  makeNightfallArt(scene, res);
   makeRigPortrait(scene, HD_PORTRAITS.ironcrown, castRig('ironcrown'), { clip: 'talk', t: 0.25, cx: 0, cy: -46, scale: 1.05, bg: 0x141826, glow: 0x4ae8d8 }, res);
   makeThousandPortrait(scene, HD_PORTRAITS.thousand, res);
   registerHdSkin({ textures: [], font: makeHdFont(scene, res) });

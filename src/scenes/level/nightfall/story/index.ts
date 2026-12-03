@@ -7,6 +7,7 @@ import { IroncrownAlly } from '../ally/IroncrownAlly';
 import { CH12_TEAMUP } from '../lines';
 import { NightfallSystems } from '../NightfallSystems';
 import type { NightfallView } from '../world/view';
+import { BossLink } from './BossLink';
 import { ColdOpen } from './ColdOpen';
 import { Hangar } from './Hangar';
 import { RunGate } from './RunGate';
@@ -60,6 +61,7 @@ export function buildNightfallStory(world: NightfallView) {
         new Hangar(kit, plan, systems, world, ally, resumeX),
         new RunGate(kit, plan, systems, ally, resumeX, null),
         new Ship(kit, plan, ally, kit.level, resumeX),
+        new BossLink(kit, systems, world),
         new AllyPiece(ally),
       ],
     };

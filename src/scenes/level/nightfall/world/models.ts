@@ -17,6 +17,20 @@ function rng(seed: number): () => number {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
+/**
+ * Merges geometries into one (one draw), disposing the parts. Extruded shapes have no index and boxes do; a merge
+ * needs all or none, so mixed parts are all made non-indexed first.
+ */
+function mergeAll(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const mixed = parts.some((g) => g.index === null) && parts.some((g) => g.index !== null);
+  const ready = mixed ? parts.map((g) => (g.index ? g.toNonIndexed() : g)) : parts;
+  const merged = mergeGeometries(ready, false);
+  for (const g of ready) g.dispose();
+  if (mixed) for (const g of parts) g.dispose();
+  if (!merged) throw new Error('NIGHTFALL: parts that cannot merge');
+  return merged;
+}
+
 /** An arrowhead outline in the XZ plane, nose toward +x, `len` long and `wide` across. */
 function arrowShape(len: number, wide: number): THREE.Shape {
   const s = new THREE.Shape();
@@ -64,8 +78,7 @@ export function makeFlagship(ramp: THREE.Texture, glow: THREE.Texture, length: n
   funnel.rotateZ(-Math.PI / 2);
   funnel.translate(L * 0.52, L * 0.02, 0);
   plates.push(funnel);
-  const plateGeo = mergeGeometries(plates, false)!;
-  for (const g of plates) g.dispose();
+  const plateGeo = mergeAll(plates);
   const hull = new THREE.Mesh(plateGeo, new THREE.MeshToonMaterial({ color: 0x1a1826, gradientMap: ramp }));
   group.add(hull);
   // Red seams: thin bars along the length and across the plates.
@@ -84,8 +97,7 @@ export function makeFlagship(ramp: THREE.Texture, glow: THREE.Texture, length: n
   ring.rotateY(Math.PI / 2);
   ring.translate(L * 0.56, L * 0.02, 0);
   seams.push(ring);
-  const seamGeo = mergeGeometries(seams, false)!;
-  for (const g of seams) g.dispose();
+  const seamGeo = mergeAll(seams);
   group.add(new THREE.Mesh(seamGeo, new THREE.MeshBasicMaterial({ color: C.seam, fog: false })));
   // The siphon's beam: a pale cylinder from the bow, drawn additively (its length is set by the world).
   const beamGeo = new THREE.CylinderGeometry(L * 0.025, L * 0.05, 1, 16, 1, true);
@@ -229,8 +241,7 @@ export function makeInterior(ramp: THREE.Texture, glow: THREE.Texture, fromX: nu
     winGeo.push(g);
   }
   if (winGeo.length > 0) {
-    const geo = mergeGeometries(winGeo, false)!;
-    for (const g of winGeo) g.dispose();
+    const geo = mergeAll(winGeo);
     group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: C.light, fog: false })));
     const halo = new THREE.InstancedMesh(new THREE.PlaneGeometry(12, 16), new THREE.MeshBasicMaterial({ map: glow, color: C.light, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), winGeo.length);
     const m = new THREE.Matrix4();
@@ -252,9 +263,8 @@ export function makeInterior(ramp: THREE.Texture, glow: THREE.Texture, fromX: nu
     r.translate(x, (floorY + ceilY) / 2, -back + 0.7);
     ribs.push(r);
   }
-  const seamGeo = mergeGeometries(seams, false)!;
-  const ribGeo = mergeGeometries(ribs, false)!;
-  for (const g of [...seams, ...ribs]) g.dispose();
+  const seamGeo = mergeAll(seams);
+  const ribGeo = mergeAll(ribs);
   group.add(new THREE.Mesh(seamGeo, new THREE.MeshBasicMaterial({ color: C.seam, fog: false })));
   group.add(new THREE.Mesh(ribGeo, new THREE.MeshToonMaterial({ color: 0x24203a, gradientMap: ramp })));
   return group;
@@ -283,8 +293,7 @@ export function makeReactor(ramp: THREE.Texture, glow: THREE.Texture, x: number,
     r.translate(x, floorY + h, z);
     cage.push(r);
   }
-  const cageGeo = mergeGeometries(cage, false)!;
-  for (const g of cage) g.dispose();
+  const cageGeo = mergeAll(cage);
   group.add(new THREE.Mesh(cageGeo, new THREE.MeshToonMaterial({ color: 0x1e1a2e, gradientMap: ramp })));
   return { group, core, halo };
 }

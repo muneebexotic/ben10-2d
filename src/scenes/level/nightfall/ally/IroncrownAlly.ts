@@ -60,6 +60,8 @@ export class IroncrownAlly {
   private struck = false;
   private hitsInBack = 0;
   private lastAim = -1;
+  private lastBrace = -1;
+  private holdMs = 0;
   private wallX = 0;
   private door: Door | null = null;
   private forced = 0;
@@ -349,6 +351,7 @@ export class IroncrownAlly {
 
   /** SHIELD WALL: a shot lined up on Ben: he steps in front of it with his shield up. */
   private tryWall(now: number): boolean {
+    if (this.tryBrace(now)) return true;
     const a = fleetEnv.aim;
     const W = ALLY.wall;
     if (a.at < 0 || a.at === this.lastAim || now - a.at > W.fresh || this.wallIn > 0) return false;
@@ -359,9 +362,27 @@ export class IroncrownAlly {
     this.wallX = p.x + side * W.step;
     this.facing = side;
     this.wallIn = W.cooldownMs;
+    this.holdMs = W.holdMs;
     this.setState('wall');
     this.play('block');
     playSfx(KEEP_SFX.clang, 0.6, 1.2);
+    return true;
+  }
+
+  /** A big attack from one side (NIGHTFALL's sweep): he plants his shield between it and Ben for as long as it lasts. */
+  private tryBrace(now: number): boolean {
+    const b = fleetEnv.brace;
+    if (b.at < 0 || b.at === this.lastBrace || now - b.at > ALLY.wall.fresh) return false;
+    this.lastBrace = b.at;
+    const p = this.kit.player;
+    const side: 1 | -1 = b.x < p.x ? -1 : 1;
+    this.wallX = p.x + side * ALLY.wall.step * 1.6;
+    this.facing = side;
+    this.holdMs = b.holdMs;
+    this.setState('wall');
+    this.play('block');
+    this.kit.fx.popText(this.x, this.y - 70, 'BEHIND ME!', ALLY.blade);
+    playSfx(KEEP_SFX.clang, 0.8, 0.8);
     return true;
   }
 
@@ -377,7 +398,7 @@ export class IroncrownAlly {
     g.x = this.x + (side > 0 ? 6 : -6 - W.box.w);
     g.y = this.y - W.box.h;
     fleetEnv.shield = g;
-    if (this.stateT >= W.holdMs) {
+    if (this.stateT >= this.holdMs) {
       this.setState('follow');
       this.play('idle');
     }
