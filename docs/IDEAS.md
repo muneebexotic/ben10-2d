@@ -226,3 +226,13 @@ Found while checking every form's moves (history/alien-pass.md); each changes ho
 - **A straight-down cone for the touch stick when standing still:** rooting as Bramble needs Down with no sideways input, and the stick registers sideways 7 px out (about 12 degrees off vertical at full push), so a thumb has to aim carefully (BUGS.md A16). A wider vertical cone only while Ben stands still, or a dead zone for sideways while Down is held, would fix it without costing upward aiming on the run. Wants real thumbs on a real phone first.
 - **Number keys for the last three aliens:** with all twelve on the dial, 1-9 reach the first nine; Ripjaws, Ricochet and Bramble are only Q/E or the radial. 0, minus and equals (or Shift+1-3) for slots 10-12.
 - **The watch's ring says it's draining fast:** Ripjaws out of water runs the timer down 2.5 times faster, and the HUD already gets the rate (`omnitrix:tick`'s `drain`) but shows it only as a faster ring. A small "x2.5" or a red edge on the ring while it does.
+
+### From Chapter 12's plan
+
+Waiting for the owner (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2fkjg). The first two change GAME_DESIGN.md's one-line outline for Chapter 12:
+
+- **Vilgax is heard, never seen:** he speaks over the fleet's broadcast; the boss is **NIGHTFALL**, his flagship (an original design), which tears loose and stands up as a colossus. The game makes no new pictures of the show's characters (the rule since Chapter 7). The other way: an original warlord leads the fleet, and Ben's "...VILGAX." at the end of Chapter 11 changes.
+- **The giant for the last stage is an original alien, ZENITH** (finale only): DNA the Thousand kept from the giants who built the Lantern's shell.
+- **The owner's robot drawing is the fleet's trooper** (`docs/art-refs/trooper-turnaround.webp`), painted in code from the turnaround like the skiff.
+- **Kevin's team-up is the chapter's mechanic:** he copies whatever Ben turns into and fights beside him (Chapter 4's copies, turned round), in the drawings the game already has.
+- **The ending closes the story** (ACT 4 COMPLETE, THE END, credits); the post-game (ZENITH and Kevin in free play) waits for its own milestone.
