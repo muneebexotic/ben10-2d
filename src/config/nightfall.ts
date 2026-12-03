@@ -209,5 +209,8 @@ export const CH12_END = { dawnMs: 4000, dimTo: 0.15 } as const;
 
 /** The chapter's achievements' thresholds. */
 export const CH12_GOALS = {
+  /** TAG TEAM. */
   teamUps: 25,
+  /** BLACKOUT: every shutter of the siphon core open. */
+  shutters: 3,
 } as const;

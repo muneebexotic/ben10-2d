@@ -96,6 +96,10 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'random-access', title: 'RANDOM ACCESS', text: 'CLEAR ALL THREE ROOMS OF THE HEART WITHOUT A HIT', icon: 'omnitrix' },
   { id: 'five-in-a-room', title: 'FIVE IN A ROOM', text: 'BE FIVE DIFFERENT FORMS IN ONE ROOM OF THE HEART', icon: 'omnitrix' },
   { id: 'lights-out', title: 'LIGHTS OUT', text: "LONGWATCH'S LAST STAGE WITHOUT TAKING A HIT", icon: 'boss' },
+  // Chapter 12 (Nightfall).
+  { id: 'tag-team', title: 'TAG TEAM', text: 'LAND 25 TEAM-UPS WITH IRONCROWN IN ONE RUN', icon: 'heart' },
+  { id: 'blackout', title: 'BLACKOUT', text: "OPEN ALL THREE OF NIGHTFALL'S SHUTTERS", icon: 'star' },
+  { id: 'kaiju', title: 'KAIJU', text: "ZENITH'S STAGE WITHOUT ITS CORE BREAKING", icon: 'boss' },
 ];
 
 /** Thrown enemies that bowl over this many in one throw: STEE-RIKE! */

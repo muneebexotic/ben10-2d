@@ -133,7 +133,7 @@ export class NightfallBoss implements ArenaBoss {
     this.tetherG = scene.add.graphics().setDepth(DEPTH.boss + 2);
     this.extraTargets = [this.core, this.joint, this.chest, this.tether, ...this.hearts.map((h) => h.part)];
     this.extraHazards = [this.slam, this.beam, this.waveL, this.waveR, this.tether, ...this.hearts.map((h) => h.jet)];
-    fleetEnv.boss = { stage: 0, dying: false, pull: 0, pullX: 0 };
+    fleetEnv.boss = { stage: 0, dying: false, pull: 0, pullX: 0, shutters: 0 };
     this.zoomTo(0, false);
     if (w.resumeStage) this.resume(w.resumeStage as NightfallStage);
     else this.intro();
@@ -771,6 +771,7 @@ export class NightfallBoss implements ArenaBoss {
     const S = B.siphon;
     const flash = this.flashLeft > 0;
     if (this.stage === 0) {
+      if (fleetEnv.boss) fleetEnv.boss.shutters = this.shutters();
       this.coreImg.setFrame(this.shutters()).setPosition(this.midX, this.floorY - S.coreY + Math.sin(this.w.now * 0.002) * 3);
       this.coreImg.setTint(flash ? 0xffffff : 0xffffff).setTintMode(flash ? Phaser.TintModes.FILL : Phaser.TintModes.MULTIPLY);
       if (this.alive) this.w.lighting.add(this.midX, this.floorY - S.coreY, 40 + this.shutters() * 14, RED, 0.9);

@@ -1,4 +1,4 @@
-import { CH12_ZENITH, NIGHTFALL_WORLD } from '../../../../config/nightfall';
+import { CH12_GOALS, CH12_ZENITH, NIGHTFALL_WORLD } from '../../../../config/nightfall';
 import { fleetEnv } from '../../../../entities/enemies/fleet/kit';
 import type { SetPiece, StoryKit } from '../../story/StoryKit';
 import type { NightfallSystems } from '../NightfallSystems';
@@ -22,6 +22,10 @@ export class BossLink implements SetPiece {
   private lent = false;
   /** Ms Ben has stood human during the last stage. */
   private humanMs = 0;
+  /** ZENITH's core broke during the last stage (KAIJU is lost). */
+  private coreBroke = false;
+  private paid = false;
+  private blackout = false;
 
   constructor(
     private readonly kit: StoryKit,
@@ -48,6 +52,16 @@ export class BossLink implements SetPiece {
       if (this.stage === 2 && !this.lent && !boss.dying) this.lend();
     }
     if (this.lent && !boss.dying) this.keepZenith(dt);
+    // BLACKOUT: the lenses opened every shutter of the siphon core.
+    if (!this.blackout && boss.shutters >= CH12_GOALS.shutters) {
+      this.blackout = true;
+      this.kit.achievement('blackout');
+    }
+    // KAIJU: the colossus fell with ZENITH's core never broken in its stage.
+    if (boss.dying && this.lent && !this.coreBroke && !this.paid) {
+      this.paid = true;
+      this.kit.achievement('kaiju');
+    }
     // The tether drags Ben toward the chest, on top of whatever his own feet do (as Chapter 11's ring drift).
     const p = this.kit.player;
     if (boss.pull > 0 && !p.dead) {
@@ -59,6 +73,8 @@ export class BossLink implements SetPiece {
   private lend(): void {
     this.lent = true;
     this.humanMs = 0;
+    this.coreBroke = false;
+    this.paid = false;
     this.kit.omni.lend(CH12_ZENITH.form);
   }
 
@@ -69,6 +85,7 @@ export class BossLink implements SetPiece {
       this.humanMs = 0;
       return;
     }
+    this.coreBroke = true;
     this.humanMs += dt;
     if (this.humanMs >= CH12_ZENITH.reforceMs) {
       this.humanMs = 0;

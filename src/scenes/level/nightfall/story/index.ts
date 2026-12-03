@@ -4,6 +4,7 @@ import type { SetPiece, StoryKit } from '../../story/StoryKit';
 import type { UnlockBeat } from '../../story/UnlockBeat';
 import { MusicZones } from '../../lantern/story';
 import { IroncrownAlly } from '../ally/IroncrownAlly';
+import { CH12_GOALS } from '../../../../config/nightfall';
 import { CH12_TEAMUP } from '../lines';
 import { NightfallSystems } from '../NightfallSystems';
 import type { NightfallView } from '../world/view';
@@ -41,6 +42,8 @@ export function buildNightfallStory(world: NightfallView) {
     let spoke = false;
     const ally = new IroncrownAlly(kit, {
       onTeamUp: () => {
+        // TAG TEAM: counted over this attempt (a retry from a checkpoint starts the count again).
+        if (ally.teamUp.count >= CH12_GOALS.teamUps) kit.achievement('tag-team');
         if (spoke) return;
         spoke = true;
         kit.dialogue.play(CH12_TEAMUP, { skippable: true });

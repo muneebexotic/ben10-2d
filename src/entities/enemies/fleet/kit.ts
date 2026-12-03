@@ -14,7 +14,8 @@ export interface FleetEnv {
   /** A big attack is coming from x (game ms; -1: none): IRONCROWN plants his shield between it and Ben. */
   brace: { x: number; at: number; holdMs: number };
   /** NIGHTFALL's fight, for the chapter's story: its stage, whether it's going down, and a pull on Ben (px/s toward `pullX`; 0: none). */
-  boss: { stage: number; dying: boolean; pull: number; pullX: number } | null;
+  /** NIGHTFALL while it fights: its stage, the siphon's pull, and how many core shutters the lenses have opened. */
+  boss: { stage: number; dying: boolean; pull: number; pullX: number; shutters: number } | null;
   /** A breacher opens: troopers step out at (x, feet y). */
   deploy: ((x: number, feetY: number, count: number) => void) | null;
   /** Siphon lenses broken this attempt (BLACKOUT wants every one). */
