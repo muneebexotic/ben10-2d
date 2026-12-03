@@ -54,7 +54,7 @@ export type GearKind = 'crabbot' | 'sentry';
  * the palace's enchanted armor, Hex's illusions (ground), stone gargoyles and bewitched kites (flying).
  */
 export type MagicKind = 'rockling' | 'golem' | 'armor' | 'illusion' | 'gargoyle' | 'kite';
-export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind | KeepKind | LanternKind;
+export type EnemyKind = DroneKind | MutantKind | RobotKind | GearKind | MagicKind | DeepKind | CircusKind | VesperKind | KeepKind | LanternKind | FleetKind;
 export type Density = 'sparse' | 'normal' | 'frequent';
 export type FormFilter = 'any' | 'human' | 'alien';
 
@@ -240,6 +240,8 @@ export type EntitySpawn =
   | { type: 'keep'; kind: KeepKind; x: number; y: number; facing?: 1 | -1; patrol?: number }
   /** Chapter 11: one of the Lantern's machines, standing on row y (a lamplighter can face where the level says). */
   | { type: 'lantern'; kind: LanternKind; x: number; y: number; facing?: 1 | -1 }
+  /** Chapter 12: one of the fleet's machines, standing on row y (a trooper faces where the level says); a seeker hovers in row y. */
+  | { type: 'fleet'; kind: FleetKind; x: number; y: number; facing?: 1 | -1 }
   /** Chapter 11: THE LEAP's launch tube. Standing in it fires Ben along an arc to land at (toX, toY) (tiles, feet). */
   | { type: 'launcher'; id: string; x: number; y: number; toX: number; toY: number }
   /** A torch (Chapter 10): on a wall bracket at row y, or on a post standing on row y. Any hit snuffs it; guards relight it. */
@@ -259,6 +261,12 @@ export type KeepKind = 'squire' | 'shieldbearer' | 'arbalist' | 'sentinel';
 
 /** Chapter 11's machines (the Lantern's own): tinkers, lamplighters, bellows and anvils. */
 export type LanternKind = 'tinker' | 'lamplighter' | 'bellows' | 'anvil';
+
+/**
+ * Chapter 12's fleet (original designs): troopers (the owner's robot), seekers (little hovering wedges), breachers
+ * (boarding pods that open on troopers) and siphon lenses (they drink the star's light, then vent it).
+ */
+export type FleetKind = 'trooper' | 'seeker' | 'breacher' | 'lens';
 
 /** Chapter 9's lamps: a trail lantern on a post, a house lamp, a cave work light, the observatory's brass lamps. */
 export type LampLook = 'trail' | 'house' | 'cave' | 'brass';
@@ -462,9 +470,9 @@ export interface AmbientZone {
 }
 
 /** Visual set: the night forest, the Omnitrix's training simulation, the desert highway at sundown, the museum at night, downtown and under it, or a ghost town and its mine. */
-export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory' | 'keep' | 'lantern';
+export type LevelTheme = 'forest' | 'sim' | 'highway' | 'museum' | 'city' | 'western' | 'karachi' | 'plumber' | 'circus' | 'observatory' | 'keep' | 'lantern' | 'nightfall';
 
-export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra' | 'ironcrown' | 'longwatch';
+export type BossKind = 'hunter' | 'roadbreaker' | 'frog' | 'kevin' | 'hunters' | 'hex' | 'deepmaw' | 'cacklejack' | 'umbra' | 'ironcrown' | 'longwatch' | 'nightfall';
 
 /** Interior back walls (museum halls and lab; the arcade, the laser tag arena, the subway, its tunnels and the substation; Silver Spur's saloon, jail and hotel, the mine, its crystal cavern and shafts). */
 export type InteriorWall =
@@ -566,6 +574,8 @@ export interface StoryPlan {
   keep?: KeepPlan;
   /** Chapter 11, the Lantern. */
   lantern?: LanternPlan;
+  /** Chapter 12, the siege and NIGHTFALL. */
+  nightfall?: NightfallPlan;
 }
 
 /** Chapter 10's set pieces, in the order they play. Positions are tiles. */
@@ -744,4 +754,18 @@ export interface LanternPlan {
   gate: { x: number; triggerX: number; floor: number };
   leap: { x: number; floor: number };
   rooms: ReadonlyArray<{ id: string; from: number; to: number; gateL: number; gateR: number; floor: number }>;
+}
+
+/**
+ * Chapter 12, the siege of the Lantern and NIGHTFALL (tiles). The gate goes the other way from Chapter 11's: inside
+ * the Lantern left of `gate.x`, the shell's outside right of it. IRONCROWN steps out of the skiff's hold at the hangar;
+ * THE RUN's ride starts at `run.x` and lands in the flagship's bay at `run.landX`; IRONCROWN forces the power `doors`.
+ */
+export interface NightfallPlan {
+  gate: { x: number; triggerX: number; floor: number };
+  hangar: { skiffX: number; triggerX: number; floor: number };
+  run: { x: number; landX: number; floor: number };
+  /** Where the flagship starts (tiles): the inside of NIGHTFALL from here on. */
+  shipX: number;
+  doors: ReadonlyArray<{ id: string; x: number; floor: number }>;
 }
