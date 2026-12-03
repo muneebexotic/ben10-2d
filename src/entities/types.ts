@@ -38,6 +38,8 @@ export interface Hit {
   ambush?: boolean;
   /** A snag (Bramble's lash): tears a knight's shield away. */
   snag?: boolean;
+  /** Dealt by an ally fighting at Ben's side (Chapter 12's IRONCROWN), not by Ben. */
+  ally?: boolean;
 }
 
 export type HitResult = 'none' | 'hit' | 'killed' | 'blocked';

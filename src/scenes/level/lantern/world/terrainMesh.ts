@@ -4,7 +4,7 @@ import { LANTERN_WORLD } from '../../../../config/lantern';
 import type { LevelData } from '../../../../levels/types';
 import { mergeSolids } from '../../../../three/terrain';
 
-type Palette = { top: number; front: number; side: number };
+export type Palette = { top: number; front: number; side: number };
 
 /** Which plating a stretch of the level uses (tiles): the shell outside, the inner wall, the Heart. */
 export function platingAt(x: number, gateX: number, heartX: number): Palette {
@@ -27,13 +27,18 @@ function vary(color: THREE.Color, seed: number): THREE.Color {
  * so the plate texture runs on across blocks.
  */
 export function buildTerrain(level: LevelData, gateX: number, heartX: number): THREE.BufferGeometry {
+  return buildTerrainWith(level, (x) => platingAt(x, gateX, heartX));
+}
+
+/** The same, with each stretch's plating chosen by `paletteAt` (tiles): Chapter 12 has its own stretches. */
+export function buildTerrainWith(level: LevelData, paletteAt: (x: number) => Palette): THREE.BufferGeometry {
   const W = LANTERN_WORLD;
   const parts: THREE.BufferGeometry[] = [];
   const col = new THREE.Color();
   const add = (x: number, top: number, w: number, h: number, front: number, back: number, seed: number) => {
     const g = new THREE.BoxGeometry(w, h, front + back);
     g.translate(x + w / 2, -(top + h / 2), (front - back) / 2);
-    const pal = platingAt(x + w / 2, gateX, heartX);
+    const pal = paletteAt(x + w / 2);
     const pos = g.getAttribute('position');
     const nor = g.getAttribute('normal');
     const colors = new Float32Array(pos.count * 3);

@@ -69,6 +69,7 @@ export class Combat implements CombatApi {
   private readonly liftables: Liftable[] = [];
   private readonly thrown: Thrown[] = [];
   private readonly marks = new Map<object, Set<Damageable>>();
+  private readonly listeners: Array<(target: Damageable, result: HitResult, hit: Hit) => void> = [];
   private readonly clouds: GasCloud[] = [];
   private readonly onceHits = new Map<object, Set<Damageable>>();
   private player: Player | null = null;
@@ -206,6 +207,15 @@ export class Combat implements CombatApi {
       }
     }
     return best;
+  }
+
+  /** A set piece hears every hit that lands (Chapter 12's TEAM-UP). Returns the call that stops it. */
+  listen(fn: (target: Damageable, result: HitResult, hit: Hit) => void): () => void {
+    this.listeners.push(fn);
+    return () => {
+      const i = this.listeners.indexOf(fn);
+      if (i >= 0) this.listeners.splice(i, 1);
+    };
   }
 
   blast(x: number, y: number, radius: number, hit: Hit, clearsProjectiles: boolean): number {
@@ -504,7 +514,10 @@ export class Combat implements CombatApi {
     const weak = until !== undefined && until > this.clock && hit.damage > 0;
     const landed = weak ? { ...hit, damage: hit.damage * COMBAT.weakPoint.multiplier } : hit;
     const result = t.takeHit(landed);
-    if (result !== 'none') this.hooks.onTargetHit(t, result, landed);
+    if (result !== 'none') {
+      this.hooks.onTargetHit(t, result, landed);
+      for (let i = 0; i < this.listeners.length; i++) this.listeners[i](t, result, landed);
+    }
     if (weak && (result === 'hit' || result === 'killed')) this.hooks.onWeakHit?.(t, landed);
     return result;
   }

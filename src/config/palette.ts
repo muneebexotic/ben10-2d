@@ -179,6 +179,8 @@ export const PALETTE = {
   vigil: 0x4ae8d8,
   /** Chapter 11: the Lantern's brass (its machines and LONGWATCH). */
   lantern: 0xf0b048,
+  /** Chapter 12: the fleet's indigo (its machines and NIGHTFALL; red stays the danger core). */
+  fleet: 0x7262b8,
   deepmaw: 0xd8ff4a,
   ripjaws: 0x5ae0d0,
   ripjawsGlow: 0xd8fff8,

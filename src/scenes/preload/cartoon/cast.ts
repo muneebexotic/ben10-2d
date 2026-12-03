@@ -56,6 +56,8 @@ import { bigHeadRig, cacklejackRig, ironjawRig, tangleRig } from './characters/c
 import { crowRig, orreryRig, rockerRig, shadeRig } from './characters/vesper/cast';
 import { anvilRig, bellowsRig, lamplighterRig, tinkerRig } from './characters/lantern/cast';
 import { longwatchRig } from './characters/lantern/longwatch';
+import { breacherRig, lensRig, seekerRig, trooperRig } from './characters/fleet/cast';
+import { BREACHER_CARTOON, LENS_CARTOON, SEEKER_CARTOON, TROOPER_CARTOON } from '../../../config/cartoon/fleet';
 import { umbraRig } from './characters/vesper/umbra';
 import { arbalistRig, sentinelRig, shieldbearerRig, squireRig } from './characters/keep/cast';
 import { ironcrownRig } from './characters/keep/ironcrown';
@@ -65,8 +67,8 @@ import { mirrorSpec, type MirrorSpec } from '../../../systems/hd/HdMirror';
 export interface CastRig {
   manifest: CartoonManifest;
   rig: () => RigDef;
-  /** Only this chapter draws it: its atlas is painted when that chapter enters, not by every HD chapter. */
-  chapter?: number;
+  /** Only these chapters draw it: its atlas is painted when one of them enters, not by every HD chapter. */
+  chapter?: number | readonly number[];
 }
 
 /** Every rigged character, by manifest id. */
@@ -119,12 +121,17 @@ export const CARTOON_CAST: readonly CastRig[] = [
   { manifest: SHIELDBEARER_CARTOON, rig: shieldbearerRig, chapter: 10 },
   { manifest: ARBALIST_CARTOON, rig: arbalistRig, chapter: 10 },
   { manifest: SENTINEL_CARTOON, rig: sentinelRig, chapter: 10 },
-  { manifest: IRONCROWN_CARTOON, rig: ironcrownRig, chapter: 10 },
+  // Chapter 12: IRONCROWN fights at Ben's side.
+  { manifest: IRONCROWN_CARTOON, rig: ironcrownRig, chapter: [10, 12] },
   { manifest: TINKER_CARTOON, rig: tinkerRig, chapter: 11 },
   { manifest: LAMPLIGHTER_CARTOON, rig: lamplighterRig, chapter: 11 },
   { manifest: BELLOWS_CARTOON, rig: bellowsRig, chapter: 11 },
   { manifest: ANVIL_CARTOON, rig: anvilRig, chapter: 11 },
   { manifest: LONGWATCH_CARTOON, rig: longwatchRig, chapter: 11 },
+  { manifest: TROOPER_CARTOON, rig: trooperRig, chapter: 12 },
+  { manifest: SEEKER_CARTOON, rig: seekerRig, chapter: 12 },
+  { manifest: BREACHER_CARTOON, rig: breacherRig, chapter: 12 },
+  { manifest: LENS_CARTOON, rig: lensRig, chapter: 12 },
 ];
 
 const built = new Map<string, RigDef>();
@@ -148,7 +155,7 @@ export function castRig(id: string): RigDef {
 export function makeCastArt(scene: Phaser.Scene, res: number, chapter?: number): number {
   let ms = 0;
   for (const c of CARTOON_CAST) {
-    if (c.chapter !== undefined && c.chapter !== chapter) continue;
+    if (c.chapter !== undefined && !(typeof c.chapter === 'number' ? c.chapter === chapter : chapter !== undefined && c.chapter.includes(chapter))) continue;
     ms += makeHdTexture(scene, rigTextureKey(c.manifest.id), rigFrames(castRig(c.manifest.id)), res);
   }
   return ms;

@@ -35,6 +35,8 @@ export const TELL = {
   vigil: { core: PALETTE.enemy, edge: PALETTE.vigil },
   /** Chapter 11: the Lantern's brass (its machines and LONGWATCH). */
   lantern: { core: PALETTE.enemy, edge: PALETTE.lantern },
+  /** Chapter 12: the fleet's indigo (its machines and NIGHTFALL). */
+  fleet: { core: PALETTE.enemy, edge: PALETTE.fleet },
 } as const satisfies Record<string, Tell>;
 
 /** A villain's tell for an effect colour (Kevin's purple, Animo's violet...), or plain danger red. */
