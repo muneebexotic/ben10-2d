@@ -18,6 +18,8 @@ Sections, in order (checkpoints in brackets): the siege on the outer shell [cp-s
   2. THE FALL: on the colossus's back, three engine hearts that vent and stay open after, a swat across the back.
   3. ZENITH: face to face. CANNON (a lane at chest height: jump it), STOMP (a zone, then a shockwave each way), SIPHON (a tether drags Ben in: hit it to tear free, and the chest opens).
 - **ZENITH** (`aliens/zenith/`, `config/aliens/zenith.ts`): an original giant the last stage lends Ben: night-blue skin mapped in gold star lines, brass plates, a glass chest over a burning core, a ring of light turning round its head. J is SUNFIST (jab, cross, a lunging haymaker), K tapped throws ORBIT (a ring that turns back and hits on both legs), K held charges NOVA (a beam from the core, harder the longer it charged). Its name slams in as a constellation. It's a story-only form (`storyForms()`): never on the dial between levels, never saved. The watch lends it with the timer frozen, puts Ben back in it if he reverts during the stage, and takes it back at the ending.
+- **THE RUN** (`scenes/level/nightfall/run/`, numbers in `config/run.ts`): a Lantern dropship (an original design, made in code) from behind, out of the hangar, through a wreck field of hull fragments and a fighter swarm (each shot shows a red ring where it lands first), under the stolen light streaming off NIGHTFALL's bow, into its bay. About 44 s on Chapter 11's ride rules with its own numbers: the stick steers, J fires the form's bolt, K its guard. Hits cost hearts; every five rings give one back; the **gold ring**, high in a corner of the swarm, drops card 84 onto the bay's deck. Without WebGL 2 it's a fade and the card is simply on the deck.
+- **Achievements**: TAG TEAM (25 team-ups with IRONCROWN in one run), BLACKOUT (every siphon lens broken, so all three of the core's shutters open; one is enough to win the stage), KAIJU (ZENITH's stage without its core breaking: Ben never reverts while it's lent).
 - **The ending**: the level's outro plays the Thousand's and IRONCROWN's lines. Cue `stop` freezes the hour at 00:00:01 (STOPPED) as the star brightens back; cue `green` hands ZENITH back. Then the results.
 - **Seven cards** (82-88, original wrestler cards), one hidden on THE RUN.
 
@@ -34,9 +36,10 @@ The last stage was played by a driver that walks in, holds J on the tether and c
 ## How to test it
 
 - `npm run dev`, then `/?level=ch12` (the dev server opens it whatever the save says). Start anywhere with `&start=<checkpoint>`; `&god=1` for no damage.
+- THE RUN: `/?level=ch12&start=cp-run`. Skip the lines aboard, then steer with the arrows (or the stick), J to fire, K to guard. The gold ring comes about two thirds of the way in, high on the left.
 - The last stage: `/?level=ch12&start=cp-zenith`. Wait for the SIPHON (its tip: HIT THE TETHER TO TEAR FREE), hold J, then hold K and let go at the open chest.
-- Tests: `tests/zenith.test.ts` (the form, its moves, it stays off the dial), `tests/nightfallRules.test.ts` (stages, floors, armour, telegraphs, the last stage's fit to ZENITH), the lent form in `tests/omnitrix.test.ts`.
-- Bench: `ch12-siege`, `ch12-ship`, `ch12-zenith` in `scripts/bench/scenarios.mjs` and the autobench plan.
+- Tests: `tests/zenith.test.ts` (the form, its moves, it stays off the dial), `tests/theRun.test.ts` (the ride's course, gaps, the gold ring), `tests/nightfallRules.test.ts` (stages, floors, armour, telegraphs, the last stage's fit to ZENITH), the lent form in `tests/omnitrix.test.ts`.
+- Bench: `ch12-siege`, `ch12-run`, `ch12-ship`, `ch12-zenith` in `scripts/bench/scenarios.mjs` and the autobench plan.
 
 ## Owner slots (left empty on purpose)
 
@@ -46,8 +49,11 @@ The game makes no new pictures or lines for the show's characters, so these wait
 
 The chapter's own cast is original: NIGHTFALL, ZENITH, IRONCROWN, the fleet, the 3D world. But it is the finale of a game built on the show: Ben's base sprite plays it, ZENITH is a transformation of his watch, and the show's aliens are on the dial. The owner reports an approval from the franchise and will show it before the merge to main. Until then the chapter stays on its branch.
 
+## THE RUN, played headless
+
+Flown by a driver that weaves and holds J (`?level=ch12&start=cp-run`): the lines aboard, the drop out of the hangar's mouth, the ride to its end and the landing in the bay, IRONCROWN beside Ben, no page errors. Two hits took two hearts. First pass: the flagship's stream was drawn so wide that the ship flew inside it and the whole sky washed beige; the flagship now hangs off to one side of the lane so its stream runs beside it.
+
 ## Still open
 
-- THE RUN is a fade, not a ride (IDEAS.md has the dropship ride).
-- The chapter's achievements (team-ups, every lens, KAIJU for ZENITH's stage without a hit) aren't in yet.
+- The older rides (Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING) never cost a heart on a hit: `BUGS.md` R1, the owner's call.
 - The full checks for the release (bench, `qa -- --fuzz`) are recorded in PROGRESS.md when they pass.
