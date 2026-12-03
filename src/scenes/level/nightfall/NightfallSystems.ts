@@ -1,5 +1,5 @@
 import { TILE } from '../../../config/constants';
-import { CH12_STORY, NIGHTFALL_WORLD, RALLY, TROOPER } from '../../../config/nightfall';
+import { CH12_END, CH12_STORY, NIGHTFALL_WORLD, RALLY, TROOPER } from '../../../config/nightfall';
 import { fleetEnv, resetFleetEnv } from '../../../entities/enemies/fleet/kit';
 import { FLEET_SFX } from '../../../entities/enemies/fleet/sfx';
 import type { NightfallPlan } from '../../../levels/types';
@@ -39,6 +39,9 @@ export class NightfallSystems implements SetPiece {
   /** The HUD line is sent again only when its second or the warning ring moves. */
   private shownSecond = -1;
   private shownWarn = -1;
+  /** Ms since the hour stopped (the ending); -1 while it still runs. */
+  private dawn = -1;
+  private dimAtStop = 0;
 
   constructor(
     private readonly kit: StoryKit,
@@ -61,10 +64,28 @@ export class NightfallSystems implements SetPiece {
     if (!on) EventBus.emit('hud:countdown', { text: null, warn: 0, pulse: false });
   }
 
+  /** The ending: the countdown stops with a second to spare, and the star starts to brighten back. */
+  stop(): void {
+    if (this.dawn >= 0) return;
+    this.dawn = 0;
+    this.rallying = false;
+    this.hour = CH12_STORY.floor;
+    this.dimAtStop = this.world.dim;
+    if (this.hudShown) EventBus.emit('hud:countdown', { text: `STOPPED ${formatCountdown(this.hour)}`, warn: 0, pulse: true });
+  }
+
   update(dtMs: number, realDtMs: number): void {
     const kit = this.kit;
     const p = kit.player;
     const tx = p.x / TILE;
+    if (this.dawn >= 0) {
+      this.dawn += realDtMs;
+      const k = Math.min(1, this.dawn / CH12_END.dawnMs);
+      this.world.dim = this.dimAtStop + (CH12_END.dimTo - this.dimAtStop) * k;
+      this.world.follow(p.x, p.y - 12);
+      this.frame(false);
+      return;
+    }
     const rate = stretchAt(CH12_STORY.rate, tx).rate;
     this.hour = Math.max(CH12_STORY.floor, this.hour - (rate * realDtMs) / 1000);
     this.world.dim = 1 - this.hour / CH12_STORY.hour;

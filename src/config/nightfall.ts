@@ -204,6 +204,9 @@ export const CH12_RUN_FADE = { outMs: 500, holdMs: 300, inMs: 500 } as const;
  */
 export const CH12_ZENITH = { form: 'zenith', reforceMs: 1500 } as const;
 
+/** The ending: once the hour stops, the star brightens back over `dawnMs` (the world's dim eases to `dimTo`). */
+export const CH12_END = { dawnMs: 4000, dimTo: 0.15 } as const;
+
 /** The chapter's achievements' thresholds. */
 export const CH12_GOALS = {
   teamUps: 25,

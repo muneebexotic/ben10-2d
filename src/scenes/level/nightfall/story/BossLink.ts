@@ -45,9 +45,9 @@ export class BossLink implements SetPiece {
       this.systems.framing = false;
       this.world.setZone(ZONES[Math.max(0, Math.min(2, this.stage))]);
       this.world.aim(EYES[Math.max(0, Math.min(2, this.stage))], 0.6);
-      if (this.stage === 2 && !this.lent) this.lend();
+      if (this.stage === 2 && !this.lent && !boss.dying) this.lend();
     }
-    if (this.lent) this.keepZenith(dt);
+    if (this.lent && !boss.dying) this.keepZenith(dt);
     // The tether drags Ben toward the chest, on top of whatever his own feet do (as Chapter 11's ring drift).
     const p = this.kit.player;
     if (boss.pull > 0 && !p.dead) {
@@ -74,6 +74,11 @@ export class BossLink implements SetPiece {
       this.humanMs = 0;
       this.kit.omni.forceInto(CH12_ZENITH.form);
     }
+  }
+
+  /** The ending hands the lent form back (its light leaves him) without waiting for the arena to clear. */
+  endLoan(): void {
+    if (this.lent) this.giveBack();
   }
 
   private giveBack(): void {

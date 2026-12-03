@@ -9,6 +9,7 @@ import { NightfallSystems } from '../NightfallSystems';
 import type { NightfallView } from '../world/view';
 import { BossLink } from './BossLink';
 import { ColdOpen } from './ColdOpen';
+import { Ending } from './Ending';
 import { Hangar } from './Hangar';
 import { RunGate } from './RunGate';
 import { Ship } from './Ship';
@@ -52,6 +53,7 @@ export function buildNightfallStory(world: NightfallView) {
       { x: plan.shipX, track: 'hunters' },
     ]);
     if (!fresh) kit.playMusic(resumeX >= plan.shipX ? 'hunters' : resumeX >= plan.gate.x ? 'engine' : 'mine');
+    const link = new BossLink(kit, systems, world);
     return {
       intro,
       pieces: [
@@ -61,7 +63,8 @@ export function buildNightfallStory(world: NightfallView) {
         new Hangar(kit, plan, systems, world, ally, resumeX),
         new RunGate(kit, plan, systems, ally, resumeX, null),
         new Ship(kit, plan, ally, kit.level, resumeX),
-        new BossLink(kit, systems, world),
+        link,
+        new Ending(kit, systems, link),
         new AllyPiece(ally),
       ],
     };
