@@ -60,5 +60,5 @@ Flown by a driver that weaves and holds J (`?level=ch12&start=cp-run`): the line
 
 ## Still open
 
-- The older rides (Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING) never cost a heart on a hit: `BUGS.md` R1, the owner's call.
+- The older rides (Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING) never cost a heart on a hit: `BUGS.md` N1, the owner's call.
 - The full checks for the release (bench, `qa -- --fuzz`) are recorded in PROGRESS.md when they pass.

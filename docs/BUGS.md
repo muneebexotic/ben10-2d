@@ -182,7 +182,8 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 
 | # | Severity | Where | Bug | Cause | Status |
 |---|---|---|---|---|---|
-| R1 | major | Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING | A ride's hits never cost a heart (the flash, the shake and the sound play; the health doesn't move), so neither ride can be lost | Both rides hold the controls, and `Player.takeDamage` returns no damage while a story holds them (added for cutscenes before these rides) | **Needs your decision:** the fix is one line in each (`player.rideHit` instead of `takeDamage`, as THE RUN does), but it makes two shipped chapters harder, and a death mid-ride retries from its checkpoint. Not changed in the Chapter 12 session. |
+| N1 | major | Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING | A ride's hits never cost a heart (the flash, the shake and the sound play; the health doesn't move), so neither ride can be lost | Both rides hold the controls, and `Player.takeDamage` returns no damage while a story holds them (added for cutscenes before these rides) | **Needs your decision:** the fix is one line in each (`player.rideHit` instead of `takeDamage`, as THE RUN does), but it makes two shipped chapters harder, and a death mid-ride retries from its checkpoint. Not changed in the Chapter 12 session. |
+| N2 | critical | Any chapter: a form's name banner replaced mid-flight (Stinkfly's buzz-in, found by the fuzz at Chapter 11's LIGHTS OUT) | A page error (`Cannot read properties of null (reading 'scaleX')`) stopped the game loop: the world froze for good | Four banner styles animate a plain object and touch the banner's parts on every step; a newer banner destroys the old one, but those tweens ran on, and Stinkfly's read the destroyed title's width | **Fixed:** each of those steps returns once its banner is gone (Stinkfly's still clears its trail). QA now keeps a page error's first stack frames. |
 
 ## Needs your decision
 
