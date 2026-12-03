@@ -49,6 +49,11 @@ export const BENCH_SCENARIOS: readonly BenchScenario[] = [
   { id: 'ch11-crossing', title: 'Ch11 THE CROSSING', levelId: 'ch11', checkpoint: 'cp-crossing', driver: 'brawlNoSwap' },
   { id: 'ch11-heart', title: 'Ch11 THE HEART', levelId: 'ch11', checkpoint: 'cp-heart', driver: 'brawlNoSwap' },
   { id: 'ch11-lightsout', title: 'Ch11 LONGWATCH: LIGHTS OUT', levelId: 'ch11', checkpoint: 'cp-lightsout', driver: 'brawlNoSwap' },
+  // Chapter 12's heaviest moments: the siege under the fleet (three.js, pods, the rally), the flagship's insides
+  // (lenses, doors, waves, IRONCROWN) and the last stage face to face with the colossus.
+  { id: 'ch12-siege', title: 'Ch12 THE SIEGE', levelId: 'ch12', checkpoint: 'cp-gates', driver: 'brawlNoSwap' },
+  { id: 'ch12-ship', title: 'Ch12 THE SHIP', levelId: 'ch12', checkpoint: 'cp-nightfall', driver: 'brawlNoSwap' },
+  { id: 'ch12-zenith', title: 'Ch12 NIGHTFALL: ZENITH', levelId: 'ch12', checkpoint: 'cp-zenith', driver: 'brawlNoSwap' },
 ];
 
 export interface BenchVariant {

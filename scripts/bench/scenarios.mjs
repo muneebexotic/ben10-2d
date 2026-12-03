@@ -309,6 +309,37 @@ export const SCENARIOS = [
     play: (page, ms) => brawl(page, ms, { swap: false }),
   },
   {
+    id: 'ch12-siege',
+    title: 'Ch12 THE SIEGE (three.js: the dimming star, the fleet overhead, pods landing, troopers and seekers, the rally pulse, IRONCROWN)',
+    query: 'level=ch12&start=cp-gates',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+      await sleep(2000);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
+    id: 'ch12-ship',
+    title: 'Ch12 THE SHIP (the flagship inside: lenses, forced doors, waves from behind, IRONCROWN\'s shield wall and team-ups)',
+    query: 'level=ch12&start=cp-nightfall',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
+    id: 'ch12-zenith',
+    title: 'Ch12 NIGHTFALL, ZENITH (the colossus face to face, cannon lanes, stomps, the siphon tether, fighter swarms, the giant\'s NOVA)',
+    query: 'level=ch12&start=cp-zenith',
+    setup: async (page) => {
+      await sleep(600);
+      await skipCinematics(page, 4);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
     id: 'ch6-hex',
     title: 'Ch6 HEX AND CHARMCASTER, phase 3 (illusions, ward threads, cataclysm, Max, rocklings)',
     query: 'level=ch6&start=cp-towertop',
