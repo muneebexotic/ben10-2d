@@ -270,6 +270,8 @@ export class Banner {
       duration: 170,
       ease: 'Quad.easeOut',
       onUpdate: () => {
+        // A newer banner can take this one down mid-tween (its parts are gone then).
+        if (!c.active) return;
         slashes.clear();
         for (let i = 0; i < 3; i++) {
           const x0 = -half + i * 14;
@@ -316,6 +318,8 @@ export class Banner {
       duration: 420,
       ease: 'Cubic.easeOut',
       onUpdate: () => {
+        // A newer banner can take this one down mid-tween (its parts are gone then).
+        if (!c.active) return;
         const k = flight.t;
         c.x = GAME_WIDTH + 120 - (GAME_WIDTH / 2 + 120) * k;
         c.y = y - 40 * (1 - k) + Math.sin(k * Math.PI * 5) * 16 * (1 - k);
@@ -325,6 +329,7 @@ export class Banner {
       },
       onComplete: () => {
         scene.tweens.add({ targets: trail, alpha: 0, duration: 300, onComplete: () => trail.destroy() });
+        if (!c.active) return;
         scene.tweens.add({ targets: c, angle: { from: -3, to: 3 }, duration: 70, yoyo: true, repeat: Math.max(1, Math.floor(hold / 140) - 1) });
       },
     });
@@ -375,6 +380,8 @@ export class Banner {
       delay: 120,
       duration: 520,
       onUpdate: () => {
+        // A newer banner can take this one down mid-tween (its parts are gone then).
+        if (!c.active) return;
         const k = glitch.k;
         red.setPosition(-2 - Math.random() * 5 * k, (Math.random() - 0.5) * 3 * k);
         cyan.setPosition(2 + Math.random() * 5 * k, (Math.random() - 0.5) * 3 * k);
@@ -814,6 +821,8 @@ export class Banner {
       t: 1,
       duration: 900,
       onUpdate: () => {
+        // A newer banner can take this one down mid-tween (its parts are gone then).
+        if (!c.active) return;
         const dt = 0.9 * state.t;
         pins.clear();
         for (const p of flying) {
