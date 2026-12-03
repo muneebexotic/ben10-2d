@@ -4,6 +4,8 @@ Short on purpose. Decisions that still apply: [DECISIONS.md](DECISIONS.md). Each
 
 ## Status
 
+**In progress on the branch: Chapter 12, Nightfall, the finale** ([history/milestone-4-part-11-chapter-12.md](history/milestone-4-part-11-chapter-12.md)). The fleet's siege of the Lantern under a dimming star, the hangar, the flagship's insides with IRONCROWN fighting at Ben's side (shield wall, shield vault, TEAM-UP!, forced doors), and NIGHTFALL in three stages: THE SIPHON, THE FALL, and ZENITH, where the watch lends Ben an original giant for the face-off. The ending stops the hour with a second to spare. The chapter's own cast is original; it isn't on main until the owner's franchise approval has been shown (DECISIONS.md).
+
 **Then the owner's skiff** ([history/milestone-4-part-10-chapter-11.md](history/milestone-4-part-10-chapter-11.md), "Later: the owner's skiff"): Chapter 11's skiff is now the owner's design (`docs/art-refs/skiff-turnaround.webp`), modelled in 3D in code, painted like the drawing and inked. It flies THE CROSSING with its legs folding away at lift-off and stands on them at the dock.
 
 **Then an alien pass** ([history/alien-pass.md](history/alien-pass.md); BUGS.md A1-A16): every form's moves, the Omnitrix and the forms' promises checked against each other, 16 bugs fixed (T12's thunk among them) and one deferred. Among them: the transformation's wind-up could leave Ben an alien the watch had already reverted, Heatblast's Fire Burst did nothing to Chapter 9's shades at its edge, Diamondhead's platforms vanished under him on a timeout, five ALIEN FILES demos failed every other loop and three never showed their move, four forms jumped short of their Capabilities, and held attacks and glides changed with the refresh rate. A new QA part drives every form through every move: `npm run qa -- --parts=aliens`.
@@ -22,7 +24,7 @@ Short on purpose. Decisions that still apply: [DECISIONS.md](DECISIONS.md). Each
 
 **Also during Chapter 7: a UX pass and bug hunt** over the shared menus and HUD ([history/ux-pass-and-bug-hunt.md](history/ux-pass-and-bug-hunt.md), BUGS.md U1-U11): menus pick a row only on a fresh press, MUSIC and EFFECTS volume sliders, cutscene dialogue a line per press (Enter, Esc or SKIP >> skips), the pause menu says where you are, Chapter 6's Ferris wheel fixed.
 
-Next, when asked: Chapter 12 (Vilgax, at the Lantern); the owner's recordings for Chapters 8 to 10 and drawings for their casts, if wanted. Proposals waiting for approval are in IDEAS.md (among them the cartoon look for Chapters 1-6 as a Settings choice). Still deferred: Training trials, Chapter 1 Hard Remix, perfect-transform boss counterplay, the no-transform badge; Milestone 7 holds DEEP DIVE ATTACK.
+Next, when asked: finish and release Chapter 12 (THE RUN's dropship ride is in IDEAS.md); the owner's recordings for Chapters 8 to 10 and drawings for their casts, if wanted. Proposals waiting for approval are in IDEAS.md (among them the cartoon look for Chapters 1-6 as a Settings choice). Still deferred: Training trials, Chapter 1 Hard Remix, perfect-transform boss counterplay, the no-transform badge; Milestone 7 holds DEEP DIVE ATTACK.
 
 ## How to run
 

@@ -237,3 +237,8 @@ The owner handed these calls over ("you're on your own, do as you wish", 2026-12
 - **The team-up is the chapter's mechanic,** with IRONCROWN (changed in the build from the plan's Kevin: his Chapter 10 oath pays off).
 - **Still open: Kevin's forced alliance** (the outline's Chapter 12 team-up) for the post-game, with playable Kevin.
 - **The ending closes the story** (ACT 4 COMPLETE, THE END, credits); the post-game (ZENITH and Kevin in free play) waits for its own milestone.
+
+## Chapter 12: THE RUN as a ride (proposal)
+
+THE RUN crosses from the hangar to the flagship with a fade today (`RunGate` with no ride). The plan had a short dropship ride through the fleet: the camera behind IRONCROWN's dropship, fighters peeling off the flagship's flanks, the rally pulse knocking them out of the sky in waves, a landing on the flagship's spine. It would reuse Chapter 11's ride camera and its three.js world, and add one bench scenario. The hidden card (`ch12-run`) would move to the ride.
+
