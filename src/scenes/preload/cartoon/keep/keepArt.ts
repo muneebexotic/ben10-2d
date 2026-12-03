@@ -725,6 +725,12 @@ function cone(p: Paint): void {
   p.fill(wedge, { radial: [0, h / 2, 2, 0, h / 2, w], stops: [[0, 0xffd88a, 0.5], [0.5, 0xffc86a, 0.2], [1, 0xffb84a, 0]] });
 }
 
+/** IRONCROWN's kite shield and the Starcleaver on their own (Chapter 12 paints them without the rest of the keep). */
+export function makeIroncrownGear(scene: Phaser.Scene, res: number): void {
+  makeHdImage(scene, KEEP_ART.kite, 26, 40, res, kite, { x: 13, y: 20 });
+  makeHdImage(scene, KEEP_ART.cleaver, 46, 12, res, cleaver, { x: 23, y: 6 });
+}
+
 export function makeKeepArt(scene: Phaser.Scene, res: number): void {
   const A = KEEP_ART;
   const soft = Math.min(res, 2);
@@ -768,8 +774,7 @@ export function makeKeepArt(scene: Phaser.Scene, res: number): void {
   makeHdImage(scene, A.forge, 100, 92, res, forge, { x: 50, y: 91 });
   makeHdSheet(scene, A.channel, 3 * TILE, 8, 3, res, channel);
   makeHdImage(scene, A.brazier, 20, 36, res, brazier, { x: 10, y: 35 });
-  makeHdImage(scene, A.kite, 26, 40, res, kite, { x: 13, y: 20 });
-  makeHdImage(scene, A.cleaver, 46, 12, res, cleaver, { x: 23, y: 6 });
+  makeIroncrownGear(scene, res);
   makeHdImage(scene, A.portcullis, TILE, 6 * TILE, res, portcullis);
   makeHdImage(scene, A.bolt, 16, 6, res, bolt, { x: 8, y: 3 });
   makeHdImage(scene, A.arc, 22, 24, res, arc, { x: 8, y: 23 });

@@ -30,7 +30,7 @@ export const ACTS: Record<number, string> = {
  * Select whatever the save says, so it can be tried without finishing the one before (a preview pane can't always
  * add `?level=`).
  */
-const DEV_OPEN: readonly string[] = import.meta.env.DEV && import.meta.env.MODE === 'development' ? ['ch11'] : [];
+const DEV_OPEN: readonly string[] = import.meta.env.DEV && import.meta.env.MODE === 'development' ? ['ch12'] : [];
 
 export const CHAPTERS: readonly ChapterInfo[] = [
   { number: 1, act: 1, title: 'CAMP CRASH', levelId: 'ch1', tease: 'A METEOR. A WATCH. A VERY WEIRD SUMMER.', cast: ['heatblast'] },
@@ -44,7 +44,7 @@ export const CHAPTERS: readonly ChapterInfo[] = [
   { number: 9, act: 3, title: 'UMBRA', levelId: 'ch9', tease: 'SOMETHING IN THE WATCH WANTS OUT.', cast: ['umbra'] },
   { number: 10, act: 4, title: 'THE IRON VIGIL', levelId: 'ch10', tease: 'KNIGHTS. CASTLES. VERY SHARP THINGS.', cast: ['bramble'] },
   { number: 11, act: 4, title: 'SELF-DESTRUCT', levelId: 'ch11', tease: 'THE OMNITRIX IS COUNTING DOWN.', cast: ['omnitrix'] },
-  { number: 12, act: 4, title: 'VILGAX', levelId: null, tease: "HE'S COMING FOR THE WATCH.", cast: ['vilgax', 'waybig'] },
+  { number: 12, act: 4, title: 'NIGHTFALL', levelId: 'ch12', tease: 'ONE HOUR UNTIL THE STAR GOES OUT.', cast: ['nightfall'] },
 ];
 
 export type ChapterState = 'open' | 'locked' | 'soon';

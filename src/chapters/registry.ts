@@ -20,6 +20,7 @@ const LOADERS: Readonly<Record<string, () => Promise<ChapterModule>>> = {
   ch9: () => import('./ch9').then((m) => m.CHAPTER),
   ch10: () => import('./ch10').then((m) => m.CHAPTER),
   ch11: () => import('./ch11').then((m) => m.CHAPTER),
+  ch12: () => import('./ch12').then((m) => m.CHAPTER),
 };
 
 /** Omnitrix Training is part of the shared code (the title screen's sandbox). */

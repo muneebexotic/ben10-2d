@@ -336,6 +336,10 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
       out.push(...eclipse(scene, x, -4, Math.min(28, h * 0.22), rim));
       return;
     }
+    if (id === 'nightfall') {
+      out.push(...nightfallCard(scene, w, h, rim));
+      return;
+    }
     const tex = textureFor(id);
     if (!tex) return;
     const fit = id === 'greymatter' ? 1 : Math.min(2, (h - 10) / tex.h);
@@ -355,7 +359,7 @@ function cast(scene: Phaser.Scene, ids: readonly string[], rim: number, w: numbe
     if (id === 'greymatter') out.push(pixelText(scene, x + 10, floor - 18, '?', { originX: 0.5, originY: 0.5, color: rim }));
   });
   // The question mark sits in the window's top-left corner, clear of the tallest silhouette (the lock is top right).
-  if (!ids.includes('omnitrix')) out.push(pixelText(scene, -w / 2 + 12, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
+  if (!ids.includes('omnitrix') && !ids.includes('nightfall')) out.push(pixelText(scene, -w / 2 + 12, -h / 2 + 12, '?', { scale: 2, originX: 0.5, originY: 0.5, color: rim }).setAlpha(0.7));
   return out;
 }
 
@@ -695,4 +699,34 @@ function selfDestruct(scene: Phaser.Scene, h: number): Phaser.GameObjects.GameOb
   const count = pixelText(scene, 0, h / 2 - 10, '00:10', { originX: 0.5, originY: 0.5, color: PALETTE.enemy });
   scene.tweens.add({ targets: [glow, watch], alpha: { from: 1, to: 0.35 }, yoyo: true, repeat: -1, duration: 500 });
   return [glow, watch, count];
+}
+
+/**
+ * Chapter 12's window (original designs): the Lantern's star going dim behind the flagship NIGHTFALL, a black wedge
+ * with red seams, its siphon a thin beam drinking the light; the fleet as specks; the hour on the floor of the window.
+ */
+function nightfallCard(scene: Phaser.Scene, w: number, h: number, rim: number): Phaser.GameObjects.GameObject[] {
+  const sx = w * 0.12;
+  const sy = -h * 0.12;
+  const r = Math.min(26, h * 0.2);
+  const glow = scene.add.image(sx, sy, TEX.light).setScale(r / 14).setTint(0xffd27a).setAlpha(0.5).setBlendMode(Phaser.BlendModes.ADD);
+  const g = scene.add.graphics();
+  g.fillStyle(0xfff0c8, 0.95).fillCircle(sx, sy, r);
+  g.fillStyle(0x0a0814, 0.35).fillCircle(sx, sy, r);
+  const rng = seededRng(12);
+  g.fillStyle(0xff3048, 0.8);
+  for (let i = 0; i < 22; i++) g.fillRect(-w / 2 + 6 + rng() * (w - 12), -h / 2 + 4 + rng() * h * 0.45, 1, 1);
+  // The wedge: long and low, its nose to the left, crossing the star.
+  const nx = -w * 0.42;
+  const ny = h * 0.06;
+  const tx = w * 0.44;
+  g.fillStyle(0x05040c, 1).fillTriangle(nx, ny, tx, ny - h * 0.2, tx, ny + h * 0.08);
+  g.lineStyle(1, 0xff3048, 0.9).lineBetween(nx + 6, ny, tx - 2, ny - h * 0.06);
+  g.lineStyle(1, rim, 0.7).strokeTriangle(nx, ny, tx, ny - h * 0.2, tx, ny + h * 0.08);
+  // The siphon: a thin beam from the ship's spine up into the star.
+  const beam = scene.add.graphics();
+  beam.lineStyle(2, 0xff6a7a, 0.8).lineBetween(sx - r * 0.2, ny - h * 0.08, sx, sy + r * 0.4);
+  const count = pixelText(scene, 0, h / 2 - 10, '00:00:01', { originX: 0.5, originY: 0.5, color: 0xffd27a });
+  scene.tweens.add({ targets: [glow, beam], alpha: { from: 0.9, to: 0.3 }, yoyo: true, repeat: -1, duration: 1100, ease: 'Sine.InOut' });
+  return [glow, g, beam, count];
 }

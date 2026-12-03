@@ -18,8 +18,8 @@ describe('chapter catalogue', () => {
 
   it('every silhouette on a locked card can be drawn', () => {
     for (const c of CHAPTERS) {
-      // 'umbra' (Chapter 9's eclipse) and 'omnitrix' (Chapter 11's countdown) are drawn shapes, not sprites.
-      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'vilgax' || id === 'omnitrix' || id === 'umbra', `${c.number}: ${id}`).toBe(true);
+      // 'umbra' (Chapter 9's eclipse), 'omnitrix' (Chapter 11's countdown) and 'nightfall' (Chapter 12's flagship) are drawn shapes, not sprites.
+      for (const id of c.cast) expect(hasAlien(id) || id in SILHOUETTE_KEYS || id === 'omnitrix' || id === 'umbra' || id === 'nightfall', `${c.number}: ${id}`).toBe(true);
     }
   });
 
@@ -29,7 +29,7 @@ describe('chapter catalogue', () => {
 });
 
 describe('chapter unlocks', () => {
-  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers, Cacklejack, Umbra, The Iron Vigil and Self-Destruct open in turn; unbuilt chapters are coming soon', () => {
+  it('Chapter 1 is always open; Road Trip, Dr. Animo, Kevin 11, Bounty Hunters, Magic, The Plumbers, Cacklejack, Umbra, The Iron Vigil, Self-Destruct and Nightfall open in turn; unbuilt chapters are coming soon', () => {
     expect(chapterState(CHAPTERS[0], [])).toBe('open');
     expect(chapterState(CHAPTERS[1], [])).toBe('locked');
     expect(chapterState(CHAPTERS[1], ['ch1'])).toBe('open');
@@ -51,7 +51,10 @@ describe('chapter unlocks', () => {
     expect(chapterState(CHAPTERS[9], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe('open');
     expect(chapterState(CHAPTERS[10], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe('locked');
     expect(chapterState(CHAPTERS[10], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'])).toBe('open');
-    expect(chapterState(CHAPTERS[11], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'])).toBe('soon');
+    expect(chapterState(CHAPTERS[11], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'])).toBe('locked');
+    expect(chapterState(CHAPTERS[11], ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'])).toBe('open');
+    // Every chapter is built now: one with no level yet still reads as coming soon.
+    expect(chapterState({ ...CHAPTERS[11], levelId: null }, ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'])).toBe('soon');
   });
 
   it('a built chapter opens once the one before it is done', () => {
@@ -79,6 +82,7 @@ describe('chapter unlocks', () => {
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8'])).toBe(8);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'])).toBe(9);
     expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10'])).toBe(10);
-    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'])).toBe(10);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'])).toBe(11);
+    expect(defaultChapterIndex(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11', 'ch12'])).toBe(11);
   });
 });

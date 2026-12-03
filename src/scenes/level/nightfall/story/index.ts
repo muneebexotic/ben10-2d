@@ -1,0 +1,67 @@
+import { TILE } from '../../../../config/constants';
+import type { ChapterStory } from '../../../../chapters/types';
+import type { SetPiece, StoryKit } from '../../story/StoryKit';
+import type { UnlockBeat } from '../../story/UnlockBeat';
+import { MusicZones } from '../../lantern/story';
+import { IroncrownAlly } from '../ally/IroncrownAlly';
+import { CH12_TEAMUP } from '../lines';
+import { NightfallSystems } from '../NightfallSystems';
+import type { NightfallView } from '../world/view';
+import { ColdOpen } from './ColdOpen';
+import { Hangar } from './Hangar';
+import { RunGate } from './RunGate';
+import { Ship } from './Ship';
+
+/** IRONCROWN, run every frame (the team-up's first line the first time it lands). */
+class AllyPiece implements SetPiece {
+  readonly cinematic = false;
+  readonly storyLock = false;
+
+  constructor(readonly ally: IroncrownAlly) {}
+
+  update(dtMs: number): void {
+    this.ally.update(dtMs);
+  }
+
+  destroy(): void {
+    this.ally.destroy();
+  }
+}
+
+/** Chapter 12's story: its systems, IRONCROWN, and its set pieces in play order. */
+export function buildNightfallStory(world: NightfallView) {
+  return (kit: StoryKit, resumePx: number, _unlockBeats: ReadonlyMap<string, UnlockBeat>): ChapterStory => {
+    const resumeX = resumePx / TILE;
+    const plan = kit.level.story?.nightfall;
+    const fresh = !kit.continuing && kit.startCheckpoint === null;
+    if (!plan) return { intro: null, pieces: [] };
+    const systems = new NightfallSystems(kit, world, plan, resumeX, fresh);
+    let spoke = false;
+    const ally = new IroncrownAlly(kit, {
+      onTeamUp: () => {
+        if (spoke) return;
+        spoke = true;
+        kit.dialogue.play(CH12_TEAMUP, { skippable: true });
+      },
+    });
+    const intro = fresh ? new ColdOpen(kit, systems, world) : null;
+    const music = new MusicZones(kit, [
+      { x: 0, track: 'mine' },
+      { x: plan.gate.x, track: 'engine' },
+      { x: plan.shipX, track: 'hunters' },
+    ]);
+    if (!fresh) kit.playMusic(resumeX >= plan.shipX ? 'hunters' : resumeX >= plan.gate.x ? 'engine' : 'mine');
+    return {
+      intro,
+      pieces: [
+        systems,
+        music,
+        ...(intro ? [intro] : []),
+        new Hangar(kit, plan, systems, world, ally, resumeX),
+        new RunGate(kit, plan, systems, ally, resumeX, null),
+        new Ship(kit, plan, ally, kit.level, resumeX),
+        new AllyPiece(ally),
+      ],
+    };
+  };
+}

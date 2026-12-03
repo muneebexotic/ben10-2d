@@ -195,8 +195,8 @@ class Radio implements SetPiece {
   destroy(): void {}
 }
 
-/** The music turns as Ben goes deeper (only when he crosses into another zone). */
-class MusicZones implements SetPiece {
+/** The music turns as Ben goes deeper (only when he crosses into another zone). Chapter 12 reuses it. */
+export class MusicZones implements SetPiece {
   readonly cinematic = false;
   readonly storyLock = false;
   private zone: number;

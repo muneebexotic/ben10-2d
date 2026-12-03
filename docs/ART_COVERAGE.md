@@ -56,6 +56,10 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | BELLOWS | 4 | 0 | 0 | 0 | 4 |
 | ANVIL | 5 | 0 | 0 | 0 | 5 |
 | LONGWATCH | 12 | 0 | 0 | 0 | 12 |
+| TROOPER | 8 | 0 | 0 | 0 | 8 |
+| SEEKER | 4 | 0 | 0 | 0 | 4 |
+| BREACHER | 4 | 0 | 0 | 0 | 4 |
+| SIPHON LENS | 4 | 0 | 0 | 0 | 4 |
 
 ## BEN TENNYSON (`ben`)
 
@@ -794,3 +798,43 @@ The prompts for every sheet still needed are in the Animation Sheet Prompts page
 | hurt | recoiling | painted |  |
 | defeat | kneeling, the lamp opening | painted |  |
 | talk | leaning down to look | painted |  |
+
+## TROOPER (`trooper`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | standing ready, the cannon arm low | painted |  |
+| walk | marching, heavy feet | painted |  |
+| aim | cannon raised level, visor and cannon lights burning (the tell) | painted |  |
+| fire | recoiling from a shot, muzzle flash | painted |  |
+| bashTell | shoulder dropped, leaning back (the tell) | painted |  |
+| bash | driving forward shoulder first | painted |  |
+| dazed | slumped, the visor flickering | painted |  |
+| hurt | knocked back | painted |  |
+
+## SEEKER (`seeker`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | hovering, fins trimming | painted |  |
+| tell | nose down, eye blazing (the tell) | painted |  |
+| fire | kicked back by its shot | painted |  |
+| dazed | tumbling, sparking | painted |  |
+
+## BREACHER (`breacher`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | planted in the floor, steaming, seams pulsing | painted |  |
+| fall | streaking down, flames round its nose | painted |  |
+| open | hatch blown open | painted |  |
+| dazed | dented, sparking | painted |  |
+
+## SIPHON LENS (`lens`)
+
+| Animation | What it is | Now | Drawings |
+|---|---|---|---|
+| idle | drinking: light spirals into the lens | painted |  |
+| tell | shutters opening, red rim (the tell) | painted |  |
+| vent | shutters open, venting | painted |  |
+| dazed | cracked, dark | painted |  |

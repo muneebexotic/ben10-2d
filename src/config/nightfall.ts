@@ -144,25 +144,59 @@ export const LENS = {
 
 /** IRONCROWN at Ben's side (from THE HANGAR on): his blade, his shield, the vault and the TEAM-UP. */
 export const ALLY = {
+  /** His rig's scale beside Ben (the boss was 1.5); his feet box for the ground checks. */
+  scale: 1.1,
+  body: { w: 26, h: 56 },
   speed: 150,
   /** He keeps about this far behind Ben (px), and catches up past this. */
   followGap: 44,
   catchUp: 260,
   /** STAR-FORGED: his Starcleaver's swing (reach px, damage, cooldown ms); it takes on Ben's form's power. */
-  swing: { reach: 40, damage: 4, cooldownMs: 1100, windMs: 260 },
+  swing: { reach: 40, damage: 4, cooldownMs: 1100, windMs: 260, knockback: 180, range: 90, alienPower: 1.5 },
   /** SHIELD WALL: a red line aimed at Ben within this range (px): he steps in front with his shield. */
-  wall: { range: 160, holdMs: 900 },
-  /** SHIELD VAULT: Ben jumping onto his raised shield is thrown up this fast (px/s). */
-  vault: { launch: 640, window: 420, every: 900 },
+  wall: { range: 160, holdMs: 900, cooldownMs: 2200, fresh: 260, step: 20, box: { w: 16, h: 52 } },
+  /**
+   * SHIELD VAULT: under a floor 5-11 rows up and up to 3 tiles ahead, he kneels with his shield up (its face
+   * this high, px); Ben dropping onto it is thrown up this fast (px/s). He gives up after `window` ms if the
+   * ledge is gone, and offers again `every` ms later.
+   */
+  vault: { launch: 640, window: 420, every: 900, catch: { w: 30, h: 20 }, ahead: 3, rows: [5, 11] as const, shieldTop: 26 },
   /** TEAM-UP!: Ben and IRONCROWN both hit the same enemy within this window (ms): a big hit. */
   teamUp: { windowMs: 500, damage: 10, hitStopMs: 110 },
   /** Knocked down (never killed): back up after this long (ms). */
   downMs: 2200,
+  /** Shots that hit him from behind before he goes down (from the front, his shield takes them). */
+  hitsToDown: 3,
   /** Forcing a power door: how long it takes (ms). Ben guards him meanwhile. */
   forceMs: 5200,
-  /** He leaps over a gap or onto a ledge he can't walk up (px/s up). */
-  hop: 520,
+  /** Sparks off the door while he forces it (chance per 60 Hz frame). */
+  forceSparks: 0.065,
+  /** He leaps over a gap or onto a ledge he can't walk up: the arc peaks this many tiles over the higher end; it takes no less than this long (ms). */
+  hopApex: 1.5,
+  hopMinMs: 380,
+  /** Ledges he walks up (px); deeper drops and gaps he leaps. */
+  stepUp: 10,
+  dropDown: 40,
+  gravity: 1150,
+  /** The Starcleaver's star-light and the rally gold. */
+  blade: 0x5ff0e0,
+  gold: 0xffd27a,
 } as const;
+
+/**
+ * Inside NIGHTFALL: where the bay's line plays (tiles past the ship's mouth), the first lens's warning (tiles
+ * before it), how near a power door Ben comes before IRONCROWN starts on it (tiles), and the wave that comes for
+ * his back (troopers and seekers, how far behind the door they come from in tiles, ms between them).
+ */
+export const CH12_SHIP = {
+  bayLineAt: 3,
+  lensLineAt: 14,
+  doorReach: 8,
+  wave: { troopers: 2, seekers: 1, behind: 22, gapMs: 900 },
+} as const;
+
+/** THE RUN without the 3D ride (no WebGL 2): the lines, then a fade across to the bay (ms). */
+export const CH12_RUN_FADE = { outMs: 500, holdMs: 300, inMs: 500 } as const;
 
 /** The chapter's achievements' thresholds. */
 export const CH12_GOALS = {

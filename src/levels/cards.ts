@@ -97,6 +97,14 @@ export const CARDS: readonly CardInfo[] = [
   { id: 'ch11-card-ring', number: 79, name: 'FURNACE FIONNUALA', flavour: 'SWINGS OVER A FURNACE TO WARM UP. THE REFEREE STAYS WELL BACK.', color: 0xff8a3a, holo: true },
   { id: 'ch11-card-crane', number: 80, name: 'CRANE GAME CRISPIN', flavour: 'PICKS HIS OPPONENTS UP WITH A CLAW. DROPS THEM AT THE LAST SECOND.', color: 0xe0ac52 },
   { id: 'ch11-card-leap', number: 81, name: 'STARSHOT SUNNIVA', flavour: 'HER ENTRANCE IS FIRED FROM A CANNON ACROSS A HOLLOW WORLD. ON TIME, EVERY TIME.', color: 0xfff0b0, holo: true },
+  // Chapter 12, Nightfall.
+  { id: 'ch12-card-tower', number: 82, name: 'TOPPLE TOBIAS', flavour: 'WRESTLED A TOWER ONCE. THE TOWER LOST. HE TELLS EVERYONE.', color: 0x8a96c8 },
+  { id: 'ch12-card-lift', number: 83, name: 'ELEVATOR ELODIE', flavour: 'MAKES HER ENTRANCE FROM THE CEILING. THE MUZAK PLAYS HER IN.', color: 0x5aa8c8 },
+  { id: 'ch12-card-run', number: 84, name: 'GAUNTLET GIDEON', flavour: 'RAN THROUGH A WHOLE FLEET FOR A BET. STILL HAS NOT BEEN PAID.', color: 0xffd27a, holo: true },
+  { id: 'ch12-card-duct', number: 85, name: 'CRAWLSPACE CASIMIR', flavour: 'NOBODY HAS SEEN HIM WALK IN. NOBODY HAS SEEN HIM WALK OUT.', color: 0x7a7090 },
+  { id: 'ch12-card-vault', number: 86, name: 'SHIELDHOP SAFFRON', flavour: 'HER TAG PARTNER THROWS HER OFF A SHIELD. SHE INSISTS THIS IS A TECHNIQUE.', color: 0x4ae8d8, holo: true },
+  { id: 'ch12-card-reactor', number: 87, name: 'CORE MELT CORMAC', flavour: 'LIKES HIS RING HOT. LIKES HIS TEA HOTTER.', color: 0xff6a3a },
+  { id: 'ch12-card-bulkhead', number: 88, name: 'BULKHEAD BEATRIX', flavour: 'BOUNCES OFF THE ROPES, THE WALLS AND, ONCE, A STARSHIP.', color: 0xff3048, holo: true },
 ];
 
 export function cardInfo(id: string): CardInfo | undefined {

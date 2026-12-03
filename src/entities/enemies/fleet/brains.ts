@@ -22,6 +22,14 @@ import { FLEET_SFX } from './sfx';
  */
 
 /** A rally pulse this machine hasn't felt yet, close enough to reach it: stunned. */
+/** A shot is being lined up on Ben from (x, y): IRONCROWN's SHIELD WALL watches for it. */
+function lineUp(x: number, y: number, now: number): void {
+  const a = fleetEnv.aim;
+  a.x = x;
+  a.y = y;
+  a.at = now;
+}
+
 function feelRally(d: Drone, w: DroneWorld): boolean {
   const R = fleetEnv.rally;
   if (R.id === 0 || d.memo.rally === R.id) return false;
@@ -167,6 +175,7 @@ export class TrooperBrain implements DroneBrain {
         }
         d.setState('aim');
         d.aim = Math.atan2(p.centerY - this.muzzle(d).y, p.x - d.x);
+        lineUp(d.x, d.y, w.now);
         w.threat(d, w.now + S.aimMs);
         playSfx(FLEET_SFX.charge, 0.7);
         return;
@@ -276,6 +285,7 @@ export class SeekerBrain implements DroneBrain {
       d.memo.tx = p.x + Math.max(-40, Math.min(40, p.vx * 0.35));
       d.memo.ty = p.centerY;
       d.setState('tell');
+      lineUp(d.x, d.y, w.now);
       w.threat(d, w.now + S.tellMs);
       playSfx(FLEET_SFX.charge, 0.4, 1.5);
     }

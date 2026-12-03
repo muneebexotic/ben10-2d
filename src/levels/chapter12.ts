@@ -83,7 +83,8 @@ export const POWER_DOORS: NightfallPlan['doors'] = [
   { id: 'door-spine', x: 276, floor: 38 },
 ];
 /** The flagship's corridors are this many rows tall (the ceiling's underside is row 26). */
-const SHIP_CEILING = 26;
+/** The flagship's ceiling row (its power doors hang from it). */
+export const SHIP_CEILING = 26;
 
 // ---- THE SIEGE (floor row 38): the inner wall, plating torn up by the pods.
 hill(0, 38, 142);

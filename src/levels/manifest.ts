@@ -331,6 +331,34 @@ export const LEVEL_META: readonly LevelMeta[] = [
       { id: 'cp-lightsout', label: 'LIGHTS OUT' },
     ],
   },
+  {
+    id: 'ch12',
+    chapter: 12,
+    name: 'NIGHTFALL',
+    theme: 'nightfall',
+    parTimeMs: 780_000,
+    look: 'hd',
+    cards: [
+      { id: 'ch12-card-tower' },
+      { id: 'ch12-card-lift' },
+      { id: 'ch12-card-run', reward: 'ch12-run' },
+      { id: 'ch12-card-duct' },
+      { id: 'ch12-card-vault' },
+      { id: 'ch12-card-reactor' },
+      { id: 'ch12-card-bulkhead' },
+    ],
+    checkpoints: [
+      { id: 'cp-siege', label: 'THE SIEGE' },
+      { id: 'cp-gates', label: 'THE GATES' },
+      { id: 'cp-hangar', label: 'THE HANGAR' },
+      { id: 'cp-run', label: 'THE RUN' },
+      { id: 'cp-nightfall', label: 'NIGHTFALL' },
+      { id: 'cp-spine', label: 'THE SPINE' },
+      { id: 'cp-siphon', label: 'THE SIPHON' },
+      { id: 'cp-fall', label: 'THE FALL' },
+      { id: 'cp-zenith', label: 'ZENITH' },
+    ],
+  },
 ];
 
 /** The manifest entry a level's data should produce (the test compares them). */

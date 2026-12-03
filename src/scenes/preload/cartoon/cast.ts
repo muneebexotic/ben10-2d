@@ -161,6 +161,24 @@ export function makeCastArt(scene: Phaser.Scene, res: number, chapter?: number):
   return ms;
 }
 
+/** Paints just these rigs' atlases (a chapter that draws only its own cast). Returns the time it took (ms). */
+export function makeCastArtOf(scene: Phaser.Scene, res: number, ids: readonly string[]): number {
+  let ms = 0;
+  for (const id of ids) ms += makeHdTexture(scene, rigTextureKey(id), rigFrames(castRig(id)), res);
+  return ms;
+}
+
+/** The mirror specs for just these rigs' game sheets. */
+export function castMirrorSpecsOf(ids: readonly string[], anims: readonly AnimDef[]): Array<{ texture: string; spec: MirrorSpec }> {
+  const out: Array<{ texture: string; spec: MirrorSpec }> = [];
+  for (const c of CARTOON_CAST) {
+    if (!ids.includes(c.manifest.id)) continue;
+    const rig = castRig(c.manifest.id);
+    for (const sheet of c.manifest.sheets) out.push({ texture: sheet.texture, spec: mirrorSpec(rig, rigTextureKey(c.manifest.id), sheet.texture, sheet.frame, anims) });
+  }
+  return out;
+}
+
 /** The mirror specs for every game sheet a rig draws (from the game's own animations for that sheet). */
 export function castMirrorSpecs(anims: readonly AnimDef[]): Array<{ texture: string; spec: MirrorSpec }> {
   const out: Array<{ texture: string; spec: MirrorSpec }> = [];
