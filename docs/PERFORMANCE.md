@@ -617,3 +617,19 @@ The full run flagged three scenes, among others swinging both ways by up to 16% 
 | ch11-heart | 16.18 | 15.87 | -1.9% | 29.5 | 22.3 |
 
 ch2-convoy's GC pause came back once in the rerun (22.6 ms in one of this build's four rounds, 15.8 and under in the others, main 6.1 at most), so it was profiled (`--alloc`): 325 KB allocated per frame against main's 320, the same allocators in the same order (all of them Phaser's renderer); nothing in this build allocates per frame. A long pause on one round is when the collector ran, not how much it had to collect. **No leaks:** flat over seven chapter cycles (64 EventBus listeners, 429 textures, 7-9 audio sources with none held, heap 16.9 to 18.7 MB); XLR8 holds his one wind loop while he runs and none is left in the menu.
+
+## Chapter 12 check (Milestone 4 part 11)
+
+**The gate** (`npm run bench`, this build against main 370aa4c, 4x on the emulated wide phone, two rounds; Chapter 12 isn't on main, so its four scenes are held to main's heaviest scenario): "No regression against main at 4x, and no leaks."
+
+Chapter 12's scenes, mean CPU ms per frame (main's heaviest in the same run: ch11-heart, 20.32):
+
+| Scene | Mean | p95 | GC/s |
+|---|---|---|---|
+| ch12-siege (new) | 17.19 | 28.8 | 2.25 |
+| ch12-run (new) | 10.29 | 16.9 | 0.59 |
+| ch12-ship (new) | 15.70 | 24.3 | 1.79 |
+| ch12-zenith (new) | 14.73 | 20.9 | 1.21 |
+
+An earlier full run in the same session flagged three untouched scenes (ch3-frog's mean, ch7-maelstrom's p95, ch6-hex's mean and p99) while other headless work ran alongside. **Rerun alone over four rounds** (`--only=ch3-frog,ch7-maelstrom,ch6-hex --rounds=4`): all three 4-5% faster than main, no leaks. THE RUN benched alone shows no comparison (main plays nothing, so its heaviest reads 0); benched next to ch9-hill it's 12.6 ms against 23.1.
+
