@@ -185,7 +185,7 @@ class Session {
 
 // ------------------------------------------------------------------ the sweep
 
-const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11'];
+const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11', 'ch12'];
 /** The story's one named forced misfire (FORCED_MISFIRES in src/systems/MisfireRules.ts). */
 const FORCED_MISFIRES = ['ch5-lift'];
 
@@ -562,6 +562,8 @@ const BOSS_FIGHTS = [
   { level: 'ch10', cp: 'cp-starforge', teleport: [380 * 16, 38 * 16] },
   // Onto LONGWATCH's ring (Chapter 11): the fight starts as Ben walks past its edge.
   { level: 'ch11', cp: 'cp-longwatch', teleport: [330 * 16, 38 * 16] },
+  // Into NIGHTFALL's reactor hall (Chapter 12): the fight starts as Ben walks past x 333.
+  { level: 'ch12', cp: 'cp-siphon', teleport: [336 * 16, 38 * 16] },
 ];
 const HIT_KINDS = ['melee', 'fire', 'burst', 'rocket', 'smash', 'slime', 'tech'];
 

@@ -450,7 +450,7 @@ const MOVE_SCRIPT = [
 
 async function chapters(s, onlyLevels, onlyAliens, full, debug) {
   const results = [];
-  for (const level of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11']) {
+  for (const level of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9', 'ch10', 'ch11', 'ch12']) {
     if (onlyLevels && !onlyLevels.includes(level)) continue;
     const cps = await checkpointsFor(s, level).catch((e) => e);
     if (cps instanceof Error) {
