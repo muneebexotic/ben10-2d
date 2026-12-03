@@ -1,4 +1,4 @@
-import { NIGHTFALL_WORLD } from '../../../../config/nightfall';
+import { CH12_ZENITH, NIGHTFALL_WORLD } from '../../../../config/nightfall';
 import { fleetEnv } from '../../../../entities/enemies/fleet/kit';
 import type { SetPiece, StoryKit } from '../../story/StoryKit';
 import type { NightfallSystems } from '../NightfallSystems';
@@ -11,12 +11,17 @@ const EYES = [NIGHTFALL_WORLD.eyes.siphon, NIGHTFALL_WORLD.eyes.fall, NIGHTFALL_
  * NIGHTFALL's stages reach out into the chapter: each moves the 3D world (the
  * reactor hall, the colossus's back, the face-off) and pulls the eye further
  * out; the siphon's tether drags Ben toward the chest; the hour slows to a
- * crawl while the fight is on.
+ * crawl while the fight is on. The last stage lends Ben ZENITH (an original
+ * giant, never on the dial) for the face-off and takes it back once the
+ * flagship is gone.
  */
 export class BossLink implements SetPiece {
   readonly cinematic = false;
   readonly storyLock = false;
   private stage = -1;
+  private lent = false;
+  /** Ms Ben has stood human during the last stage. */
+  private humanMs = 0;
 
   constructor(
     private readonly kit: StoryKit,
@@ -24,9 +29,10 @@ export class BossLink implements SetPiece {
     private readonly world: NightfallView,
   ) {}
 
-  update(): void {
+  update(dt: number): void {
     const boss = fleetEnv.boss;
     if (!boss) {
+      if (this.lent) this.giveBack();
       if (this.stage >= 0) {
         this.stage = -1;
         this.world.setZone(null);
@@ -39,13 +45,40 @@ export class BossLink implements SetPiece {
       this.systems.framing = false;
       this.world.setZone(ZONES[Math.max(0, Math.min(2, this.stage))]);
       this.world.aim(EYES[Math.max(0, Math.min(2, this.stage))], 0.6);
+      if (this.stage === 2 && !this.lent) this.lend();
     }
+    if (this.lent) this.keepZenith(dt);
     // The tether drags Ben toward the chest, on top of whatever his own feet do (as Chapter 11's ring drift).
     const p = this.kit.player;
     if (boss.pull > 0 && !p.dead) {
       const dir = boss.pullX < p.x ? -1 : 1;
       p.setVelocityX(p.vx + dir * boss.pull * 0.5);
     }
+  }
+
+  private lend(): void {
+    this.lent = true;
+    this.humanMs = 0;
+    this.kit.omni.lend(CH12_ZENITH.form);
+  }
+
+  /** Reverted in the last stage (the core broke): after a beat, the watch puts him back in. */
+  private keepZenith(dt: number): void {
+    const p = this.kit.player;
+    if (p.dead || p.form.kind !== 'human') {
+      this.humanMs = 0;
+      return;
+    }
+    this.humanMs += dt;
+    if (this.humanMs >= CH12_ZENITH.reforceMs) {
+      this.humanMs = 0;
+      this.kit.omni.forceInto(CH12_ZENITH.form);
+    }
+  }
+
+  private giveBack(): void {
+    this.lent = false;
+    this.kit.omni.giveBack(CH12_ZENITH.form);
   }
 
   destroy(): void {}

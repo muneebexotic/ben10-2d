@@ -186,6 +186,25 @@ export class OmnitrixController {
     }
   }
 
+  /**
+   * The story lends Ben a form for one fight (Chapter 12's ZENITH): it joins the dial for this level only (the file
+   * never saves it), the alien timer stops while it's out, and he becomes it at once.
+   */
+  lend(alienId: string): void {
+    this.unlock(alienId);
+    this.omnitrix.setTimerFrozen(true);
+    this.forceInto(alienId);
+  }
+
+  /** The lent form goes back: Ben reverts if he's still it, it leaves the dial, and the timer runs again. */
+  giveBack(alienId: string): void {
+    if (this.omnitrix.activeAlienId === alienId) this.forceRevert('forced');
+    for (const e of this.omnitrix.remove(alienId)) {
+      if (e.type === 'dial') EventBus.emit('omnitrix:dial', { selectedId: e.selectedId, index: e.index, count: e.count, direction: 1 });
+    }
+    this.omnitrix.setTimerFrozen(false);
+  }
+
   /** A story moment turns Ben into this alien: never a misfire, recharges the watch if needed. */
   forceInto(alienId: string): void {
     this.forcing = true;

@@ -84,6 +84,7 @@ export class Banner {
     else if (opts.style === 'splash') this.splashSlam(text, color, scale, hold, y);
     else if (opts.style === 'bounce') this.bounceSlam(text, color, scale, hold, y);
     else if (opts.style === 'sprout') this.sproutSlam(text, color, scale, hold, y);
+    else if (opts.style === 'constellation') this.constellationSlam(text, color, scale, hold, y);
     else this.blazeSlam(text, color, scale, hold, y, opts.first);
   }
 
@@ -655,6 +656,52 @@ export class Banner {
       scene.tweens.add({ targets: t, scaleY: 0, delay: hold + 420 + i * 25, duration: 240, ease: 'Quad.easeIn' });
     });
     scene.tweens.add({ targets: [vine, ...leaves], scaleX: 0, alpha: 0, delay: hold + 560, duration: 260, onComplete: () => this.finish(c) });
+  }
+
+  /**
+   * The name is charted like a constellation (ZENITH): a star pricks out where each letter will be, gold lines join
+   * them left to right, then each star blooms into its letter; at the end the letters shrink back to stars and go.
+   */
+  private constellationSlam(text: string, color: number, scale: number, hold: number, y: number): void {
+    const scene = this.scene;
+    const measure = pixelText(scene, 0, 0, text, { scale });
+    const total = measure.width;
+    const height = measure.height;
+    measure.destroy();
+    const letters: Phaser.GameObjects.BitmapText[] = [];
+    const stars: Phaser.GameObjects.Rectangle[] = [];
+    const lines = scene.add.graphics();
+    let px = 0;
+    let py = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === ' ') continue;
+      const before = i === 0 ? null : pixelText(scene, 0, 0, text.slice(0, i), { scale });
+      const x = (before ? before.width : 0) - total / 2;
+      before?.destroy();
+      const t = pixelText(scene, x, 0, ch, { scale, originX: 0, originY: 0.5, color: PALETTE.white });
+      t.setTint(PALETTE.white, PALETTE.white, color, color).setAlpha(0);
+      letters.push(t);
+      // Each star sits a little off its letter's middle, high or low, so the joined line zigzags like a chart.
+      const sx = x + t.width / 2;
+      const sy = (letters.length % 2 ? -1 : 1) * height * 0.22;
+      stars.push(scene.add.rectangle(sx, sy, 3, 3, PALETTE.white, 1).setScale(0));
+      if (letters.length > 1) lines.lineStyle(1, color, 0.7).lineBetween(px, py, sx, sy);
+      px = sx;
+      py = sy;
+    }
+    lines.setAlpha(0);
+    const c = scene.add.container(GAME_WIDTH / 2, y, [lines, ...stars, ...letters]).setDepth(450);
+    this.current = c;
+    stars.forEach((s, i) => scene.tweens.add({ targets: s, scale: 1.4, delay: i * 45, duration: 160, ease: 'Back.easeOut' }));
+    scene.tweens.add({ targets: lines, alpha: 1, delay: stars.length * 45, duration: 220 });
+    letters.forEach((t, i) => {
+      const delay = 260 + stars.length * 45 + i * 50;
+      scene.tweens.add({ targets: t, alpha: 1, scale: { from: scale * 0.3, to: scale }, delay, duration: 260, ease: 'Back.easeOut' });
+      scene.tweens.add({ targets: stars[i], scale: 0, delay, duration: 200 });
+      scene.tweens.add({ targets: t, alpha: 0, scale: scale * 0.3, delay: hold + 520 + i * 25, duration: 220, ease: 'Quad.easeIn' });
+    });
+    scene.tweens.add({ targets: lines, alpha: 0, delay: hold + 400, duration: 300, onComplete: () => this.finish(c) });
   }
 
   /**

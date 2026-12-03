@@ -51,12 +51,13 @@ export const NIGHTFALL_BOSS = {
   },
 
   /**
-   * 3. ZENITH: Ben lands as ZENITH, face to face with the colossus. CANNON (a red lane at chest height: jump it),
+   * 3. ZENITH: Ben lands as ZENITH, face to face with the colossus (the chest sits at a giant's reach: a NOVA
+   * standing or a SUNFIST lands on it). CANNON (a red lane at ZENITH's chest height: jump it),
    * STOMP (a red zone, then a shockwave each way), SIPHON (a beam grabs him: mash to pull free; the chest opens
    * after), fighter swarms. The chest is the weak point while open.
    */
   zenith: {
-    chest: { dx: 150, y: 190, w: 80, h: 70 },
+    chest: { dx: 150, y: 80, w: 80, h: 70 },
     cannon: { tellMs: 1000, ms: 700, y: 70, height: 24, damage: 2 },
     stomp: { tellMs: 1000, zoneW: 120, damage: 3, waveH: 26, waveSpeed: 330, waveDamage: 2 },
     siphon: { tellMs: 900, holdMs: 3200, mashes: 10, damage: 1, everyMs: 900 },

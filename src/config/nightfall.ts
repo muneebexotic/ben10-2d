@@ -198,6 +198,12 @@ export const CH12_SHIP = {
 /** THE RUN without the 3D ride (no WebGL 2): the lines, then a fade across to the bay (ms). */
 export const CH12_RUN_FADE = { outMs: 500, holdMs: 300, inMs: 500 } as const;
 
+/**
+ * ZENITH, lent for NIGHTFALL's last stage: the form's id, and how long Ben may stand human in that stage (his core
+ * broke, he reverted) before the watch puts him back in it.
+ */
+export const CH12_ZENITH = { form: 'zenith', reforceMs: 1500 } as const;
+
 /** The chapter's achievements' thresholds. */
 export const CH12_GOALS = {
   teamUps: 25,

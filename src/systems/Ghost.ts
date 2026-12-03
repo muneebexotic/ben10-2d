@@ -1,5 +1,5 @@
 import { GHOST } from '../config/ghost';
-import { allAliens } from '../aliens/registry';
+import { allAliens, storyForms } from '../aliens/registry';
 import { getBrowserStorage, type StorageLike } from './SaveSystem';
 
 /** A sample's frame when Ben was hidden (inside the RV): the ghost hides too. */
@@ -210,7 +210,7 @@ export const ghostRecording = {
   },
 };
 
-/** The forms a ghost's `form` index points into: Ben, then the roster in dial order. */
+/** The forms a ghost's `form` index points into: Ben, then the roster in dial order, then the story's loaned forms. */
 export function ghostForms(): string[] {
-  return ['ben', ...allAliens().map((a) => a.id)];
+  return ['ben', ...allAliens().map((a) => a.id), ...storyForms().map((a) => a.id)];
 }

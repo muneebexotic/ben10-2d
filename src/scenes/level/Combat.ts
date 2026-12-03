@@ -185,6 +185,8 @@ export class Combat implements CombatApi {
       gravity: spec.gravity,
       slowMs: spec.slowMs,
       fuse: spec.fuse,
+      pierce: spec.pierce,
+      returnMs: spec.returnMs,
     });
   }
 

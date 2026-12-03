@@ -193,6 +193,10 @@ export const PALETTE = {
   bramble: 0x6ad84a,
   brambleGlow: 0xd8ffc0,
   brambleDark: 0x2a5a1e,
+  // ZENITH (Chapter 12, its last stage): night-blue skin, gold star lines.
+  zenith: 0xffd27a,
+  zenithGlow: 0xfff4c8,
+  zenithDark: 0x1e2c66,
   mana: 0xff7ad8,
   manaGlow: 0xffd2f2,
   manaDark: 0x8a2a78,

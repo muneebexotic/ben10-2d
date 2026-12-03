@@ -12,6 +12,8 @@ export class PlayerVisual {
   readonly sprite: Phaser.GameObjects.Sprite;
   private sx = 1;
   private sy = 1;
+  /** The form's own size (ZENITH towers); squash and stretch play on top of it. */
+  private formScale = 1;
   private flashLeft = 0;
   private flashColor = 0xffffff;
   private glowColor = 0;
@@ -50,6 +52,7 @@ export class PlayerVisual {
     // Aliens made of fire (or anything glowing) render above the night lightmap.
     this.sprite.setDepth(form.feel.emissive ? DEPTH.emissive - 2 : DEPTH.player);
     this.sprite.setOrigin(0.5, form.frame.feetY / form.frame.h);
+    this.formScale = form.scale ?? 1;
     this.currentAnim = '';
   }
 
@@ -177,7 +180,7 @@ export class PlayerVisual {
     this.sy += (1 - this.sy) * k;
     const s = this.sprite;
     s.setPosition(x, feetY);
-    s.setScale(this.sx, this.sy);
+    s.setScale(this.sx * this.formScale, this.sy * this.formScale);
     s.setFlipX(facing < 0);
     if (this.spin !== 0) s.rotation += this.spin * (dtMs / 1000);
 

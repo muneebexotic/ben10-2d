@@ -69,6 +69,10 @@ export interface ShotSpec {
   slowMs?: number;
   /** Sticks where it lands and bursts a beat later; bursts at once on a target (Bramble's seed bombs). */
   fuse?: { ms: number; radius: number; damage: number; knockback: number; stunMs: number; kind: HitKind; color: number };
+  /** Passes through targets, hitting each once. */
+  pierce?: boolean;
+  /** Turns back after this long and can hit everything again on the way home (ZENITH's ring). */
+  returnMs?: number;
 }
 
 /** A shockwave that runs along the ground, hitting each target once. */
@@ -323,7 +327,7 @@ export interface FormFeel {
 }
 
 /** How the alien's name slams onto the screen when it transforms. */
-export type SlamStyle = 'blaze' | 'blur' | 'quake' | 'howl' | 'buzz' | 'glitch' | 'shatter' | 'haunt' | 'equation' | 'splash' | 'bounce' | 'sprout' | 'plain';
+export type SlamStyle = 'blaze' | 'blur' | 'quake' | 'howl' | 'buzz' | 'glitch' | 'shatter' | 'haunt' | 'equation' | 'splash' | 'bounce' | 'sprout' | 'constellation' | 'plain';
 
 export interface FormTheme {
   /** Main colour: name slam, transform ring, shield bar, dial while active. */
@@ -384,6 +388,8 @@ export interface FormDefinition {
   frame: { w: number; h: number; feetY: number };
   /** Its physics body, if not the shared one (Grey Matter is small enough for vents). */
   body?: { width: number; height: number };
+  /** The sprite drawn bigger than its pixel sheet (ZENITH towers). Missing: 1. */
+  scale?: number;
   motor: MotorStats;
   feel: FormFeel;
   /** Alien shield health; depleting it forces an early revert. 0 for human. */

@@ -1,3 +1,4 @@
+import { ZENITH_FORM } from '../aliens/zenith';
 import { CHAPTER_12, NIGHTFALL_GATE_X, NIGHTFALL_SHIP_X } from '../levels/chapter12';
 import { NightfallWorld } from '../scenes/level/nightfall/world/NightfallWorld';
 import { FlatNightfallWorld } from '../scenes/level/nightfall/world/FlatNightfallWorld';
@@ -44,7 +45,7 @@ export const CHAPTER: ChapterModule = {
   story: (kit, resumeX, beats) => buildNightfallStory(world!)(kit, resumeX, beats),
   // SLOT (owner): `hologram` holds the villain's broadcast before the fight (he is heard, never seen); empty, it plays nothing.
   bosses: { nightfall: { music: 'boss', hologram: [], create: (scene, bw, x) => new NightfallBoss(scene, bw, x) } },
-  art: [{ assets: FLEET_ASSETS, anims: FLEET_ANIMS }],
+  art: [{ assets: FLEET_ASSETS, anims: FLEET_ANIMS }, ZENITH_FORM.art],
   brains: {
     trooper: (o) => new TrooperBrain(o),
     seeker: () => new SeekerBrain(),

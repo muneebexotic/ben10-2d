@@ -12,10 +12,11 @@ import type { Lighting } from '../systems/Lighting';
 import { playSfx } from '../systems/audio/Sfx';
 import type { Damageable, HitKind } from './types';
 import { BRAMBLE_TEX } from '../aliens/bramble/keys';
+import { ZENITH_TEX } from '../aliens/zenith/keys';
 import { KEEP_ART } from '../scenes/preload/cartoon/keep/keys';
 import { chance } from '../systems/Pacing';
 
-export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet' | 'seed' | 'keepBolt';
+export type ProjectileKind = 'fireball' | 'laser' | 'bolt' | 'wave' | 'needle' | 'shell' | 'slime' | 'spit' | 'shard' | 'missile' | 'claw' | 'mana' | 'spell' | 'bag' | 'pie' | 'kettlebell' | 'planet' | 'seed' | 'keepBolt' | 'orbit';
 export type Team = 'player' | 'enemy';
 
 interface KindStyle {
@@ -56,6 +57,8 @@ const STYLE: Record<ProjectileKind, KindStyle> = {
   // Chapter 10: the arbalists' bolts (their art comes with the chapter).
   keepBolt: { texture: KEEP_ART.bolt, trail: undefined, trailChance: 0, light: 18, lightColor: 0x4ae8d8, impact: 'spark', rotate: true, additive: false },
   seed: { texture: BRAMBLE_TEX.seed, trail: 'leaf', trailChance: 0.25, light: 16, lightColor: 0xc88aff, impact: 'leaf', rotate: true, additive: false },
+  // ZENITH's ring of light thrown (Chapter 12): it flies out, turns and comes back.
+  orbit: { texture: ZENITH_TEX.ring, trail: 'gold', trailChance: 0.5, light: 40, lightColor: 0xffd27a, impact: 'gold', rotate: false, additive: true },
 };
 
 /** A shot that sticks where it lands and bursts a beat later (Bramble's seed bombs), or bursts at once on a target. */
@@ -87,6 +90,8 @@ export interface ShotOptions {
   tint?: number;
   /** Sticks and bursts instead of ending on a wall (Bramble's seed bombs). */
   fuse?: ShotFuse;
+  /** Turns back after this long in flight and can hit everything again on the way home (ZENITH's ring). */
+  returnMs?: number;
 }
 
 export interface Projectile {
@@ -113,6 +118,8 @@ export interface Projectile {
   fuse: ShotFuse | null;
   /** Stuck where it landed, counting down to its burst (ms left; 0: flying). */
   fuseLeft: number;
+  /** Ms of flight left before it turns back (0: it doesn't, or already has). */
+  returnLeft: number;
   /** Targets a piercing shot already hit. */
   readonly hits: Damageable[];
 }
@@ -144,7 +151,7 @@ export class Projectiles {
       const sprite = this.scene.add.sprite(0, 0, STYLE[kind].texture);
       p = {
         sprite, active: false, kind, team, x: 0, y: 0, vx: 0, vy: 0, radius: 0, damage: 0, life: 0, reflected: false,
-        hitKind: 'fire', knockback: 0, gravity: 0, pierce: false, hugGround: false, stunMs: 0, slowMs: 0, fuse: null, fuseLeft: 0, hits: [],
+        hitKind: 'fire', knockback: 0, gravity: 0, pierce: false, hugGround: false, stunMs: 0, slowMs: 0, fuse: null, fuseLeft: 0, returnLeft: 0, hits: [],
       };
       this.items.push(p);
     }
@@ -160,6 +167,7 @@ export class Projectiles {
       slowMs: opts.slowMs ?? 0,
       fuse: opts.fuse ?? null,
       fuseLeft: 0,
+      returnLeft: opts.returnMs ?? 0,
     });
     p.hits.length = 0;
     const s = p.sprite;
@@ -190,6 +198,15 @@ export class Projectiles {
         p.sprite.setScale(1 + k * 0.5 + Math.sin(k * 40) * 0.08);
         if (p.fuseLeft <= 0) this.burst(p, groundBelow);
         continue;
+      }
+      if (p.returnLeft > 0) {
+        p.returnLeft -= dtMs;
+        if (p.returnLeft <= 0) {
+          // The far end of its throw: it turns round and everything is fair game again.
+          p.vx = -p.vx;
+          p.vy = -p.vy;
+          p.hits.length = 0;
+        }
       }
       p.vy += p.gravity * dt;
       p.x += p.vx * dt;

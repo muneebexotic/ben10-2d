@@ -249,6 +249,25 @@ export class Omnitrix {
     return [{ type: 'unlocked', alienId }];
   }
 
+  /**
+   * Takes an alien off the dial (a form the story lent for one fight goes back). It must not be active: revert
+   * first. The selection stays on the same alien, or steps to the next when it was this one.
+   */
+  remove(alienId: string): OmnitrixEvent[] {
+    const index = this.unlocked.indexOf(alienId);
+    if (index < 0 || this.activeAlien === alienId) return [];
+    const selected = this.selectedAlien;
+    this.unlocked.splice(index, 1);
+    this.blocked.delete(alienId);
+    if (this.unlocked.length === 0) {
+      this.selectedIndex = 0;
+      return [];
+    }
+    const keep = selected === alienId ? -1 : this.unlocked.indexOf(selected ?? '');
+    this.selectedIndex = keep >= 0 ? keep : Math.min(index, this.unlocked.length - 1);
+    return [this.dialEvent()];
+  }
+
   /** The watch charges up at once (a story moment: new DNA floods it). */
   recharge(): OmnitrixEvent[] {
     if (this._state !== 'cooldown') return [];

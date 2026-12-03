@@ -269,6 +269,47 @@ describe('story unlocks', () => {
   });
 });
 
+describe('a form lent for one fight (Chapter 12)', () => {
+  const cfg = { transformDurationMs: 20000, cooldownMs: 10000, warningMs: 5000, wrongTransformChance: 0, swapEnabled: true, swapCostMs: 3000, swapLockoutMs: 1200 };
+  const ORDER = ['heatblast', 'fourarms', 'xlr8'];
+
+  it('goes back off the dial after: the selection stays put, or steps on when it was the lent one', () => {
+    const o = new Omnitrix(cfg, ORDER);
+    o.unlock('zenith', ORDER);
+    o.select('fourarms');
+    expect(o.remove('zenith')).toHaveLength(1);
+    expect(o.unlockedAliens).toEqual(ORDER);
+    expect(o.selectedAlien).toBe('fourarms');
+
+    o.unlock('zenith', ORDER);
+    o.select('zenith');
+    o.remove('zenith');
+    expect(o.unlockedAliens).toEqual(ORDER);
+    expect(ORDER).toContain(o.selectedAlien);
+  });
+
+  it("won't take away the form Ben is wearing, or one that isn't there", () => {
+    const o = new Omnitrix(cfg, ORDER);
+    o.unlock('zenith', ORDER);
+    o.forceInto('zenith');
+    expect(o.remove('zenith')).toEqual([]);
+    expect(o.isUnlocked('zenith')).toBe(true);
+    o.revert('forced');
+    expect(o.remove('zenith')).toHaveLength(1);
+    expect(o.isUnlocked('zenith')).toBe(false);
+    expect(o.remove('zenith')).toEqual([]);
+  });
+
+  it('the timer stands still while it is out', () => {
+    const o = new Omnitrix(cfg, ORDER);
+    o.unlock('zenith', ORDER);
+    o.setTimerFrozen(true);
+    o.forceInto('zenith');
+    o.update(60000);
+    expect(o.activeAlienId).toBe('zenith');
+  });
+});
+
 describe('stolen DNA (blocked aliens)', () => {
   const swapConfig: OmnitrixConfig = { ...CONFIG, swapEnabled: true, swapCostMs: 0, swapLockoutMs: 0, wrongTransformChance: 1 };
 
