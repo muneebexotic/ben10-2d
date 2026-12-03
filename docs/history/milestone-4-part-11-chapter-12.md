@@ -61,4 +61,10 @@ Flown by a driver that weaves and holds J (`?level=ch12&start=cp-run`): the line
 ## Still open
 
 - The older rides (Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING) never cost a heart on a hit: `BUGS.md` N1, the owner's call.
-- The full checks for the release (bench, `qa -- --fuzz`) are recorded in PROGRESS.md when they pass.
+- The full bench's result is recorded in PROGRESS.md when it passes.
+
+## QA
+
+- The QA script's chapter list stopped at Chapter 11, so Chapter 12 had never been swept or fuzzed: it's in the sweep, the fuzz, the boss pass and the alien pass now.
+- The full sweep (Chapters 1-11, three sizes, fuzz) found one crash, in any chapter: a form's name banner replaced mid-flight (Stinkfly's) stopped the game loop (`BUGS.md` N2). Fixed; a 14-minute fuzz of the checkpoint that found it ran clean (it crashed in its sixth round before).
+- Chapters 11 and 12 at three sizes with the fuzz: no text issues, no page errors, 23 checkpoints and boss fights clean, NIGHTFALL through its three stages to a defeat.
