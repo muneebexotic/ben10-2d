@@ -668,6 +668,20 @@ export class Player implements PlayerHandle {
 
   // ------------------------------------------------------------ Damage
 
+  /**
+   * A hit in a ride that holds the controls (THE RUN): it counts like any hit (a story hold would swallow it), with
+   * no knockback, since Ben's parked out of sight meanwhile.
+   */
+  rideHit(amount: number): DamageOutcome {
+    const held = this.storyControls;
+    this.storyControls = true;
+    const out = this.takeDamage(amount, this.x);
+    this.storyControls = held;
+    this.body.setVelocity(0, 0);
+    this.stunUntil = 0;
+    return out;
+  }
+
   takeDamage(amount: number, sourceX: number, source: 'shot' | 'contact' = 'contact'): DamageOutcome {
     if (this.dead || !this.controlsEnabled) return NO_DAMAGE;
     if (this.invulnerable) {

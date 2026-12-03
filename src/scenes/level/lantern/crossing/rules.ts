@@ -1,5 +1,35 @@
-import { CROSSING as C } from '../../../../config/crossing';
+import { CROSSING } from '../../../../config/crossing';
 import type { Rng } from '../../../../systems/Rng';
+
+/**
+ * A ride's numbers (THE CROSSING's by default; Chapter 12's RUN brings its own): speed and length, where the
+ * stretches start (debris, then guns, then the end), the steering box, rocks, rings, wardens and their tells, the
+ * bolt and the guard. `prize`: one ring somewhere hard that pays something when flown through (THE RUN's card).
+ */
+export interface RideRules {
+  speed: number;
+  length: number;
+  stretches: { debris: number; guns: number; gate: number };
+  box: { x: number; y: number };
+  steer: number;
+  steerEase: number;
+  rockEvery: number;
+  rockGap: number;
+  rockRadius: readonly [number, number];
+  ringEvery: number;
+  ringRadius: number;
+  wardenEvery: number;
+  tellMs: number;
+  shotRadius: number;
+  wardenHp: number;
+  bolt: { reach: number; width: number; everyMs: number };
+  guard: { ms: number; everyMs: number };
+  hurtMs: number;
+  /** Hearts a hit costs. */
+  damage: number;
+  ringsPerHeal: number;
+  prize?: { z: number; x: number; y: number };
+}
 
 /** Something on the course (z: distance from the start, units). */
 export interface Rock {
@@ -16,6 +46,8 @@ export interface Ring {
   y: number;
   z: number;
   taken: boolean;
+  /** The ride's prize ring (THE RUN's card): one per course, somewhere hard. */
+  prize?: boolean;
 }
 export interface Warden {
   kind: 'warden';
@@ -41,7 +73,7 @@ export interface Shot {
  * leaves a gap at least `rockGap` wide, so a plain steer always gets through),
  * rings along the way, wardens over the Lantern's guns.
  */
-export function buildCourse(rng: Rng): CourseThing[] {
+export function buildCourse(rng: Rng, C: RideRules = CROSSING): CourseThing[] {
   const out: CourseThing[] = [];
   const S = C.stretches;
   const B = C.box;
@@ -65,7 +97,13 @@ export function buildCourse(rng: Rng): CourseThing[] {
   }
   for (let z = 160; z < S.gate; z += C.ringEvery) out.push({ kind: 'ring', x: (rng() * 2 - 1) * B.x * 0.8, y: (rng() * 2 - 1) * B.y * 0.8, z, taken: false });
   for (let z = S.guns; z < S.gate; z += C.wardenEvery) out.push({ kind: 'warden', x: (rng() * 2 - 1) * B.x, y: B.y * (0.4 + rng() * 0.6), z: z + 60, hp: C.wardenHp, fired: false });
-  return out.sort((a, b) => a.z - b.z);
+  if (C.prize) {
+    const P = C.prize;
+    // Its own spot: clear the rocks round it so it's hard to line up, never walled in.
+    for (const c of out) if (c.kind === 'rock' && Math.abs(c.z - P.z) < 30 && Math.hypot(c.x - P.x * B.x, c.y - P.y * B.y) < C.rockGap / 2 + c.r) c.alive = false;
+    out.push({ kind: 'ring', x: P.x * B.x, y: P.y * B.y, z: P.z, taken: false, prize: true });
+  }
+  return out.filter((c) => c.kind !== 'rock' || c.alive).sort((a, b) => a.z - b.z);
 }
 
 export interface RideState {
@@ -110,7 +148,7 @@ export type RideEvent =
   | { type: 'done' };
 
 /** One step of the ride: steering, the course passing, hits, rings, bolts, shots. Pure (tests drive it). */
-export function stepRide(s: RideState, course: CourseThing[], input: RideInput, dtMs: number, out: RideEvent[]): void {
+export function stepRide(s: RideState, course: CourseThing[], input: RideInput, dtMs: number, out: RideEvent[], C: RideRules = CROSSING): void {
   if (s.done) return;
   const dt = dtMs / 1000;
   const prevZ = s.z;
@@ -164,20 +202,20 @@ export function stepRide(s: RideState, course: CourseThing[], input: RideInput, 
       if (!c.taken && Math.hypot(c.x - s.x, c.y - s.y) < C.ringRadius) {
         c.taken = true;
         s.rings++;
-        out.push({ type: 'ring', ring: c, heal: s.rings % C.ringsPerHeal === 0 });
+        out.push({ type: 'ring', ring: c, heal: !c.prize && s.rings % C.ringsPerHeal === 0 });
       }
     } else if (c.kind === 'rock' && c.alive && Math.hypot(c.x - s.x, c.y - s.y) < c.r + 0.9) {
       if (guarded) {
         c.alive = false;
         s.kills++;
         out.push({ type: 'smash', thing: c });
-      } else hurt(s, out);
+      } else hurt(s, out, C);
     }
   }
   for (const shot of s.shots) {
     if (shot.done || s.t < shot.at) continue;
     shot.done = true;
-    if (!guarded && Math.hypot(shot.x - s.x, shot.y - s.y) < C.shotRadius) hurt(s, out);
+    if (!guarded && Math.hypot(shot.x - s.x, shot.y - s.y) < C.shotRadius) hurt(s, out, C);
     else out.push({ type: 'miss', shot });
   }
   if (s.shots.length > 16) s.shots = s.shots.filter((x) => !x.done);
@@ -187,7 +225,7 @@ export function stepRide(s: RideState, course: CourseThing[], input: RideInput, 
   }
 }
 
-function hurt(s: RideState, out: RideEvent[]): void {
+function hurt(s: RideState, out: RideEvent[], C: RideRules): void {
   if (s.t < s.hurtUntil) return;
   s.hurtUntil = s.t + C.hurtMs;
   s.hits++;

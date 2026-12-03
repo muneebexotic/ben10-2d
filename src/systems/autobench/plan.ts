@@ -52,6 +52,7 @@ export const BENCH_SCENARIOS: readonly BenchScenario[] = [
   // Chapter 12's heaviest moments: the siege under the fleet (three.js, pods, the rally), the flagship's insides
   // (lenses, doors, waves, IRONCROWN) and the last stage face to face with the colossus.
   { id: 'ch12-siege', title: 'Ch12 THE SIEGE', levelId: 'ch12', checkpoint: 'cp-gates', driver: 'brawlNoSwap' },
+  { id: 'ch12-run', title: 'Ch12 THE RUN', levelId: 'ch12', checkpoint: 'cp-run', driver: 'brawlNoSwap' },
   { id: 'ch12-ship', title: 'Ch12 THE SHIP', levelId: 'ch12', checkpoint: 'cp-nightfall', driver: 'brawlNoSwap' },
   { id: 'ch12-zenith', title: 'Ch12 NIGHTFALL: ZENITH', levelId: 'ch12', checkpoint: 'cp-zenith', driver: 'brawlNoSwap' },
 ];

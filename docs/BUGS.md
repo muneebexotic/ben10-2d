@@ -178,6 +178,12 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 |---|---|---|---|---|---|
 | S1 | minor | Every chapter's card and first-drink reveals, Chapter 4's SUMO SLAMMERS cabinet | If the page was hidden or the phone turned to portrait in the frame a card flipped over (or the cabinet started), the pause menu opened on top of it, and Phaser warned "Cannot pause non-running Scene Level" (the QA fuzz hit it once at Chapter 1's cliff; C16 saw the same warning) | Phaser 4 pauses a scene at its next update, so the level still read as running and took the second pause | fixed: the level remembers a pause on its way and refuses another until it lands; QA's fuzz pass replays the race (`pause-race`) |
 
+## Found during Chapter 12
+
+| # | Severity | Where | Bug | Cause | Status |
+|---|---|---|---|---|---|
+| R1 | major | Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING | A ride's hits never cost a heart (the flash, the shake and the sound play; the health doesn't move), so neither ride can be lost | Both rides hold the controls, and `Player.takeDamage` returns no damage while a story holds them (added for cutscenes before these rides) | **Needs your decision:** the fix is one line in each (`player.rideHit` instead of `takeDamage`, as THE RUN does), but it makes two shipped chapters harder, and a death mid-ride retries from its checkpoint. Not changed in the Chapter 12 session. |
+
 ## Needs your decision
 
 | # | Where | Question |

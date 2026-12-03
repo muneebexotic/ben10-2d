@@ -12,6 +12,8 @@ import { ENGINE } from '../systems/audio/tracks/karachi';
 import { HUNTERS, MINE } from '../systems/audio/tracks/bounty';
 import { buildNightfallStory } from '../scenes/level/nightfall/story';
 import { NightfallBoss } from '../entities/bosses/nightfall/NightfallBoss';
+import { RUN_SCENE, RunScene } from '../scenes/level/nightfall/run/RunScene';
+import { SCENES } from '../scenes/SceneKeys';
 import type { ChapterModule } from './types';
 
 /**
@@ -55,5 +57,6 @@ export const CHAPTER: ChapterModule = {
   // Until the owner's recordings arrive: Chapter 5's mine in the siege, Chapter 6's engine at the hangar, the
   // hunters' drive in the flagship, the shared boss theme for NIGHTFALL.
   tracks: { mine: MINE, engine: ENGINE, hunters: HUNTERS },
+  scenes: [{ key: RUN_SCENE, scene: RunScene, below: SCENES.ui }],
   track: (tileX) => (tileX !== null && tileX >= NIGHTFALL_SHIP_X ? 'hunters' : tileX !== null && tileX >= NIGHTFALL_GATE_X ? 'engine' : 'mine'),
 };

@@ -13,6 +13,7 @@ import { ColdOpen } from './ColdOpen';
 import { Ending } from './Ending';
 import { Hangar } from './Hangar';
 import { RunGate } from './RunGate';
+import { RunRide } from '../run/RunRide';
 import { Ship } from './Ship';
 
 /** IRONCROWN, run every frame (the team-up's first line the first time it lands). */
@@ -64,7 +65,7 @@ export function buildNightfallStory(world: NightfallView) {
         music,
         ...(intro ? [intro] : []),
         new Hangar(kit, plan, systems, world, ally, resumeX),
-        new RunGate(kit, plan, systems, ally, resumeX, null),
+        new RunGate(kit, plan, systems, ally, resumeX, world.has3D ? (land) => new RunRide(kit, land) : null),
         new Ship(kit, plan, ally, kit.level, resumeX),
         link,
         new Ending(kit, systems, link),

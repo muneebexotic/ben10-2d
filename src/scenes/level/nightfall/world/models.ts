@@ -45,7 +45,7 @@ function arrowShape(len: number, wide: number): THREE.Shape {
 }
 
 /** A wedge hull: the arrowhead extruded thin and laid flat (its thickness along y). */
-function wedge(len: number, wide: number, thick: number): THREE.BufferGeometry {
+export function wedge(len: number, wide: number, thick: number): THREE.BufferGeometry {
   const g = new THREE.ExtrudeGeometry(arrowShape(len, wide), { depth: thick, bevelEnabled: true, bevelThickness: thick * 0.25, bevelSize: thick * 0.2, bevelSegments: 1 });
   g.rotateX(Math.PI / 2);
   g.translate(0, thick / 2, 0);

@@ -178,7 +178,8 @@ const entities: EntitySpawn[] = [
 
   // ---- THE RUN (the ride; a death in it retries the ride). Its card is paid out by the ride's hidden route.
   { type: 'checkpoint', id: 'cp-run', x: 194, y: 36, density: 'sparse', label: 'THE RUN', hidden: true },
-  { type: 'card', id: 'ch12-card-run', x: 195, y: 35, reward: 'ch12-run' },
+  // THE RUN's gold ring pays it: it drops onto the bay's deck, just past the landing.
+  { type: 'card', id: 'ch12-card-run', x: 214, y: 38, reward: 'ch12-run' },
 
   // ---- NIGHTFALL
   { type: 'checkpoint', id: 'cp-nightfall', x: 210, y: 38, density: 'sparse', label: 'NIGHTFALL' },

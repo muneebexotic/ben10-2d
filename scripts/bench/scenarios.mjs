@@ -320,6 +320,18 @@ export const SCENARIOS = [
     play: (page, ms) => brawl(page, ms, { swap: false }),
   },
   {
+    id: 'ch12-run',
+    title: 'Ch12 THE RUN (three.js: the dropship from behind, the wreck field, the fighter swarm and its red rings, NIGHTFALL ahead)',
+    query: 'level=ch12&start=cp-run',
+    setup: async (page) => {
+      // Past the lines aboard: the ride is flying by then.
+      await sleep(600);
+      await skipCinematics(page, 4);
+      await sleep(3000);
+    },
+    play: (page, ms) => brawl(page, ms, { swap: false }),
+  },
+  {
     id: 'ch12-ship',
     title: 'Ch12 THE SHIP (the flagship inside: lenses, forced doors, waves from behind, IRONCROWN\'s shield wall and team-ups)',
     query: 'level=ch12&start=cp-nightfall',
