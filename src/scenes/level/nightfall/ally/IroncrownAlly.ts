@@ -57,6 +57,9 @@ export class IroncrownAlly {
   private swingIn = 0;
   private wallIn = 0;
   private vaultIn = 0;
+  /** Where he kneels for a vault (px), and which way the ledge lies from there. */
+  private vaultX = 0;
+  private vaultDir: 1 | -1 = 1;
   private struck = false;
   private hitsInBack = 0;
   private lastAim = -1;
@@ -171,7 +174,7 @@ export class IroncrownAlly {
         this.walling(dtMs);
         break;
       case 'vault':
-        this.vaulting();
+        this.vaulting(dtMs);
         break;
       case 'leap':
         this.leaping();
@@ -404,45 +407,67 @@ export class IroncrownAlly {
     }
   }
 
-  /** SHIELD VAULT: Ben stands under a ledge too high to jump to: he kneels, shield up, beside him. */
+  /**
+   * SHIELD VAULT: Ben stands under a ledge too high to jump to: he kneels, shield up, between Ben and the ledge a
+   * step short of its edge, so Ben hops on facing it and the throw carries him over the edge.
+   */
   private tryVault(): boolean {
     if (this.vaultIn > 0) return false;
     const p = this.kit.player;
     if (!p.grounded || Math.abs(p.x - this.x) > ALLY.followGap * 2 || Math.abs(p.y - this.y) > 4) return false;
-    if (!this.ledgeAbove(p.x, p.y, p.facing)) return false;
+    const edge = this.ledgeAbove(p.x, p.y, p.facing);
+    if (edge === null) return false;
+    this.vaultDir = p.facing;
+    this.vaultX = edge - p.facing * ALLY.vault.kneelBack;
     this.setState('vault');
     this.play('block');
     return true;
   }
 
-  /** A floor between 5 and 11 rows over Ben, within a few tiles ahead, with room to stand on it. */
-  private ledgeAbove(x: number, feetY: number, dir: 1 | -1): boolean {
+  /**
+   * A floor between 5 and 11 rows over Ben, within a few tiles ahead, with room to stand on it: the x of its near
+   * edge (px), or null.
+   */
+  private ledgeAbove(x: number, feetY: number, dir: 1 | -1): number | null {
     const world = this.kit.world;
     const V = ALLY.vault;
     for (let dx = 0; dx <= V.ahead; dx++) {
       const cx = x + dir * dx * TILE;
       for (let r = V.rows[0]; r <= V.rows[1]; r++) {
         const y = feetY - r * TILE;
-        if (world.isSolid(cx, y) && !world.isSolid(cx, y - TILE) && !world.isSolid(cx, y - 2 * TILE)) {
+        // A floor is ground or a one-way platform (the vault's own ledge is one).
+        const floor = world.isSolid(cx, y) || world.isOneWay(cx, y);
+        if (floor && !world.isSolid(cx, y - TILE) && !world.isSolid(cx, y - 2 * TILE)) {
           // Nothing solid between Ben and it (a ceiling isn't a ledge).
           let clear = true;
           for (let k = 1; k < r; k++) if (world.isSolid(cx, feetY - k * TILE - 2)) clear = false;
-          if (clear) return true;
+          if (!clear) continue;
+          // Its near edge: walk back along the floor's row to where it starts.
+          let col = Math.floor(cx / TILE);
+          const row = Math.floor(y / TILE);
+          const standable = (c: number) => world.isSolid(c * TILE + 1, row * TILE + 1) || world.isOneWay(c * TILE + 1, row * TILE + 1);
+          for (let n = 0; n < V.ahead + 1 && standable(col - dir); n++) col -= dir;
+          return dir > 0 ? col * TILE : (col + 1) * TILE;
         }
       }
     }
-    return false;
+    return null;
   }
 
-  private vaulting(): void {
+  private vaulting(dtMs: number): void {
     const p = this.kit.player;
     const V = ALLY.vault;
+    // To his spot first (a wall in the way: he kneels where he stands).
+    if (Math.abs(this.vaultX - this.x) > 3 && this.stepTo(this.vaultX, ALLY.speed, dtMs)) {
+      this.play('walk');
+      return;
+    }
     this.facing = p.x < this.x ? -1 : 1;
     this.play('block');
     const topY = this.y - V.shieldTop;
-    // Ben drops onto the shield's face: thrown up.
+    // Ben drops onto the shield's face: thrown up and over toward the ledge.
     if (p.vy > 0 && Math.abs(p.x - this.x) <= V.catch.w / 2 + 6 && p.y >= topY - V.catch.h && p.y <= topY + 6) {
-      p.setVelocity(p.facing * 30, -V.launch);
+      p.setVelocity(this.vaultDir * V.push, -V.launch);
       p.launch(-V.launch, false);
       this.kit.fx.ring(this.x, topY, ALLY.gold, 46, 320);
       this.kit.fx.burst('gold', this.x, topY, 12);
@@ -453,7 +478,7 @@ export class IroncrownAlly {
       return;
     }
     const near = Math.abs(p.x - this.x) <= ALLY.followGap * 2.5 && Math.abs(p.y - this.y) < V.rows[0] * TILE;
-    if (!near || (p.grounded && this.stateT > V.window && !this.ledgeAbove(p.x, p.y, p.facing))) {
+    if (!near || (p.grounded && this.stateT > V.window && this.ledgeAbove(p.x, p.y, this.vaultDir) === null)) {
       this.vaultIn = V.every;
       this.setState('follow');
     }

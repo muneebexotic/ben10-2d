@@ -156,11 +156,12 @@ export const ALLY = {
   /** SHIELD WALL: a red line aimed at Ben within this range (px): he steps in front with his shield. */
   wall: { range: 160, holdMs: 900, cooldownMs: 2200, fresh: 260, step: 20, box: { w: 16, h: 52 } },
   /**
-   * SHIELD VAULT: under a floor 5-11 rows up and up to 3 tiles ahead, he kneels with his shield up (its face
-   * this high, px); Ben dropping onto it is thrown up this fast (px/s). He gives up after `window` ms if the
-   * ledge is gone, and offers again `every` ms later.
+   * SHIELD VAULT: under a floor 5-11 rows up and up to 3 tiles ahead, he kneels `kneelBack` px short of its edge
+   * with his shield up (its face this high, px); Ben dropping onto it is thrown up this fast (px/s, clearing an
+   * 11-row ledge by about two tiles) and `push` px/s toward it. He gives up after `window` ms if the ledge is gone,
+   * and offers again `every` ms later.
    */
-  vault: { launch: 640, window: 420, every: 900, catch: { w: 30, h: 20 }, ahead: 3, rows: [5, 11] as const, shieldTop: 26 },
+  vault: { launch: 700, push: 90, kneelBack: 28, window: 420, every: 900, catch: { w: 30, h: 20 }, ahead: 3, rows: [5, 11] as const, shieldTop: 26 },
   /** TEAM-UP!: Ben and IRONCROWN both hit the same enemy within this window (ms): a big hit. */
   teamUp: { windowMs: 500, damage: 10, hitStopMs: 110 },
   /** Knocked down (never killed): back up after this long (ms). */
