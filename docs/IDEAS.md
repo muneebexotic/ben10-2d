@@ -234,5 +234,6 @@ The owner handed these calls over ("you're on your own, do as you wish", 2026-12
 - **Vilgax is heard, never seen:** he speaks over the fleet's broadcast; the boss is **NIGHTFALL**, his flagship (an original design), which tears loose and stands up as a colossus. The game makes no new pictures of the show's characters (the rule since Chapter 7). The other way: an original warlord leads the fleet, and Ben's "...VILGAX." at the end of Chapter 11 changes.
 - **The giant for the last stage is an original alien, ZENITH** (finale only): DNA the Thousand kept from the giants who built the Lantern's shell.
 - **The owner's robot drawing is the fleet's trooper** (`docs/art-refs/trooper-turnaround.webp`), painted in code from the turnaround like the skiff.
-- **Kevin's team-up is the chapter's mechanic:** he copies whatever Ben turns into and fights beside him (Chapter 4's copies, turned round), in the drawings the game already has.
+- **The team-up is the chapter's mechanic,** with IRONCROWN (changed in the build from the plan's Kevin: his Chapter 10 oath pays off).
+- **Still open: Kevin's forced alliance** (the outline's Chapter 12 team-up) for the post-game, with playable Kevin.
 - **The ending closes the story** (ACT 4 COMPLETE, THE END, credits); the post-game (ZENITH and Kevin in free play) waits for its own milestone.

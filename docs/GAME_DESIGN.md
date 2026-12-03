@@ -63,7 +63,7 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 - **Ben Tennyson:** player. 10 years old, cocky, funny.
 - **Gwen Tennyson:** support. Starts as commentary/hints, gains spells in Ch 6 (shield, stun, reveal). Later: optional co-op player 2.
 - **Grandpa Max:** mentor, Rustbucket driver, hint giver. Revealed as a Plumber in Ch 7.
-- **Kevin 11:** rival. Absorbs energy and alien powers. Recurring boss, forced ally in Ch 12, playable in post-game.
+- **Kevin 11:** rival. Absorbs energy and alien powers. Recurring boss; a forced alliance and playable Kevin wait for the post-game (Chapter 12's partner is IRONCROWN instead).
 
 ## Story: 4 Acts, 12 Chapters
 
@@ -85,7 +85,7 @@ Mobile (built early, in the Chapter 1 polish pass): a floating thumb stick on th
 ### Act 4: The Omnitrix
 - **Ch 10, The Iron Vigil:** castle infiltration, stealth sections. Unlock Bramble. (An original order of knights and an original alien: see the Chapter 10 plan.)
 - **Ch 11, Self-Destruct:** the Omnitrix starts a countdown that could destroy the universe. Race to find its makers in the Lantern, a hollow world round a star. *Set piece: every transformation is random.* (An original cast, and the game's first chapter in 3D: see the Chapter 11 plan.)
-- **Ch 12, Nightfall:** at the Lantern, where Vilgax's fleet followed the watch's broadcast. Multi-phase final boss (NIGHTFALL, his flagship; he is heard, never seen). Kevin forced into an uneasy team-up. ZENITH, an original giant, unlocks for the last phase. *Set piece: kaiju-scale fight.* (An original cast: see the Chapter 12 plan.)
+- **Ch 12, Nightfall:** at the Lantern, where Vilgax's fleet followed the watch's broadcast. Multi-phase final boss (NIGHTFALL, his flagship; he is heard, never seen). IRONCROWN keeps his oath in an uneasy team-up. ZENITH, an original giant, unlocks for the last phase. *Set piece: kaiju-scale fight.* (An original cast: see the Chapter 12 plan.)
 
 ### Post-game
 - Secret Ben 10,000 future chapter
@@ -637,24 +637,24 @@ Planned 2026-12-03 (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2
 
 **Played in 3D** on the same lane as Chapter 11, in the same Lantern, minutes after LONGWATCH falls: Chapter 11's world layer, lane camera and crossing ride are reused as they are.
 
-**Original characters** (as every new cast since Chapter 7): **NIGHTFALL** (Vilgax's flagship: a black wedge with red seams and a siphon at its bow; it tears loose and stands up as a colossus), **the fleet's troopers** (the owner's robot, `docs/art-refs/trooper-turnaround.webp`), and **ZENITH**, a giant the Thousand add to the watch for the last stage. Kevin, the family and the older aliens play the drawings the game already has. **Vilgax is heard, never seen:** he speaks over the fleet's broadcast and the dialogue box shows the fleet's sigil; no new picture of him is made.
+**Original characters** (as every new cast since Chapter 7): **NIGHTFALL** (Vilgax's flagship: a black wedge with red seams and a siphon at its bow; it tears loose and stands up as a colossus), **the fleet's troopers** (the owner's robot, `docs/art-refs/trooper-turnaround.webp`), and **ZENITH**, a giant the Thousand add to the watch for the last stage. **IRONCROWN** (Chapter 10's original villain) comes back as Ben's partner; the family and the older aliens play the drawings the game already has. **Vilgax is heard, never seen:** he speaks over the fleet's broadcast and the dialogue box shows the fleet's sigil; no new picture of him is made.
 
 **Setting.** The Lantern under siege: the fleet's wedge-shaped ships hang between the shell and the star, and NIGHTFALL's siphon drinks the star's light, so the hollow world darkens. Inside the flagship: black and indigo plate, red seams, the stolen light pouring through its spine.
 
 **Why there.** The Thousand can stop the countdown, but it takes one hour at the Heart; the fleet wants the watch before then.
 
-**The mechanic: the team-up.** Kevin came with the fleet as a hired hand; the fleet fires on him too, and from THE HANGAR on he fights beside Ben and copies whatever Ben turns into (Chapter 4's set piece turned round). Hitting the same enemy within half a second is a **TEAM-UP!** (a bigger hit, hit-stop, a comic flash; strongest when both are the same form). He drains NIGHTFALL's power doors while Ben guards him. He can't lose the run: knocked down, he gets up.
+**The mechanic: the team-up.** IRONCROWN stowed away on the skiff to keep his Chapter 10 oath ("for when the star's maker comes"); from THE HANGAR on he fights beside Ben (Gwen's companion code, his Chapter 10 rig and moves). **STAR-FORGED:** his Starcleaver takes on the power of whatever form Ben is. **SHIELD WALL:** when a trooper's red line points at Ben he steps in with his shield; stand behind it. **SHIELD VAULT:** jump onto his raised shield and he hurls Ben high (two cards need it). Hitting the same enemy within half a second is a **TEAM-UP!** (a bigger hit, hit-stop, a comic flash). He forces NIGHTFALL's power doors with his blade while Ben guards him. He can't lose the run: knocked down, he gets up. (The outline's partner was Kevin; changed in the build, DECISIONS.md.)
 
 **The countdown turns round:** the HUD's countdown becomes the Thousand's hour (story time, never a fail timer) and ends at 00:00:01.
 
 **Story beats** (draft lines in the game's own voice).
 1. **Cold open: THE DIMMING.** At the Heart. The Thousand: "ONE HOUR. HOLD THEM BACK FOR ONE HOUR." The countdown resets to 1:00:00; the star dims; the fleet's broadcast demands the watch. Ben: "YOU WANT IT? COME AND GET IT." Boarding pods streak down the curved sky.
 2. **THE SIEGE.** The inner wall under attack. Every pulse now rallies the Lantern's machines to Ben's side.
-3. **THE HANGAR.** Kevin steps off a dropship ("A WHOLE FLEET OF ALIEN TECH, TENNYSON. YOU THINK I'D MISS THAT?"); a short fight, then the fleet's guns open up on him ("I'M NOT HELPING YOU. I'M GETTING EVEN.").
+3. **THE HANGAR.** Troopers pin Ben against the skiff; its hold opens and IRONCROWN steps out ("A KNIGHT DOES NOT SEND A CHILD INTO A STAR ALONE." Ben: "YOU WERE IN THE CARGO HOLD THE WHOLE TIME?" "WE ARE VERY GOOD AT WAITING."). Uneasy: "WHEN THIS IS DONE, WE WILL SPEAK OF THAT WATCH."
 4. **THE RUN.** Max flies the skiff through the fleet to NIGHTFALL ("I SAID I'D FLOWN WORSE." Gwen: "AND?" Max: "THIS IS THE WORSE.").
-5. **NIGHTFALL.** Inside the flagship: Kevin drains its doors, the stolen light pours through the windows.
+5. **NIGHTFALL.** Inside the flagship: IRONCROWN forces its doors, the stolen light pours through the windows.
 6. **Boss: NIGHTFALL** in three stages; in the last the Thousand reach Ben mid-fall: ZENITH.
-7. **Ending.** NIGHTFALL falls into the dark, the fleet pulls back (Vilgax, over the broadcast: "KEEP THE WATCH, CHILD. I KNOW WHERE YOU LIVE."). The countdown stops at 00:00:01 and the watch face turns green. Kevin takes a fleet fighter ("DON'T MAKE IT WEIRD, TENNYSON."). The skiff takes the family home to Chapter 1's campsite. ACT 4 COMPLETE, then THE END and credits.
+7. **Ending.** NIGHTFALL falls into the dark, the fleet pulls back (Vilgax, over the broadcast: "KEEP THE WATCH, CHILD. I KNOW WHERE YOU LIVE."). The countdown stops at 00:00:01 and the watch face turns green. IRONCROWN: "THE VIGIL'S WATCH IS ENDED. YOURS HAS ONLY BEGUN." The skiff takes the family home to Chapter 1's campsite. ACT 4 COMPLETE, then THE END and credits.
 
 **Level sections** (lengths and tiles set in the greybox):
 
@@ -662,25 +662,25 @@ Planned 2026-12-03 (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2
 |---|---|---|---|
 | THE DIMMING | The cold open | The eye rises from the Heart into a sky full of ships | none |
 | THE SIEGE | Pods, troopers, drones; the rally pulse; cards: a toppled gear tower (Four Arms), the coolant pool (swim) | Side-on; pull-backs show pods streaking down the curved sky | THE SIEGE (all), THE GATES (Easy, Normal) |
-| THE HANGAR | Kevin, the turn, the team-up; card: a cargo lift (Upgrade) | The dropship and the skiff in 3D | THE HANGAR (all) |
+| THE HANGAR | IRONCROWN steps out of the skiff's hold; the team-up; card: a cargo lift (Upgrade) | The dropship and the skiff in 3D | THE HANGAR (all) |
 | THE RUN | The skiff through the fleet: flak lanes, fighters, a hidden route under a cruiser (card) | From behind (THE CROSSING's ride) | THE RUN (all) |
-| NIGHTFALL | Inside the flagship: power doors, team-up rooms, siphon lenses; cards: a duct (Grey Matter), a ring over the reactor (Bramble), a cracked bulkhead (Ricochet) | A 3D interior; the star through the windows | NIGHTFALL (all), THE SPINE (Easy, Normal) |
+| NIGHTFALL | Inside the flagship: power doors IRONCROWN forces, team-up rooms, siphon lenses; a SHIELD VAULT shaft (card); cards: a duct (Grey Matter), a ring over the reactor (Bramble), a cracked bulkhead (Ricochet) | A 3D interior; the star through the windows | NIGHTFALL (all), THE SPINE (Easy, Normal) |
 | Boss: NIGHTFALL | Three stages, the last as ZENITH | Each stage pulls the camera further out | THE SIPHON (all), two hidden |
 
 **The fleet** (all original; tells in the game's red).
 
 | Enemy | Behaviour | Best answer |
 |---|---|---|
-| Trooper (the owner's robot) | Squads; a red line from its arm cannon, then a three-shot burst; up close a shoulder bash | Diamondhead reflects, Kevin soaks, close in between bursts; Upgrade takes it over |
+| Trooper (the owner's robot) | Squads; a red line from its arm cannon, then a three-shot burst; up close a shoulder bash | Diamondhead reflects, IRONCROWN's shield stops it, close in between bursts; Upgrade takes it over |
 | Drone | Chapter 1's drones in the fleet's colours, in threes; a red ring where each shot lands | Fliers and shooters; a fire burst |
 | Breacher | A boarding pod: a red circle where it lands, then it opens on troopers | Smash it before it opens; Upgrade makes it a turret |
 | Siphon lens | Drinks the star (the room dims), then a red sweep as it vents | Break it during the vent; each one lights the room back up |
 | Fighter (THE RUN only) | Swoops in pairs along red strafe lanes | The ride's bolt and guard |
 
 **Boss: NIGHTFALL** (original), drawn by three.js with an ink outline like the skiff's.
-- **Stage 1: THE SIPHON.** At the reactor: three clamp arms slam down red lanes, troopers drop in, the light sweeps the floor; Kevin drains the overflow to drop the shield (the team-up window). Break the three lenses.
+- **Stage 1: THE SIPHON.** At the reactor: three clamp arms slam down red lanes, troopers drop in, the light sweeps the floor; IRONCROWN shields Ben in the sweep and drives his blade into the reactor's shield to drop it (the team-up window). Break the three lenses.
 - **Stage 2: THE FALL** (at 60%). The ship tears loose, falls onto the shell and stands up as a colossus; the fight crosses its back as it moves, swats telegraphed in red, three engine hearts on its spine.
-- **Stage 3: ZENITH** (at 25%). Thrown off its back, Ben lands as ZENITH. CANNON ARM (a red lane: jump or brace), STOMP (a red zone, then a shockwave each way), fighter swarms to swat, SIPHON (mash to pull free). The last hit is Kevin's stolen light, fired through ZENITH.
+- **Stage 3: ZENITH** (at 25%). Thrown off its back, Ben lands as ZENITH. CANNON ARM (a red lane: jump or brace), STOMP (a red zone, then a shockwave each way), fighter swarms to swat, SIPHON (mash to pull free). The last hit: IRONCROWN drives the Starcleaver into its open core and ZENITH's NOVA strikes the blade.
 - Retrying starts at the stage you died in. Tells are the same length on every difficulty; rests and punish windows follow the difficulty. Any alien can win stages 1-2; stage 3 is ZENITH for everyone.
 
 **ZENITH** (original, finale only): DNA the Thousand kept from the giants who built the Lantern's shell. Night-blue skin mapped with gold star-chart lines, brass plates, a ring of light turning round its head like the orrery's rings, a glass chest with a burning core. SUNFIST (a heavy punch combo), ORBIT (throws its ring; it comes back), NOVA (hold the special: the core charges into a beam). Painted in code like Bramble, drawn by Phaser, big.
@@ -689,7 +689,7 @@ Planned 2026-12-03 (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2
 
 **Achievements:** TAG TEAM (25 team-ups in one run), BLACKOUT (break every siphon lens), FULL DIAL (all twelve forms in one run of the chapter), KAIJU (ZENITH's stage without a hit).
 
-**Built in this order** (each stage played headless and screenshotted): (1) the kaiju test (`?level=kaiju-test` in the bench and the autobench); (2) the greybox; (3) Kevin's team-up; (4) THE RUN; (5) NIGHTFALL and ZENITH; (6) the look; (7) the finish. If it runs long, cut THE RUN (a dropship cutscene), then stage 2's fight on its back (a cutscene of the fall), then the TEAM-UP comic flash.
+**Built in this order** (each stage played headless and screenshotted): (1) the kaiju test (`?level=kaiju-test` in the bench and the autobench); (2) the greybox; (3) IRONCROWN's team-up; (4) THE RUN; (5) NIGHTFALL and ZENITH; (6) the look; (7) the finish. If it runs long, cut THE RUN (a dropship cutscene), then stage 2's fight on its back (a cutscene of the fall), then the TEAM-UP comic flash.
 
 ## Difficulty
 
