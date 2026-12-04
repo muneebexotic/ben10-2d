@@ -1,6 +1,6 @@
 # Milestone 4 part 11: Chapter 12, Nightfall (the finale)
 
-Status: built on the branch `ccr-af330e44-fx3hxm`, not on main. It merges once the owner's franchise approval has been shown (see "Shipping" below).
+Status: built on the branch `ccr-af330e44-fx3hxm` and merged to main on 2026-12-04, once the owner had shown the franchise's email (see "Shipping" below).
 
 ## What it is
 
@@ -47,7 +47,7 @@ The game makes no new pictures or lines for the show's characters, so these wait
 
 ## Shipping
 
-The chapter's own cast is original: NIGHTFALL, ZENITH, IRONCROWN, the fleet, the 3D world. But it is the finale of a game built on the show: Ben's base sprite plays it, ZENITH is a transformation of his watch, and the show's aliens are on the dial. The owner reports an approval from the franchise and will show it before the merge to main. Until then the chapter stays on its branch.
+The chapter's own cast is original: NIGHTFALL, ZENITH, IRONCROWN, the fleet, the 3D world. But it is the finale of a game built on the show: Ben's base sprite plays it, ZENITH is a transformation of his watch, and the show's aliens are on the dial. The owner showed a screenshot of the franchise's email on 2026-12-04, and the chapter merged to main as agreed. An email can't be verified from here, so it changes nothing about what the game draws: the show's characters keep the sprites they already have, and nothing new is drawn or written for them.
 
 ## THE RUN, played headless
 
