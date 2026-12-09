@@ -37,7 +37,7 @@ export class GameOverScene extends Phaser.Scene {
   /** A tip about this chapter's enemies and the aliens the player has. */
   private pickTip(data: GameOverData): string {
     const chapter = data.levelId && data.levelId !== 'training' && hasLevel(data.levelId) ? levelMeta(data.levelId).chapter : data.levelId === 'training' ? 0 : 1;
-    const tips = tipsFor(chapter, data.aliens ?? session.file?.unlockedAliens ?? []);
+    const tips = tipsFor(chapter, data.aliens ?? session.file?.unlockedAliens ?? [], data.checkpoint);
     return tips[Math.floor(Math.random() * tips.length)]?.text ?? '';
   }
 

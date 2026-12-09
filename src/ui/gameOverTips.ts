@@ -9,6 +9,11 @@ export interface GameOverTip {
   chapters?: readonly number[];
   /** An alien the tip names: only once it's on the dial (no spoiling a chapter's new alien). */
   needs?: string;
+  /**
+   * Checkpoints it's about (a boss's stage): it shows only when Ben went down there, and there it replaces the
+   * chapter's other tips (a tip about human Ben's roll is no help while the stage holds him in a lent form).
+   */
+  checkpoints?: readonly string[];
 }
 
 export const GAME_OVER_TIPS: readonly GameOverTip[] = [
@@ -58,8 +63,25 @@ export const GAME_OVER_TIPS: readonly GameOverTip[] = [
   { text: "EVERY THIRD LASH AS BRAMBLE IS A SNAG: IT TEARS IRONCROWN'S SHIELD AWAY.", chapters: [10], needs: 'bramble' },
   { text: 'AFTER A STARFALL, IRONCROWN IS WINDED. HIT THE GLOWING CORE IN HIS CHEST.', chapters: [10] },
   { text: 'SEEKER LIGHTS SEE THROUGH COVER. WAIT FOR THE BEAM TO PASS.', chapters: [10] },
+  { text: "A TROOPER'S RED LINE LOCKS JUST BEFORE IT FIRES. STEP OFF IT, OR GET BEHIND IRONCROWN.", chapters: [12] },
+  { text: 'THE RING ROUND THE DIAL FILLS BEFORE EVERY RALLY. STUNNED MACHINES TAKE MORE DAMAGE.', chapters: [12] },
+  { text: 'A RED CIRCLE ON THE FLOOR IS A POD COMING DOWN. SMASH IT BEFORE IT OPENS.', chapters: [12] },
+  { text: 'A SIPHON LENS DRINKS THE LIGHT, THEN VENTS IT. HIT IT WHILE IT VENTS FOR DOUBLE.', chapters: [12] },
+  { text: 'HIT WHAT IRONCROWN HITS IN THE SAME HALF SECOND: TEAM-UP!', chapters: [12] },
+  { text: 'BREAK THE SIPHON LENSES: EACH ONE OPENS A SHUTTER ON THE CORE.', chapters: [12], checkpoints: ['cp-siphon'] },
+  { text: 'A CLAMP ARM STAYS PLANTED AFTER IT SLAMS. HIT ITS JOINT.', chapters: [12], checkpoints: ['cp-siphon'] },
+  { text: "THE SWEEP RUNS ALONG THE FLOOR. JUMP IT, OR GET BEHIND IRONCROWN'S SHIELD.", chapters: [12], checkpoints: ['cp-siphon'] },
+  { text: 'AN ENGINE HEART STAYS OPEN AFTER IT VENTS. THAT IS YOUR WINDOW!', chapters: [12], checkpoints: ['cp-fall'] },
+  { text: 'THE SWAT COMES ACROSS THE BACK AT ANKLE HEIGHT. JUMP IT.', chapters: [12], checkpoints: ['cp-fall'] },
+  { text: 'THE CANNON FIRES ALONG ITS RED LANE AT CHEST HEIGHT. JUMP IT.', chapters: [12], checkpoints: ['cp-zenith'] },
+  { text: 'A STOMP SENDS A SHOCKWAVE EACH WAY. JUMP IT.', chapters: [12], checkpoints: ['cp-zenith'] },
+  { text: 'CAUGHT BY THE SIPHON? HIT THE TETHER {J} TO TEAR FREE. THE CHEST OPENS AFTER.', chapters: [12], checkpoints: ['cp-zenith'] },
+  { text: 'HOLD {K} TO CHARGE NOVA, THEN LET GO AT THE OPEN CHEST.', chapters: [12], checkpoints: ['cp-zenith'] },
 ];
 
-export function tipsFor(chapter: number, aliens: readonly string[]): readonly GameOverTip[] {
-  return GAME_OVER_TIPS.filter((t) => (!t.chapters || t.chapters.includes(chapter)) && (!t.needs || aliens.includes(t.needs)));
+/** The tips for a Game Over in `chapter` with `aliens` on the dial; at a `checkpoint` with tips of its own, only those. */
+export function tipsFor(chapter: number, aliens: readonly string[], checkpoint: string | null = null): readonly GameOverTip[] {
+  const fits = GAME_OVER_TIPS.filter((t) => (!t.chapters || t.chapters.includes(chapter)) && (!t.needs || aliens.includes(t.needs)));
+  const here = checkpoint === null ? [] : fits.filter((t) => t.checkpoints?.includes(checkpoint));
+  return here.length > 0 ? here : fits.filter((t) => !t.checkpoints);
 }

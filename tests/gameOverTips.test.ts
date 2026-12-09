@@ -15,6 +15,22 @@ describe('Game Over tips', () => {
     }
   });
 
+  it('Chapter 12 has tips of its own, and each of its boss stages has its own', () => {
+    expect(tipsFor(12, []).filter((t) => t.chapters?.includes(12)).length).toBeGreaterThanOrEqual(3);
+    for (const cp of ['cp-siphon', 'cp-fall', 'cp-zenith']) {
+      const here = tipsFor(12, ['heatblast'], cp);
+      expect(here.length, cp).toBeGreaterThanOrEqual(2);
+      // Only the stage's own: no tip about human Ben or a form the stage doesn't hold.
+      for (const t of here) expect(t.checkpoints, t.text).toContain(cp);
+    }
+  });
+
+  it("a stage's tips never show anywhere else, and a checkpoint with none gets the chapter's", () => {
+    const zenith = GAME_OVER_TIPS.filter((t) => t.checkpoints?.includes('cp-zenith'));
+    for (const cp of [null, 'cp-siege', 'cp-spine', 'cp-siphon']) for (const t of zenith) expect(tipsFor(12, [], cp)).not.toContain(t);
+    expect(tipsFor(12, [], 'cp-spine')).toEqual(tipsFor(12, []));
+  });
+
   it('tips only reach the chapters they name', () => {
     const striker = GAME_OVER_TIPS.find((t) => t.text.startsWith('STRIKERS'))!;
     expect(tipsFor(3, ['heatblast', 'stinkfly'])).not.toContain(striker);
