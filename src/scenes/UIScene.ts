@@ -29,6 +29,7 @@ import { achievementById } from '../systems/Achievements';
 import { GwenHud } from '../ui/GwenHud';
 import { Whisper } from '../ui/Whisper';
 import { CountdownHud } from '../ui/CountdownHud';
+import { DIAL_UI } from '../config/ui';
 import { whisper as whisperSound } from '../aliens/ghostfreak/audio';
 import { CardReveal } from '../ui/CardReveal';
 
@@ -218,7 +219,15 @@ export class UIScene extends Phaser.Scene {
     on('hud:dialogClear', () => this.dialog.clear(), this);
     on('hud:still', (p) => (p.key ? this.feed.show(p.key) : this.feed.hide()), this);
     on('hud:dialogFill', () => this.dialog.fill(), this);
-    on('hud:countdown', (p) => this.countdown.set(p.text, p.warn, p.pulse), this);
+    on(
+      'hud:countdown',
+      (p) => {
+        this.countdown.set(p.text, p.warn, p.pulse);
+        // The row of aliens flashes at the countdown line's height: it drops under the line while the line is up.
+        this.dial.setCarouselDrop(p.text !== null ? DIAL_UI.carouselUnderCountdown : 0);
+      },
+      this,
+    );
     on('hud:whisper', (p) => {
       this.whisper.show(p.text, p.color);
       playSfx(whisperSound, 0.7);

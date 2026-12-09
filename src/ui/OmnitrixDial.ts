@@ -45,6 +45,8 @@ export class OmnitrixDial {
   private readonly carouselName: Phaser.GameObjects.BitmapText;
   private carouselLeft = 0;
   private carouselKey = '';
+  /** How far the row of aliens drops (px) to clear a line under the dial (Act 4's countdown). */
+  private carouselDrop = 0;
   private tick: OmnitrixTick | null = null;
   private shakeLeft = 0;
   private popTween: Phaser.Tweens.Tween | null = null;
@@ -90,6 +92,13 @@ export class OmnitrixDial {
   setX(x: number): void {
     this.x = x;
     this.root.setX(x);
+  }
+
+  /** Drops the row of aliens `px` lower (0: its own place), so a line under the dial stays readable when it flashes. */
+  setCarouselDrop(px: number): void {
+    if (px === this.carouselDrop) return;
+    this.carousel.y += px - this.carouselDrop;
+    this.carouselDrop = px;
   }
 
   setTick(t: OmnitrixTick): void {
@@ -143,7 +152,7 @@ export class OmnitrixDial {
     const span = (list.length - 1) * DIAL_UI.carouselSpacing;
     // Never past the left screen edge (the dial sits 30 px in from it).
     const cx = Math.max(this.x, this.x - 20 + span / 2);
-    this.carousel.setPosition(cx, this.y + DIAL_UI.carouselY);
+    this.carousel.setPosition(cx, this.y + DIAL_UI.carouselY + this.carouselDrop);
     list.forEach((id, i) => {
       const img = this.carouselIcons[i];
       const selected = id === selectedId;

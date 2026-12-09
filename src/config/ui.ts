@@ -6,6 +6,8 @@ export const DIAL_UI = {
   carouselNameY: 10,
   carouselMs: 1400,
   carouselFadeMs: 300,
+  /** While Act 4's countdown line is up under the dial (at the row's own height), the row drops this far below it. */
+  carouselUnderCountdown: 18,
 } as const;
 
 /** Alien name slam timings: full transformations and quicker mid-fight swaps. */
