@@ -185,6 +185,17 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 | N1 | major | Chapter 9's DEEP DIVE, Chapter 11's THE CROSSING | A ride's hits never cost a heart (the flash, the shake and the sound play; the health doesn't move), so neither ride can be lost | Both rides hold the controls, and `Player.takeDamage` returns no damage while a story holds them (added for cutscenes before these rides) | **Needs your decision:** the fix is one line in each (`player.rideHit` instead of `takeDamage`, as THE RUN does), but it makes two shipped chapters harder, and a death mid-ride retries from its checkpoint. Not changed in the Chapter 12 session. |
 | N2 | critical | Any chapter: a form's name banner replaced mid-flight (Stinkfly's buzz-in, found by the fuzz at Chapter 11's LIGHTS OUT) | A page error (`Cannot read properties of null (reading 'scaleX')`) stopped the game loop: the world froze for good | Four banner styles animate a plain object and touch the banner's parts on every step; a newer banner destroys the old one, but those tweens ran on, and Stinkfly's read the destroyed title's width | **Fixed:** each of those steps returns once its banner is gone (Stinkfly's still clears its trail). QA now keeps a page error's first stack frames. |
 
+## Chapter 12 review
+
+A pass over the released Chapter 12: the level checked against the design's rules, every checkpoint played headless by a bot from its start to the next, and the full QA sweep. Record: [history/chapter-12-review.md](history/chapter-12-review.md).
+
+| # | Severity | Where | Bug | Cause | Status |
+|---|---|---|---|---|---|
+| N3 | major | NIGHTFALL's last stage, ZENITH (Chapter 12), and LONGWATCH's THE TURNING (Chapter 11) | The drag on Ben changed with the screen's refresh rate. The siphon's tether ran away even at 60 Hz (about 380 px in a second standing, for a pull of 70 px/s) and over half as hard again at 120 Hz; the ring carried a standing Ben at about half its speed at 60 Hz, twice that at 144 Hz, and nearly pinned him walking against it | Both added a kick to his speed every frame (`setVelocityX(vx + pull)`). His motor keeps his speed between frames, so the kicks built up, more of them on a faster screen | **Fixed:** `Player.carry(dx)` moves him by the drag's speed times the frame time, on top of what his feet do. Tether: 70 px/s standing, stops at the chest, and he can still walk away (slowly). Ring: 52 px/s standing (its documented speed), about 80 px/s walking against it. `tests/pullDrift.test.ts` plays both at 30 to 144 Hz; a source rule bans a velocity kick without the frame time in level and boss code |
+| N4 | major | Chapter 12's Game Over screen | The chapter had no tips of its own: dying anywhere in it, the boss's stages too, showed the general tips (never IRONCROWN, the red lines, the tether or NOVA) | The chapter shipped without entries in `ui/gameOverTips.ts` | **Fixed:** 14 tips; the three boss stages each get their own set (a tip can name checkpoints, and a death there picks from those) |
+| N5 | minor | The HUD in Chapters 11 and 12, while the countdown shows | Turning the dial put the alien carousel on the countdown's line: the forms' names covered SELF-DESTRUCT and HOLD THEM | The carousel sits 46 px under the dial, the countdown 78 px from the top: the same row | **Fixed:** while a countdown shows, the carousel drops 18 px under it (`DIAL_UI.carouselUnderCountdown`) |
+| N6 | minor | Chapter 12's achievements | FULL DIAL (every form and ZENITH in one run, listed in GAME_DESIGN.md) was never built | Left out when the chapter was built | **Fixed:** RunStats keeps the forms used in a run (kept through retries and resumes); the achievement fires on the last one |
+
 ## Needs your decision
 
 | # | Where | Question |
@@ -197,7 +208,8 @@ Every form's moves, the Omnitrix and the forms' promises, checked against each o
 - `tests/strings.test.ts`: every player-facing string uses only glyphs the pixel font has, only known control tokens, the house spelling of every name and word, no doubled words, and no raw key names outside screens that pick them by input mode.
 - `tests/save.test.ts` ("save safety"): unreadable saves are kept, another tab's save is re-read, the three files stay apart.
 - `tests/textfit.test.ts`: every dialogue line fits the dialogue box, every Game Over tip fits two lines on the narrowest screen, control labels fit one-line prompts.
-- `tests/gameOverTips.test.ts`: every chapter has tips with nothing on the dial, a tip naming an alien waits for it, tips stay in their chapters.
+- `tests/gameOverTips.test.ts`: every chapter has tips with nothing on the dial, a tip naming an alien waits for it, tips stay in their chapters, and a stage's tips stay at its checkpoints.
+- `tests/pullDrift.test.ts` (N3): a drag on Ben carries him the same distance at 30, 60, 90, 120 and 144 Hz. `tests/sourceRules.test.ts` fails on `setVelocityX(x.vx + ...)` without the frame time in level or boss code.
 - `tests/pickups.test.ts`: every Mr. Smoothy cup in Chapters 1-4 is in reach of a form the chapter has.
 - `tests/music.test.ts`: after a stalled timer the music skips what it missed instead of playing it all at once.
 - `tests/spawns.test.ts`: no checkpoint of Chapters 1-4 spawns Ben inside a cart, lift, shutter, hidden door or vines.

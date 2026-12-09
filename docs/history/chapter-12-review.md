@@ -1,0 +1,59 @@
+# Chapter 12 review (after its release)
+
+The owner asked for Chapter 12's bugs and UI issues to be fixed, and for a verdict: is the chapter good enough, does it follow the game's rules for clearing a level, and does it keep play interesting while doing so. Fixes only, inside the chapter's scope: no new art, no rebalancing beyond what a bug forced. The bugs are in `BUGS.md` ("Chapter 12 review", N3-N6), the decisions in `DECISIONS.md` ("Chapter 12 review").
+
+## How it was checked
+
+- **Against the design.** The level (`levels/chapter12.ts`), its config, the set pieces, the fleet's brains, IRONCROWN and the boss, read against GAME_DESIGN.md's Chapter 12 section and the rules every chapter follows (checkpoints per difficulty, cards gated by forms, human Ben can always clear the level, boss tells, retries at a stage).
+- **Played headless.** A bot started at each of the six checkpoints and walked, fought and jumped to the next with long key holds (the headless build runs at about 14 FPS). Where it couldn't make a climb it was nudged forward and the nudge was logged. Every run reached the next checkpoint or the boss hall with no page errors. The nudges were all at climbs a scripted walker can't time (the toppled tower, the lift housing, the duct, the bulkhead) or at IRONCROWN's door, where the bot didn't wait for him. A hand check of each of those climbs, holding jump fully, cleared it: the pod crater looked like a trap at first, but a full jump rises 3.58 tiles and gets out.
+- **The QA sweep** (`npm run qa -- --fuzz`): screenshots and text checks at three screen sizes, random play at every checkpoint, and the boss pass, which knocked NIGHTFALL through its three stages to defeat.
+- **The drags** were simulated at 30, 60, 90, 120 and 144 Hz once reading the tether's code raised the question (`tests/pullDrift.test.ts`).
+
+## Verdict
+
+**It follows the rules for clearing a level.**
+- Every checkpoint and the boss can be reached by human Ben alone (the unit tests walk the reachability model from each checkpoint).
+- The checkpoints match the design. SIEGE, HANGAR, THE RUN and NIGHTFALL are on every difficulty, THE GATES and THE SPINE on Easy and Normal, and the boss's three stages each restart at their own checkpoint.
+- Boss tells last at least 0.9 s on every difficulty.
+- The first two stages take any form. The third is ZENITH's, and the watch lends it.
+- No card blocks the way: each of the seven sits off the main route behind a different key: a smash (the tower), Upgrade (the lift), the ride's gold ring, Grey Matter (the duct), IRONCROWN's shield vault (or a flier), Bramble's ring (the reactor) and Ricochet (the bulkhead).
+
+**It keeps play interesting.** The chapter changes what Ben is doing every minute or two:
+- the siege on foot under the dimming star;
+- the hangar;
+- THE RUN as a ride;
+- the flagship's corridors, with IRONCROWN as a second fighter. TEAM-UP! rewards hitting what he hits, his shield wall and shield vault are moves only he has, and he forces the doors;
+- three different boss stages, the last one as a giant.
+
+The countdown (HOLD THEM) keeps the pressure on without ever ending a run. Six of the cards each need a different form or IRONCROWN (the seventh is the ride's gold ring), so a full clear uses most of the dial, and FULL DIAL (now built) rewards that.
+
+**Where it falls short of the design, by choice:**
+- The swim card in the coolant pool was cut.
+- The SHIELD VAULT gates one card, not two.
+
+Both were decisions in the build (`history/milestone-4-part-11-chapter-12.md`). FULL DIAL was simply missing and is now built (N6).
+
+## What was fixed
+
+- **N3, the drags (major).** NIGHTFALL's siphon tether (in the last stage, ZENITH) and Chapter 11's turning ring pushed Ben by adding to his speed every frame. His motor keeps that speed between frames, so the push piled up: the tether ran away (about 380 px in a second, for a 70 px/s pull) and both got harder on faster screens. Both now carry him at their own speed (`Player.carry`), the same at any refresh rate. Feel at 60 Hz:
+  - The tether draws ZENITH in steadily, and he can walk away from it slowly. Tearing free is still the answer.
+  - The ring carries a standing Ben at 52 px/s (was about 26). Walking against it he still makes about 80 px/s instead of being nearly pinned.
+- **N4, Game Over tips (major).** Chapter 12 had none of its own. It now has 14: five for the whole chapter (the troopers' red lines, the rally ring, the pods, the siphon lenses, TEAM-UP!) and a set for each boss stage. Tips can now be tied to checkpoints, so the tips about the tether and NOVA only show after a death in ZENITH's stage.
+- **N5, the HUD (minor).** Turning the dial while a countdown shows (Chapters 11 and 12) put the alien carousel on the countdown's line. The carousel now drops under it.
+- **N6, FULL DIAL (minor).** Built: every form on the run's dial plus ZENITH, in one run. The forms used are kept in RunStats, so a retry or a resume doesn't wipe them.
+
+## Notes for the owner (not changed)
+
+- **N1** still waits for your call: the older rides' hits never cost a heart.
+- **Game Over tips:** Chapters 6, 7, 8 and 11 have none of their own (they show the general ones). Worth a pass like Chapter 12's.
+- **A name clash:** the results screen's BEST TAG TEAM stat (the combo counter, every chapter) and Chapter 12's TAG TEAM achievement (team-ups with IRONCROWN) are different things with one name.
+- **The reactor hall's floor** reads very dark in screenshots. It is playable; a lighter floor would read better.
+- **Chapter 3's hornets** add a random jitter every frame (`hornet.ts`), so they shake more on a faster screen. Cosmetic.
+
+## How to test it
+
+- The tether: `/?level=ch12&start=cp-zenith`. Let the siphon's tether catch ZENITH: he slides toward the chest steadily, and tapping J tears him free. Walking away while caught works, slowly.
+- The ring: `/?level=ch11&start=cp-turning`. Stand still and the ring carries Ben along. Walk against it and he still makes headway.
+- The HUD: `/?level=ch12&start=cp-siege`, then turn the dial while HOLD THEM shows. The carousel sits under the countdown.
+- The tips: die at `cp-siphon`, `cp-fall` and `cp-zenith`. Each shows its own stage's tips; anywhere else in the chapter, the five general ones.
+- `npm test` covers the drags (`pullDrift`), the tips (`gameOverTips`) and RunStats' forms (`difficulty`).
