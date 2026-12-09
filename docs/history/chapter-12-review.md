@@ -69,7 +69,12 @@ The owner asked for the first four notes above to be fixed (BUGS.md N1, N7-N10).
 
 - `npm run typecheck`, `npm run build` and `npm test` (765 tests) pass.
 - `npm run qa -- --fuzz` passes: no page errors and no text issues at three screen sizes. The fuzz ran 131 checkpoints and boss fights, all twelve bosses knocked through their phases to defeat, with 0 failures.
-- `npm run bench` did not finish. The container restarted during the first run, and the second hit the session's two-hour limit for a background job after the QA sweep. The rows that did finish (Chapters 1 to 3, first round of two) were within the usual run-to-run spread, either way. None of this pass's changes runs in those chapters: the carry runs only during Chapter 11's ring and Chapter 12's tether, and the carousel moves only when a countdown starts or stops. Run `npm run bench` on its own before merging.
+- `npm run bench` did not finish in the first pass. The container restarted during the first run, and the second hit the session's two-hour limit for a background job after the QA sweep. The rows that did finish (Chapters 1 to 3, first round of two) were within the usual run-to-run spread, either way.
+
+After the four notes were fixed (run apart, so neither hit the two-hour limit):
+
+- `npm run typecheck`, `npm run build` and `npm test` (767 tests) pass.
+- `npm run bench`, the whole branch against main (1376922): the full run (two rounds) flagged seven scenarios: ch1-forest and ch2-convoy (p95), ch3-blackout (mean +40%), ch10-bailey and ch11-crossing (p99), ch11-lightsout (p95, p99) and the stress test's longest GC pause. About half of all scenarios ran faster than main (ch4-kevin -16.6%, ch10-bailey -14.3%, ch6-hex -11.9%), and none of the branch's changes adds work to a frame in Chapters 1 to 3 or 10. Rerun alone over four rounds, as `docs/PERFORMANCE.md` says (`--only=... --rounds=4`): **no regression against main, and no leaks**. ch1-forest -12.2%, ch2-convoy +5.4%, ch3-blackout +7.3%, ch10-bailey -1.3%, ch11-crossing +6.6%, ch11-lightsout +4.7%, stress +0.7%. Leak check (full run) flat over seven cycles: 64 listeners, 429 textures, no held sounds, heap 16.8 to 18.7 MB.
 
 ## How to test it
 
