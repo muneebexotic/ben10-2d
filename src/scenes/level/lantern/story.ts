@@ -265,7 +265,9 @@ class BossLink implements SetPiece {
       this.world.setDark(env.dark);
       kit.setDarkness(env.dark ? { fromX: this.arena.from * TILE, toX: this.arena.to * TILE } : null);
     }
-    if (env.drift !== 0 && p.grounded && !p.dead) p.setVelocityX(p.vx + env.drift * 0.5);
+    // The ring carries him at `drift` px/s while he stands on it, on top of his own feet (a carry, not a kick to his
+    // speed: his motor kept a kick and built on it, so the drift grew with the refresh rate).
+    if (env.drift !== 0 && p.grounded && !p.dead) p.carry((env.drift * dtMs) / 1000);
     this.roller.update(dtMs);
     if (env.down && this.stage !== 99) {
       if (this.darkFrom >= 0 && kit.runStats().damageTaken === this.darkFrom) kit.achievement('lights-out');

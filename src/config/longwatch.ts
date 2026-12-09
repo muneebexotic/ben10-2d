@@ -34,7 +34,10 @@ export const LONGWATCH = {
   /** After this many sweeps the lamp overheats: white-hot and open for a while. */
   overheatAfter: 3,
   overheatMs: 3200,
-  /** THE TURNING: the ring rolls under Ben, one way then the other (px/s), and tinkers drop in. */
+  /**
+   * THE TURNING: the ring rolls under Ben, one way then the other, carrying him `drift` px/s while he stands on it
+   * (on top of his own feet: against it he walks slower, with it faster), and tinkers drop in.
+   */
   turning: { drift: 52, flipMs: 7000, addsEvery: 9000, maxAdds: 3 },
   /** The move lists per stage, in order (they loop). */
   moves: {

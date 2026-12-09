@@ -42,6 +42,22 @@ describe('source rules', () => {
     expect(bad).toEqual([]);
   });
 
+  it("set pieces and bosses drag Ben with `carry`, never a kick added to his speed every frame", () => {
+    // Ben's motor keeps his speed from frame to frame and eases it toward the stick, so a kick added every frame
+    // builds up: NIGHTFALL's siphon tether ran away at 60 Hz and dragged twice as hard at 120 Hz, and LONGWATCH's
+    // turning ring did the same past 60 Hz. `player.carry(px)` moves him without touching his speed. A push that
+    // scales with the frame's length (`dt`) is an acceleration, the same at any rate (Chapter 8's spinning drum).
+    const KICK = /setVelocityX\(\s*\w+\.vx\s*[+-](?!.*\bdt)/;
+    const bad: string[] = [];
+    for (const [file, text] of Object.entries(SOURCES)) {
+      if (!/\/src\/(scenes\/level|entities\/bosses)\//.test(file)) continue;
+      text.split('\n').forEach((line, i) => {
+        if (KICK.test(line)) bad.push(`${file}:${i + 1}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('scene event listeners are removed when the scene shuts down', () => {
     // Phaser keeps a scene's `events` listeners when the scene stops and starts again, so a listener added in
     // create() piles up: one more per pause, per visit to Settings or the title (Settings ran its bar redraw

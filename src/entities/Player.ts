@@ -401,6 +401,15 @@ export class Player implements PlayerHandle {
     return this.hp - before;
   }
 
+  /**
+   * An outside drag (a tether, a floor turning under him) moves him `dx` px this frame without touching his speed,
+   * so his motor never feels it and the drag is the same at any refresh rate. Walls still stop him.
+   */
+  carry(dx: number): void {
+    if (this.dead || dx === 0) return;
+    this.zone.x += dx;
+  }
+
   teleport(x: number, feetY: number): void {
     this.body.reset(x, feetY - this.body.height / 2);
     this.lastSafe.x = x;

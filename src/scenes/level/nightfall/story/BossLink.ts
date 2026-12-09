@@ -62,11 +62,13 @@ export class BossLink implements SetPiece {
       this.paid = true;
       this.kit.achievement('kaiju');
     }
-    // The tether drags Ben toward the chest, on top of whatever his own feet do (as Chapter 11's ring drift).
+    // The tether drags Ben toward the chest at `pull` px/s, on top of whatever his own feet do (as Chapter 11's
+    // turning ring), and stops him there. A carry, not a kick to his speed: his motor would keep a kick and build on it
+    // every frame, so the drag grew with the refresh rate (and ran away at 60 Hz).
     const p = this.kit.player;
     if (boss.pull > 0 && !p.dead) {
-      const dir = boss.pullX < p.x ? -1 : 1;
-      p.setVelocityX(p.vx + dir * boss.pull * 0.5);
+      const gap = boss.pullX - p.x;
+      p.carry(Math.sign(gap) * Math.min(Math.abs(gap), (boss.pull * dt) / 1000));
     }
   }
 
