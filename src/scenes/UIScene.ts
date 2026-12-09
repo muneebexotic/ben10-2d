@@ -173,7 +173,12 @@ export class UIScene extends Phaser.Scene {
       if (p.delta < 0) shakeCamera(this.cameras.main, 120, 0.004);
     }, this);
     on('player:formHealth', (p) => this.health.setForm(p.hp, p.max, p.visible, p.delta, getForm(p.formId).theme), this);
-    on('player:died', () => (this.dead = true), this);
+    on('player:died', () => {
+      this.dead = true;
+      // A hint left up would sit under Game Over's own tip (its timer stops with the level). A retry restarts the
+      // level, and Training's respawn shows its prompt again.
+      this.prompts.clearAll();
+    }, this);
     on('hud:reset', () => {
       this.countdown.set(null, 0, false);
       this.dead = false;

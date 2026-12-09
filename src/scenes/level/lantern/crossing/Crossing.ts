@@ -81,7 +81,7 @@ export class Crossing implements StoryIntro {
     for (const e of this.events) {
       switch (e.type) {
         case 'hit': {
-          const outcome = p.takeDamage(C.damage, p.x);
+          const outcome = p.rideHit(C.damage);
           kit.onPlayerHurt(outcome);
           kit.fx.shake(0.008, 220);
           playSfx(LANTERN_SFX.clang, 0.9, 0.6);

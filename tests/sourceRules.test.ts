@@ -58,6 +58,17 @@ describe('source rules', () => {
     expect(bad).toEqual([]);
   });
 
+  it("the rides hurt Ben with `rideHit`: a plain hit is swallowed while they hold the controls (BUGS.md N1)", () => {
+    const RIDES = ['story/bounty/MineDive.ts', 'lantern/crossing/Crossing.ts', 'nightfall/run/RunRide.ts'];
+    for (const ride of RIDES) {
+      const entry = Object.entries(SOURCES).find(([file]) => file.endsWith(`/src/scenes/level/${ride}`));
+      expect(entry, ride).toBeDefined();
+      const text = entry![1];
+      expect(text, ride).toMatch(/\.rideHit\(/);
+      expect(text, ride).not.toMatch(/\.takeDamage\(/);
+    }
+  });
+
   it('scene event listeners are removed when the scene shuts down', () => {
     // Phaser keeps a scene's `events` listeners when the scene stops and starts again, so a listener added in
     // create() piles up: one more per pause, per visit to Settings or the title (Settings ran its bar redraw

@@ -143,7 +143,8 @@ export class MineDive implements SetPiece {
         this.render();
         return;
       case 'ride':
-        this.updateRide(dtMs, controls);
+        // A hit that ends Ben ends the ride where it is (the retry starts at the station, cp-dive).
+        if (!p.dead) this.updateRide(dtMs, controls);
         this.render();
         return;
       case 'outro':
@@ -486,10 +487,9 @@ export class MineDive implements SetPiece {
     this.hits++;
     this.flash = 1;
     this.shake = 10;
-    kit.fx.hitStop(60);
-    playSfx('hurt', 1);
-    const p = kit.player;
-    const outcome = p.takeDamage(DIVE.damage[kind], p.x - 10, 'contact');
+    // Ben is parked out of sight with the controls held, so the hit goes in as a ride's hit (a plain one would be
+    // swallowed by the hold; BUGS.md N1). It brings its own hit-stop and hurt sound.
+    const outcome = kit.player.rideHit(DIVE.damage[kind]);
     kit.onPlayerHurt(outcome);
   }
 
