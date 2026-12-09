@@ -50,6 +50,12 @@ Both were decisions in the build (`history/milestone-4-part-11-chapter-12.md`). 
 - **The reactor hall's floor** reads very dark in screenshots. It is playable; a lighter floor would read better.
 - **Chapter 3's hornets** add a random jitter every frame (`hornet.ts`), so they shake more on a faster screen. Cosmetic.
 
+## Checks
+
+- `npm run typecheck`, `npm run build` and `npm test` (765 tests) pass.
+- `npm run qa -- --fuzz` passes: no page errors and no text issues at three screen sizes. The fuzz ran 131 checkpoints and boss fights, all twelve bosses knocked through their phases to defeat, with 0 failures.
+- `npm run bench` did not finish. The container restarted during the first run, and the second hit the session's two-hour limit for a background job after the QA sweep. The rows that did finish (Chapters 1 to 3, first round of two) were within the usual run-to-run spread, either way. None of this pass's changes runs in those chapters: the carry runs only during Chapter 11's ring and Chapter 12's tether, and the carousel moves only when a countdown starts or stops. Run `npm run bench` on its own before merging.
+
 ## How to test it
 
 - The tether: `/?level=ch12&start=cp-zenith`. Let the siphon's tether catch ZENITH: he slides toward the chest steadily, and tapping J tears him free. Walking away while caught works, slowly.
