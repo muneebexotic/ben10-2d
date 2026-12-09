@@ -42,13 +42,28 @@ Both were decisions in the build (`history/milestone-4-part-11-chapter-12.md`). 
 - **N5, the HUD (minor).** Turning the dial while a countdown shows (Chapters 11 and 12) put the alien carousel on the countdown's line. The carousel now drops under it.
 - **N6, FULL DIAL (minor).** Built: every form on the run's dial plus ZENITH, in one run. The forms used are kept in RunStats, so a retry or a resume doesn't wipe them.
 
-## Notes for the owner (not changed)
+## Notes for the owner (all but the hornets fixed next, below)
 
 - **N1** still waits for your call: the older rides' hits never cost a heart.
 - **Game Over tips:** Chapters 6, 7, 8 and 11 have none of their own (they show the general ones). Worth a pass like Chapter 12's.
 - **A name clash:** the results screen's BEST TAG TEAM stat (the combo counter, every chapter) and Chapter 12's TAG TEAM achievement (team-ups with IRONCROWN) are different things with one name.
 - **The reactor hall's floor** reads very dark in screenshots. It is playable; a lighter floor would read better.
 - **Chapter 3's hornets** add a random jitter every frame (`hornet.ts`), so they shake more on a faster screen. Cosmetic.
+
+## Then: the four notes, fixed
+
+The owner asked for the first four notes above to be fixed (BUGS.md N1, N7-N10).
+
+- **The older rides' hits (N1).** Chapter 5's ore cart ride (THE DEEP DIVE; BUGS.md had it as Chapter 9) and Chapter 11's THE CROSSING now hurt Ben through `rideHit`, as THE RUN does.
+  - Played headless with no input. THE CROSSING took Ben from 5 hearts to Game Over in about 40 s of play. RETRY restarted the ride at full hearts with its 3D view running.
+  - The cart ride did the same, and RETRY put Ben back at the station, before the cart.
+  - The Game Over screen draws over both rides' 3D views.
+  - The cart ride now stops where it is once Ben is down, so it can't carry on to the cavern's checkpoint behind him.
+  - The cart's own hit-stop and hurt sound went, since the hit brings its own.
+- **Hints over Game Over (N10).** Found during that test: the cart's control hint stayed on the HUD under Game Over's tip, because hints clear on a timer that stops with the level. The HUD now clears its hints when Ben dies.
+- **Game Over tips (N7).** Chapters 6, 7, 8 and 11 have tips about their own enemies' tells and answers. Each boss stage has its own set: HEX AND CHARMCASTER at the tower top, DEEPMAW's LIGHTS OUT, DRY DOCK and MAELSTROM, CACKLEJACK's BIG TOP, HIGH WIRE and BIG HEAD, and LONGWATCH's three stages with THE HEART. THE CROSSING and the cart ride have sets too. Every tip was checked against the enemy's or boss's code, and they use the names the screen shows.
+- **OATH KEPT (N8).** Chapter 12's TAG TEAM achievement is renamed. The combo's TAG TEAM! (and BEST TAG TEAM on the results screen) stay as they are in every chapter. The save id is unchanged.
+- **NIGHTFALL's floor (N9).** It wasn't only the reactor hall: the whole interior's floor was near black. The plating's front and the light from below are lighter now, checked in screenshots of the bay, the corridors, the reactor hall and the boss hall.
 
 ## Checks
 
@@ -62,4 +77,6 @@ Both were decisions in the build (`history/milestone-4-part-11-chapter-12.md`). 
 - The ring: `/?level=ch11&start=cp-turning`. Stand still and the ring carries Ben along. Walk against it and he still makes headway.
 - The HUD: `/?level=ch12&start=cp-siege`, then turn the dial while HOLD THEM shows. The carousel sits under the countdown.
 - The tips: die at `cp-siphon`, `cp-fall` and `cp-zenith`. Each shows its own stage's tips; anywhere else in the chapter, the five general ones.
-- `npm test` covers the drags (`pullDrift`), the tips (`gameOverTips`) and RunStats' forms (`difficulty`).
+- The rides: `/?level=ch5&start=cp-dive` and `/?level=ch11&start=cp-crossing`. Let the obstacles hit: hearts drop, Game Over shows the ride's tips, and RETRY starts the ride again.
+- The floor: `/?level=ch12&start=cp-spine`, then walk right into the reactor hall.
+- `npm test` covers the drags (`pullDrift`), the tips (`gameOverTips`, now every chapter and stage), RunStats' forms (`difficulty`) and the rides' hits (`sourceRules`).
