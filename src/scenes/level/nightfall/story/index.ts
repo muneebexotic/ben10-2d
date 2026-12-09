@@ -4,7 +4,9 @@ import type { SetPiece, StoryKit } from '../../story/StoryKit';
 import type { UnlockBeat } from '../../story/UnlockBeat';
 import { MusicZones } from '../../lantern/story';
 import { IroncrownAlly } from '../ally/IroncrownAlly';
-import { CH12_GOALS } from '../../../../config/nightfall';
+import { allAliens } from '../../../../aliens/registry';
+import { CH12_GOALS, CH12_ZENITH } from '../../../../config/nightfall';
+import { EventBus } from '../../../../systems/EventBus';
 import { CH12_TEAMUP } from '../lines';
 import { NightfallSystems } from '../NightfallSystems';
 import type { NightfallView } from '../world/view';
@@ -50,6 +52,19 @@ export function buildNightfallStory(world: NightfallView) {
         kit.dialogue.play(CH12_TEAMUP, { skippable: true });
       },
     });
+    // FULL DIAL: every form on this run's dial, and ZENITH, at least once (kept in the run's stats, so a checkpoint
+    // retry or a resume keeps what's done).
+    const fullDial = [...allAliens().filter((a) => kit.hasAlien(a.id)).map((a) => a.id), CH12_ZENITH.form];
+    EventBus.on(
+      'alien:transformed',
+      (e) => {
+        const used = kit.runStats().formsUsed;
+        if (used.includes(e.alienId)) return;
+        used.push(e.alienId);
+        if (fullDial.every((id) => used.includes(id))) kit.achievement('full-dial');
+      },
+      kit.scene,
+    );
     const intro = fresh ? new ColdOpen(kit, systems, world) : null;
     const music = new MusicZones(kit, [
       { x: 0, track: 'mine' },

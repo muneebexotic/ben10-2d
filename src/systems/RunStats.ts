@@ -49,6 +49,8 @@ export interface RunStats {
   takedowns: number;
   /** The SHADOW RUN: the run clock when Ben took the Starglass with no alarm on a full run (null otherwise). */
   shadowMs: number | null;
+  /** Every form Ben has taken this run, once each (Chapter 12's FULL DIAL). */
+  formsUsed: string[];
 }
 
 export interface RankResult {
@@ -82,6 +84,7 @@ export function createRunStats(totalCards: number, fullRun = true, difficulty: D
     alarms: 0,
     takedowns: 0,
     shadowMs: null,
+    formsUsed: [],
   };
 }
 
@@ -116,6 +119,7 @@ export function sanitizeRunStats(raw: unknown): RunStats | null {
     alarms: n(r.alarms),
     takedowns: n(r.takedowns),
     shadowMs: typeof r.shadowMs === 'number' && Number.isFinite(r.shadowMs) && r.shadowMs >= 0 ? r.shadowMs : null,
+    formsUsed: Array.isArray(r.formsUsed) ? [...new Set(r.formsUsed.filter((f): f is string => typeof f === 'string'))] : [],
   };
 }
 
@@ -134,7 +138,7 @@ function sanitizeSplits(raw: unknown): RunSplit[] {
 }
 
 export function cloneRunStats(stats: RunStats): RunStats {
-  return { ...stats, cardsFound: [...stats.cardsFound], splits: stats.splits.map((s) => ({ ...s })) };
+  return { ...stats, cardsFound: [...stats.cardsFound], splits: stats.splits.map((s) => ({ ...s })), formsUsed: [...stats.formsUsed] };
 }
 
 /** `parTimeMs`: the chapter's par (longer chapters get a longer one). */

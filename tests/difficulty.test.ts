@@ -5,7 +5,7 @@ import { misfireAllowed } from '../src/systems/MisfireRules';
 import { checkpointsFor } from '../src/levels/checkpoints';
 import { CHAPTER_1 } from '../src/levels/chapter1';
 import { STORY_LEVELS } from './support/levels';
-import { createRunStats, sanitizeRunStats } from '../src/systems/RunStats';
+import { cloneRunStats, createRunStats, sanitizeRunStats } from '../src/systems/RunStats';
 
 describe('difficulty presets', () => {
   it('match the design table', () => {
@@ -103,6 +103,16 @@ describe('run stats from a save', () => {
     expect(sanitizeRunStats({ timeMs: 5, deaths: -3, difficulty: 'nope', cardsFound: ['x', 2] })).toMatchObject({ timeMs: 5, deaths: 0, difficulty: 'normal', cardsFound: ['x'], misfires: 0 });
     expect(sanitizeRunStats({ deaths: 1 })).toBeNull();
     expect(sanitizeRunStats(null)).toBeNull();
+  });
+
+  it("keeps the forms used this run (Chapter 12's FULL DIAL), once each; an older save has none", () => {
+    const stats = { ...createRunStats(7), timeMs: 10, formsUsed: ['heatblast', 'zenith'] };
+    expect(sanitizeRunStats(JSON.parse(JSON.stringify(stats)))).toEqual(stats);
+    expect(sanitizeRunStats({ timeMs: 5, formsUsed: ['xlr8', 3, 'xlr8', 'bramble'] })?.formsUsed).toEqual(['xlr8', 'bramble']);
+    expect(sanitizeRunStats({ timeMs: 5 })?.formsUsed).toEqual([]);
+    const copy = cloneRunStats(stats);
+    copy.formsUsed.push('ricochet');
+    expect(stats.formsUsed).toEqual(['heatblast', 'zenith']);
   });
 });
 

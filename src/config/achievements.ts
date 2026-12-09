@@ -100,6 +100,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'tag-team', title: 'TAG TEAM', text: 'LAND 25 TEAM-UPS WITH IRONCROWN IN ONE RUN', icon: 'heart' },
   { id: 'blackout', title: 'BLACKOUT', text: "OPEN ALL THREE OF NIGHTFALL'S SHUTTERS", icon: 'star' },
   { id: 'kaiju', title: 'KAIJU', text: "ZENITH'S STAGE WITHOUT ITS CORE BREAKING", icon: 'boss' },
+  { id: 'full-dial', title: 'FULL DIAL', text: 'EVERY FORM ON THE DIAL, AND ZENITH, IN ONE RUN OF NIGHTFALL', icon: 'omnitrix' },
 ];
 
 /** Thrown enemies that bowl over this many in one throw: STEE-RIKE! */
