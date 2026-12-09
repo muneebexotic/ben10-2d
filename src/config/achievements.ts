@@ -97,7 +97,8 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { id: 'five-in-a-room', title: 'FIVE IN A ROOM', text: 'BE FIVE DIFFERENT FORMS IN ONE ROOM OF THE HEART', icon: 'omnitrix' },
   { id: 'lights-out', title: 'LIGHTS OUT', text: "LONGWATCH'S LAST STAGE WITHOUT TAKING A HIT", icon: 'boss' },
   // Chapter 12 (Nightfall).
-  { id: 'tag-team', title: 'TAG TEAM', text: 'LAND 25 TEAM-UPS WITH IRONCROWN IN ONE RUN', icon: 'heart' },
+  // Id kept from when it was called TAG TEAM (saves hold it); renamed so it can't be confused with the combo's TAG TEAM!.
+  { id: 'tag-team', title: 'OATH KEPT', text: 'LAND 25 TEAM-UPS WITH IRONCROWN IN ONE RUN', icon: 'heart' },
   { id: 'blackout', title: 'BLACKOUT', text: "OPEN ALL THREE OF NIGHTFALL'S SHUTTERS", icon: 'star' },
   { id: 'kaiju', title: 'KAIJU', text: "ZENITH'S STAGE WITHOUT ITS CORE BREAKING", icon: 'boss' },
   { id: 'full-dial', title: 'FULL DIAL', text: 'EVERY FORM ON THE DIAL, AND ZENITH, IN ONE RUN OF NIGHTFALL', icon: 'omnitrix' },

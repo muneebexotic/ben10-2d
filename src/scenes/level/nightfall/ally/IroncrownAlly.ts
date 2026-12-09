@@ -23,7 +23,7 @@ import { TeamUp } from './TeamUp';
 export type AllyState = 'away' | 'scripted' | 'follow' | 'swing' | 'wall' | 'vault' | 'leap' | 'down' | 'force';
 
 export interface AllyHooks {
-  /** A TEAM-UP! landed (TAG TEAM). */
+  /** A TEAM-UP! landed (OATH KEPT counts them). */
   onTeamUp(): void;
 }
 

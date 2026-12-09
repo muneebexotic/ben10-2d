@@ -21,7 +21,7 @@ export class TeamUp {
   private readonly off: () => void;
   /** The shared blow is landing (its own hit must not count as a new mark). */
   private landing = false;
-  /** TEAM-UP!s this attempt (TAG TEAM counts them). */
+  /** TEAM-UP!s this attempt (OATH KEPT counts them). */
   count = 0;
   /** Off during cinematics and while IRONCROWN is away. */
   enabled = true;

@@ -45,7 +45,7 @@ export function buildNightfallStory(world: NightfallView) {
     let spoke = false;
     const ally = new IroncrownAlly(kit, {
       onTeamUp: () => {
-        // TAG TEAM: counted over this attempt (a retry from a checkpoint starts the count again).
+        // OATH KEPT: counted over this attempt (a retry from a checkpoint starts the count again).
         if (ally.teamUp.count >= CH12_GOALS.teamUps) kit.achievement('tag-team');
         if (spoke) return;
         spoke = true;

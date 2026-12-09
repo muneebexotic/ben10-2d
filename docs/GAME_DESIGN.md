@@ -687,7 +687,7 @@ Planned 2026-12-03 (the plan page: https://claude.ai/artifact/B1zwYqp9ZfnEzLcAd2
 
 **Secrets** (7 cards, album 82-88, each for a different form): as in the sections above.
 
-**Achievements:** TAG TEAM (25 team-ups in one run), BLACKOUT (break every siphon lens), FULL DIAL (all twelve forms in one run of the chapter), KAIJU (ZENITH's stage without a hit).
+**Achievements:** OATH KEPT (25 team-ups in one run; first called TAG TEAM, renamed so it isn't confused with the combo's TAG TEAM!), BLACKOUT (break every siphon lens), FULL DIAL (all twelve forms in one run of the chapter), KAIJU (ZENITH's stage without a hit).
 
 **Built in this order** (each stage played headless and screenshotted): (1) the kaiju test (`?level=kaiju-test` in the bench and the autobench); (2) the greybox; (3) IRONCROWN's team-up; (4) THE RUN; (5) NIGHTFALL and ZENITH; (6) the look; (7) the finish. If it runs long, cut THE RUN (a dropship cutscene), then stage 2's fight on its back (a cutscene of the fall), then the TEAM-UP comic flash.
 
