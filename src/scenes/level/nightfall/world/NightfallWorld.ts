@@ -223,7 +223,7 @@ export class NightfallWorld implements NightfallView {
       w.fog = this.fogShip;
       w.background = this.bg.setHex(W.interior.haze);
       this.hemi.color.setHex(0xb8a8ff);
-      this.hemi.groundColor.setHex(0x20182c);
+      this.hemi.groundColor.setHex(W.shipGround);
       this.key.color.setHex(0xffd8a0);
       this.key.position.set(this.shipX + 60, 40, 60);
     } else {

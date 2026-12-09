@@ -17,8 +17,13 @@ export const NIGHTFALL_WORLD = {
   ship: { length: 260, x: 330, y: 70, z: -340 },
   /** Inside NIGHTFALL: plate colours, the red seams, the stolen light through the spine's windows. */
   interior: { plate: 0x1c1a2c, plateLight: 0x3a3658, seam: 0xff3048, light: 0xffd88a, haze: 0x0c0a16, windowsEvery: 14 },
-  /** Palettes for the lane's plating (top, front, side) in the flagship. */
-  plating: { ship: { top: 0x5a5478, front: 0x2c2840, side: 0x221e32 } },
+  /**
+   * Palettes for the lane's plating (top, front, side) in the flagship. The front is what fills the screen under
+   * Ben's feet: dark enough for the fleet's red to stand out, light enough to read as a floor (it was near black).
+   */
+  plating: { ship: { top: 0x7c76a4, front: 0x4a4470, side: 0x3a3458 } },
+  /** The flagship's light from below (the hemisphere's ground colour). */
+  shipGround: 0x3a3054,
   /** The eye's resting place in the siege, at the hangar, inside the flagship and in the boss's stages. */
   eyes: {
     siege: { dist: 30, lift: 3, side: 0 },
