@@ -90,6 +90,7 @@ After the four notes were fixed (run apart, so neither hit the two-hour limit):
 After the hornets' buzz and the fallen-Ben guard (N11, N12):
 
 - `npm run typecheck`, `npm run build` and `npm test` (771 tests in 74 files) pass.
+- `npm run qa -- --fuzz` passes: no page errors and no text issues at three screen sizes, 131 checkpoints and boss fights fuzzed (Chapter 2's river and truck stop among them, hornets and all), all twelve bosses knocked through their phases to defeat, 0 failures.
 - `npm run bench`, the whole branch against main (1376922). The full run (two rounds) flagged seven scenarios: ch1-boss (p95, one GC pause), ch4-arcade and ch4-station (mean, p95), ch7-maelstrom (p99), ch10-bailey (p95, p99), ch12-ship (p95) and ch12-zenith (mean, p99). Main's own rounds were as far apart (ch10-bailey's p99: 275 ms in round 1, 76 ms in round 2), and no hornet or Armored Drone flies in Chapters 4, 7, 10 or 12. Chapter 2, where the hornets fly, ran faster than main (ch2-convoy -37.4%, ch2-boss -21.2%). Rerun alone over four rounds: **no regression against main, and no leaks**. ch1-boss -20.2%, ch4-arcade -1.8%, ch4-station +3%, ch7-maelstrom +0.8%, ch10-bailey -15.5%, ch12-ship +3.3%, ch12-zenith +1%. Leak check (full run) flat over seven cycles: 64 listeners, 429 textures, no held sounds in the menu, heap 17 to 18.9 MB.
 
 ## How to test it
