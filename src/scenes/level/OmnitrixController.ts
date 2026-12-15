@@ -207,6 +207,9 @@ export class OmnitrixController {
 
   /** A story moment turns Ben into this alien: never a misfire, recharges the watch if needed. */
   forceInto(alienId: string): void {
+    // Never on a fallen Ben: a beat still running when he dies (a new alien's discovery, with a fall into water
+    // mid-way) turned his body into the alien under Game Over, its controls tip and all.
+    if (this.player.dead) return;
     this.forcing = true;
     this.handle(this.omnitrix.forceInto(alienId));
     this.forcing = false;

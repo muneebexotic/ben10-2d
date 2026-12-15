@@ -212,7 +212,15 @@ export class UIScene extends Phaser.Scene {
       this.stats.setPace(s.deltaMs === null ? null : s.ahead);
       if (s.ahead) playSfx('combo', 1, 1.6);
     }, this);
-    on('hud:prompt', (p) => this.prompts.add(p.id, p.text, p.priority), this);
+    on(
+      'hud:prompt',
+      (p) => {
+        // None while Ben's down: something still running in the level would put a hint under Game Over's own tip.
+        // A retry or Training's respawn resets the HUD first.
+        if (!this.dead) this.prompts.add(p.id, p.text, p.priority);
+      },
+      this,
+    );
     on('hud:promptClear', (p) => this.prompts.clear(p.id), this);
     on('hud:promptMute', (p) => this.prompts.setMuted(p.muted), this);
     on('hud:banner', (p) => this.banner.show(p, this.dialog.open ? DialogBox.bottom : 0), this);
