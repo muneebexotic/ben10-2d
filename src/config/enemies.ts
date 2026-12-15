@@ -102,6 +102,8 @@ export const ARMORED = {
   shellRadius: 5,
   ramRange: 130,
   ramTelegraphMs: 720,
+  /** It shakes in place while it revs up for the ram, from half of `px` to all of it as the rev builds. */
+  ramRevShake: { px: 1.5, hz: 14 },
   ramSpeed: 300,
   ramMs: 620,
   ramDamage: 2,
@@ -124,6 +126,8 @@ export const HORNET = {
   fleeRange: 80,
   fleeDistance: 170,
   wobble: 24,
+  /** The wing buzz while it kites: sways up to `x` px across and `y` px up and down (brainKit's `buzzSpeed`). */
+  buzz: { x: 1.4, y: 0.8, hzX: 9, hzY: 11.5 },
   /** Hovers around head height, dipping into strike range. */
   hoverOffsetY: -26,
   aggroRange: 300,

@@ -5,6 +5,29 @@ import type { Drone, DroneWorld } from './Drone';
 /** Steering and shooting helpers shared by every drone brain. */
 export const rand = (range: readonly [number, number]) => range[0] + Math.random() * (range[1] - range[0]);
 
+/** Ratio of a buzz's second wave to its first: never lines up with it, so the wobble never settles into a pattern. */
+const BUZZ_RATIO = 1.618;
+
+/**
+ * A quick, irregular wobble in [-1, 1] at about `hz`, offset by `seed` so no two enemies move as one: where on its
+ * sway an enemy is at `nowMs`.
+ */
+export function buzz(nowMs: number, seed: number, hz: number): number {
+  const t = (nowMs / 1000) * hz * Math.PI * 2;
+  return 0.62 * Math.sin(t + seed) + 0.38 * Math.sin(t * BUZZ_RATIO + seed * 2.7);
+}
+
+/**
+ * The speed (px/s) that carries an enemy along a `px`-wide `buzz` this frame: from where the sway was a frame ago to
+ * where it is now. Frame by frame the steps add up to the same sway at any refresh rate. A random kick to its speed
+ * every frame doesn't: steered, the enemy shook less on a faster screen, and with nothing pulling it back it drifted
+ * further.
+ */
+export function buzzSpeed(nowMs: number, dtMs: number, seed: number, hz: number, px: number): number {
+  if (dtMs <= 0) return 0;
+  return (px * (buzz(nowMs, seed, hz) - buzz(nowMs - dtMs, seed, hz)) * 1000) / dtMs;
+}
+
 export function steer(d: Drone, tx: number, ty: number, speed: number, gain = 2.2): void {
   // Boss adds (homeX < 0) roam the arena; level drones stay near home so they never pile up behind Ben.
   if (d.homeX >= 0) tx = Math.max(d.homeX - DRONE_SHARED.leash, Math.min(d.homeX + DRONE_SHARED.leash, tx));

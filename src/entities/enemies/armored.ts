@@ -5,7 +5,7 @@ import { playSfx } from '../../systems/audio/Sfx';
 import { blinkOn } from '../../systems/Accessibility';
 import type { Hit } from '../types';
 import type { Drone, DroneBrain, DroneWorld } from './Drone';
-import { canShoot, rand, steer } from './brainKit';
+import { buzzSpeed, canShoot, rand, steer } from './brainKit';
 import { pace } from '../../systems/Difficulty';
 import { chance, damp } from '../../systems/Pacing';
 
@@ -36,7 +36,7 @@ export class ArmoredBrain implements DroneBrain {
     return d.memo.armor ?? A.armorHp;
   }
 
-  update(d: Drone, w: DroneWorld): void {
+  update(d: Drone, w: DroneWorld, dtMs: number): void {
     d.memo.now = w.now;
     const p = w.player;
     switch (d.state) {
@@ -83,9 +83,11 @@ export class ArmoredBrain implements DroneBrain {
       }
       case 'ramWind': {
         // Drops to Ben's height while it revs up, so the ram can't sail over his head.
-        d.vx = 0;
+        // It holds its spot and shakes, harder as the rev builds (a function of time: a random kick to its knockback
+        // every frame built up, so it drifted off its mark, further on a faster screen).
+        const rev = 0.5 + 0.5 * Math.min(1, d.stateT / A.ramTelegraphMs);
+        d.vx = rev * buzzSpeed(w.now, dtMs, d.seed, A.ramRevShake.hz, A.ramRevShake.px);
         d.vy = Math.max(-80, Math.min(80, (p.centerY - 2 - d.y) * 5));
-        d.kx += (Math.random() - 0.5) * 24;
         const dir = d.memo.ramDir ?? 1;
         const len = (A.ramSpeed * A.ramMs) / 1000;
         const alpha = 0.35 + (blinkOn(d.stateT, 90) ? 0.35 : 0.1);

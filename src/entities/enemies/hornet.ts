@@ -4,7 +4,7 @@ import { TEX } from '../../scenes/preload/assetKeys';
 import { playSfx } from '../../systems/audio/Sfx';
 import { blinkOn } from '../../systems/Accessibility';
 import type { Drone, DroneBrain, DroneWorld } from './Drone';
-import { aimAt, canShoot, rand, steer } from './brainKit';
+import { aimAt, buzzSpeed, canShoot, rand, steer } from './brainKit';
 import { pace } from '../../systems/Difficulty';
 import { damp } from '../../systems/Pacing';
 
@@ -34,7 +34,7 @@ export class HornetBrain implements DroneBrain {
   readonly body = H.body;
   readonly evasive = true;
 
-  update(d: Drone, w: DroneWorld): void {
+  update(d: Drone, w: DroneWorld, dtMs: number): void {
     const p = w.player;
     if (d.state !== 'dash' && d.stunLeft <= 0) this.tryEvade(d, w);
     switch (d.state) {
@@ -48,8 +48,9 @@ export class HornetBrain implements DroneBrain {
         const ground = w.groundBelow(d.x, d.y);
         const ty = Math.min(p.centerY + H.hoverOffsetY + Math.sin(t * 2.3) * 14, ground - 22);
         steer(d, tx, ty, H.moveSpeed, 3.2);
-        d.vx += (Math.random() - 0.5) * 60;
-        d.vy += (Math.random() - 0.5) * 40;
+        // The wing buzz, on top of the steering. It stops for the telegraph, so the hold before a strike reads.
+        d.vx += buzzSpeed(w.now, dtMs, d.seed, H.buzz.hzX, H.buzz.x);
+        d.vy += buzzSpeed(w.now, dtMs, d.seed + 17, H.buzz.hzY, H.buzz.y);
         if (w.now >= d.nextActionAt && d.stunLeft <= 0 && canShoot(d, w, H.aggroRange)) {
           d.memo.attack = ((d.memo.attack ?? 0) + 1) % 2;
           d.setState('telegraph');

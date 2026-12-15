@@ -58,6 +58,20 @@ describe('source rules', () => {
     expect(bad).toEqual([]);
   });
 
+  it('enemies buzz and shake with `buzz` (a function of time), never a random kick to their speed every frame', () => {
+    // Chapter 3's hornets and the Armored Drone's rev-up did: how much they shook or drifted hung on the frame's
+    // length. A random kick behind `chance(...)` is a rare jolt, paced the same at any refresh rate (the eel's).
+    const KICK = /\b(vx|vy|kx|ky)\s*\+=\s*\(\s*(Math\.random|rng)\(\)/;
+    const bad: string[] = [];
+    for (const [file, text] of Object.entries(SOURCES)) {
+      if (!/\/src\/entities\//.test(file)) continue;
+      text.split('\n').forEach((line, i) => {
+        if (KICK.test(line) && !/\bchance\(/.test(line)) bad.push(`${file}:${i + 1}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("the rides hurt Ben with `rideHit`: a plain hit is swallowed while they hold the controls (BUGS.md N1)", () => {
     const RIDES = ['story/bounty/MineDive.ts', 'lantern/crossing/Crossing.ts', 'nightfall/run/RunRide.ts'];
     for (const ride of RIDES) {
