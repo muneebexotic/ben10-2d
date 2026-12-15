@@ -95,4 +95,6 @@ After the four notes were fixed (run apart, so neither hit the two-hour limit):
 - The tips: die at `cp-siphon`, `cp-fall` and `cp-zenith`. Each shows its own stage's tips; anywhere else in the chapter, the five general ones.
 - The rides: `/?level=ch5&start=cp-dive` and `/?level=ch11&start=cp-crossing`. Let the obstacles hit: hearts drop, Game Over shows the ride's tips, and RETRY starts the ride again.
 - The floor: `/?level=ch12&start=cp-spine`, then walk right into the reactor hall.
-- `npm test` covers the drags (`pullDrift`), the tips (`gameOverTips`, now every chapter and stage), RunStats' forms (`difficulty`) and the rides' hits (`sourceRules`).
+- The hornets: `/?level=ch2&start=cp-river`, then walk right over the water until the first wave comes. They hover with a small, even buzz that stops for the hold before a strike. On a 120 Hz or 144 Hz screen they should look the same as on 60 Hz.
+- A death during a discovery: `/?level=ch2&start=cp-river`, then walk into the river as XLR8's discovery starts. Game Over shows only its own tip, and Ben stays Ben. RETRY puts him back at the river with XLR8 still to find.
+- `npm test` covers the drags (`pullDrift`), the tips (`gameOverTips`, now every chapter and stage), RunStats' forms (`difficulty`), the rides' hits (`sourceRules`) and the buzz at three refresh rates (`enemyBuzz`).
