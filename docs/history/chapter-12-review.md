@@ -42,13 +42,13 @@ Both were decisions in the build (`history/milestone-4-part-11-chapter-12.md`). 
 - **N5, the HUD (minor).** Turning the dial while a countdown shows (Chapters 11 and 12) put the alien carousel on the countdown's line. The carousel now drops under it.
 - **N6, FULL DIAL (minor).** Built: every form on the run's dial plus ZENITH, in one run. The forms used are kept in RunStats, so a retry or a resume doesn't wipe them.
 
-## Notes for the owner (all but the hornets fixed next, below)
+## Notes for the owner (all fixed next, below)
 
 - **N1** still waits for your call: the older rides' hits never cost a heart.
 - **Game Over tips:** Chapters 6, 7, 8 and 11 have none of their own (they show the general ones). Worth a pass like Chapter 12's.
 - **A name clash:** the results screen's BEST TAG TEAM stat (the combo counter, every chapter) and Chapter 12's TAG TEAM achievement (team-ups with IRONCROWN) are different things with one name.
 - **The reactor hall's floor** reads very dark in screenshots. It is playable; a lighter floor would read better.
-- **Chapter 3's hornets** add a random jitter every frame (`hornet.ts`), so they shake more on a faster screen. Cosmetic.
+- **The hornets** add a random jitter every frame (`hornet.ts`), so their shake hangs on the refresh rate. Cosmetic. (This note first said Chapter 3 and "more on a faster screen": they are Chapter 2's, and a hornet shook less on a faster screen; see below.)
 
 ## Then: the four notes, fixed
 
@@ -64,6 +64,16 @@ The owner asked for the first four notes above to be fixed (BUGS.md N1, N7-N10).
 - **Game Over tips (N7).** Chapters 6, 7, 8 and 11 have tips about their own enemies' tells and answers. Each boss stage has its own set: HEX AND CHARMCASTER at the tower top, DEEPMAW's LIGHTS OUT, DRY DOCK and MAELSTROM, CACKLEJACK's BIG TOP, HIGH WIRE and BIG HEAD, and LONGWATCH's three stages with THE HEART. THE CROSSING and the cart ride have sets too. Every tip was checked against the enemy's or boss's code, and they use the names the screen shows.
 - **OATH KEPT (N8).** Chapter 12's TAG TEAM achievement is renamed. The combo's TAG TEAM! (and BEST TAG TEAM on the results screen) stay as they are in every chapter. The save id is unchanged.
 - **NIGHTFALL's floor (N9).** It wasn't only the reactor hall: the whole interior's floor was near black. The plating's front and the light from below are lighter now, checked in screenshots of the bay, the corridors, the reactor hall and the boss hall.
+
+## Then: the hornets (N11), and a transform after death (N12)
+
+The owner asked for the last note too, and for everything to go to main.
+
+- **The hornets' buzz (N11).** They live in Chapter 2 (the river waves and the hauler stage), not Chapter 3. Each frame a hornet's speed got a random kick on top of its steering. Steering pulls it back to its path, so the shake's size was set by the frame's length: about 0.9 px at 60 Hz, 0.6 px at 120 Hz (less on a faster screen, not more as the note said). In the game, at the headless runner's short frames, main's hornets shook 0.36 px.
+  - Now they sway along `buzz`, a wave in time (two waves that never line up, offset per hornet). `buzzSpeed` gives the speed that carries a hornet from last frame's point on the wave to this frame's, so the steps add up to the same sway at any rate. `HORNET.buzz`: up to 1.4 px across and 0.8 px up and down, the old buzz's size at 60 Hz. In the game the new buzz measured 0.83 px across and 0.61 px up and down (RMS), against 0.88 and 0.59 for the old one at 60 Hz by the model. The buzz stops for the telegraph, as before, so the hold before a strike still reads.
+  - The same kick was in the Armored Drone's rev-up for a ram, on its knockback, which has nothing pulling it back: it drifted several pixels off its mark, further on a faster screen. It now shakes in place along the same wave, growing as the rev builds (`ARMORED.ramRevShake`).
+  - `tests/enemyBuzz.test.ts` plays both at 60, 120 and 144 Hz. A source rule keeps a random kick to an entity's speed out of every frame (a rare jolt behind `chance(...)`, as the eel's, is fine).
+- **A transform after death (N12).** Found while measuring the hornets: a probe Ben fell into the river during XLR8's discovery, and the beat went on and turned his body into XLR8 under Game Over, with XLR8's controls tip on the HUD under Game Over's tip (N10 clears the hints up when Ben dies, but this one came after). The Omnitrix now refuses a forced transform on a fallen Ben, and the HUD takes no new hints until it's reset. Replayed: Game Over shows only its own tip, RETRY restarts at the river checkpoint with full hearts and XLR8 not yet found, and walking into the discovery alive still turns Ben into XLR8.
 
 ## Checks
 

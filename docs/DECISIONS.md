@@ -376,6 +376,8 @@ than before (23 up, from 18).
 - **Every chapter has Game Over tips of its own, and every boss stage and ride from Chapter 5 on has its own set** (tips tied to the stage's checkpoint). Tips name what the screen shows (SPIDER BOTS, A LAMP ON A POLE, A SECURITY LENS) rather than names only the code uses (tinkers, lamplighters, wardens).
 - **The achievement for 25 team-ups is OATH KEPT, not TAG TEAM:** every chapter's combo already says TAG TEAM! (and the results screen BEST TAG TEAM). The new name points back to IRONCROWN's Chapter 10 oath. The id stays `tag-team` so saves keep it.
 - **NIGHTFALL's interior is lit enough to read the floor:** its plating front and its light from below are lighter (`NIGHTFALL_WORLD.plating.ship`, `shipGround`). It stays the darkest place in the game, but the floor shows as plates rather than black.
+- **An enemy's buzz or shake is a wave in time, not a random kick every frame** (brainKit's `buzz` and `buzzSpeed`): each frame steps the enemy from last frame's point on the wave to this frame's, so the sway is the same at any refresh rate (N11). Sizes are in pixels in config (`HORNET.buzz`, `ARMORED.ramRevShake`), and the hornet keeps the old buzz's 60 Hz size. A random jolt is still fine when it's rare and paced (`chance(...)`, the eel's).
+- **A fallen Ben is never transformed, and the HUD takes no hints while he's down** (N12): a beat or a tip still running in the level after a death can't change his form or put a hint under Game Over. Both come back with the HUD's reset (a retry, Training's respawn).
 
 ## Alien pass (bugs in `BUGS.md`, "Alien pass"; the record in `history/alien-pass.md`)
 
